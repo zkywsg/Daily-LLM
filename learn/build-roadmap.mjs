@@ -1,5 +1,4 @@
-// 由 roadmap.json 生成：路线图 PNG（.github/assets/roadmap.png）、learn/ROADMAP.md、
-// 以及根 README.md 里 <!-- ROADMAP:START --> 与 <!-- ROADMAP:END --> 之间的完整大纲。
+// 从 roadmap.json 生成课程路线图与 learn/ROADMAP.md。
 // 用法：node learn/build-roadmap.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -68,11 +67,4 @@ const outline = (base) => R.layers.map((l) => {
 
 writeFileSync(join(here, "ROADMAP.md"), `# ${R.title}：完整大纲\n\n> 由 [roadmap.json](roadmap.json) 生成（\`node learn/build-roadmap.mjs\`）。${stats.layers} 层、${stats.nodes} 个知识块、${stats.items} 个知识点，已完成 ${doneItems}。\n> 每个知识块的旧版素材位置记录在 roadmap.json 的 \`old\` 字段（\`_archive/v1/\` 下，质量未重新核对，写新版时需重写）。\n\n![](../.github/assets/roadmap.png)\n\n${outline("")}`);
 
-const rp = join(here, "../README.md");
-let rd = readFileSync(rp, "utf8");
-const a = rd.indexOf("<!-- ROADMAP:START -->"), b = rd.indexOf("<!-- ROADMAP:END -->");
-if (a >= 0 && b > a) {
-  rd = rd.slice(0, a) + "<!-- ROADMAP:START -->\n" + outline("learn/") + "\n" + rd.slice(b);
-  writeFileSync(rp, rd);
-}
 console.log("roadmap:", JSON.stringify(stats));

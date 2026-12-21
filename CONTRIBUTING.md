@@ -1,75 +1,25 @@
-# Contributing to Daily-LLM
+# 参与 Daily LLM / Contributing
 
-贡献指南 / Contributing Guide
+欢迎用中文或英文提交 [Issue](https://github.com/zkywsg/Daily-LLM/issues/new/choose) 或 Pull Request。You can write in Chinese or English.
 
-## How to Contribute / 如何贡献
+| 改动 / Change | 位置 / Files |
+| --- | --- |
+| 技术节点和来源 / Milestones and sources | [events.ts](learn/site/events.ts) |
+| 技术关系与对照 / Connections and comparisons | [map.tsx](learn/site/map.tsx) |
+| 大事记 / Digest | [digest.tsx](learn/site/digest.tsx) |
+| 模型 / Inference | [minigpt.js](learn/3-llm/_shared/minigpt.js) |
+| 课程 / Lessons | [学习目录](learn/README.md) |
 
-Thank you for considering contributing to Daily-LLM! We welcome all contributions that improve the project's educational value.
+## 内容核验 / Evidence
 
-欢迎您为 Daily-LLM 做出贡献！我们欢迎所有能提升项目教育价值的贡献。
+- 提供原始论文、项目页或厂商公告，标明日期指论文、发布还是开放使用。Link the original paper, project page or announcement and say what the date represents.
+- 区分技术继承与能力对照。Separate architectural relationships from comparisons.
+- 标明数据来源和实验条件。Label synthetic data and report the model version, prompt and evaluation settings for measured results.
 
-### Steps / 步骤
+## 提交前 / Before a pull request
 
-1. Fork the repository / Fork 本仓库
-2. Create a feature branch / 创建功能分支 (`git checkout -b feature/amazing-feature`)
-3. Make your changes / 进行修改
-4. Commit your changes / 提交修改 (`git commit -m 'Add some amazing feature'`)
-5. Push to the branch / 推送到分支 (`git push origin feature/amazing-feature`)
-6. Open a Pull Request / 开启 Pull Request
-
-## Code Style / 代码规范
-
-### Python
-
-- Follow PEP 8 style guide / 遵循 PEP 8 风格指南
-- Use meaningful variable names / 使用有意义的变量名
-- Add docstrings to functions / 为函数添加文档字符串
-- Maximum line length: 88 characters (black default) / 最大行长度：88 字符（black 默认值）
-
-### Markdown
-
-- Use consistent heading levels / 使用一致的标题层级（#, ##, ###）
-- Specify language for code blocks / 为代码块指定语言（\`\`\`python, \`\`\`bash）
-- Add alt text for images / 为图片添加替代文本
-
-## Commit Message Convention / 提交信息规范
-
-We follow the conventional commits format / 我们遵循 conventional commits 格式。
-
-### Format / 格式
-
-`type(scope): description`
-
-### Types / 类型
-
-- `feat`: A new feature / 新功能
-- `fix`: A bug fix / 修复 bug
-- `docs`: Documentation changes / 文档更改
-- `style`: Code style changes (formatting, etc.) / 代码样式更改（格式化等）
-- `refactor`: Code refactoring / 代码重构
-- `test`: Adding or updating tests / 添加或更新测试
-- `chore`: Maintenance tasks / 维护任务
-
-### Examples / 示例
-
-- `fix(readme): correct spelling error` - Fix README typos / 修复 README 拼写错误
-- `feat(transformer): add attention mechanism` - Add attention to Transformer / 为 Transformer 添加注意力机制
-- `docs(cnn): update architecture diagram` - Update CNN diagram / 更新 CNN 架构图
-
-## Pull Request Process / PR 流程
-
-1. Small PRs are easier to review / 小 PR 更容易审查
-2. Update documentation for new features / 为新功能更新文档
-3. Add tests when applicable / 适用时添加测试
-4. Ensure CI passes (when CI is added) / 确保 CI 通过（当 CI 添加后）
-5. Respond to review comments promptly / 及时回应审查评论
-
-## Code of Conduct / 行为准则
-
-Be respectful and constructive. We're here to learn together.
-
-请保持尊重和建设性态度。我们在这里共同学习。
-
----
-
-Thank you for contributing! / 感谢您的贡献！
+1. 从 master 建分支，限定本次修改范围。Start a focused branch from master.
+2. 按 [README](README_EN.md#run-locally) 构建，在桌面和手机宽度检查相关功能。Build locally and verify affected views on desktop and mobile.
+3. 修改课程大纲时编辑 `learn/roadmap.json`，再运行 `node learn/build-roadmap.mjs`。Edit the curriculum source and regenerate the outline.
+4. 修改横幅时运行 `node learn/build-banner.mjs`，检查生成的 SVG。Regenerate and inspect the banner after editing its script.
+5. 说明验证步骤，界面改动附截图。Include test steps and screenshots for UI changes. Leave generated `learn/_site/` and archived lessons out of the change.

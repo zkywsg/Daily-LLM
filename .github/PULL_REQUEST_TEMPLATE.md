@@ -1,23 +1,9 @@
-## Description / 描述
+## 改动与原因 / What changed and why
 
-Briefly describe the changes you made / 简要描述你所做的更改
+## 来源或复现步骤 / Sources or reproduction steps
 
-## Type of Change / 更改类型
+## 验证 / Verification
 
-- [ ] Bug fix / Bug 修复
-- [ ] New feature / 新功能
-- [ ] Breaking change / 破坏性更改
-- [ ] Documentation update / 文档更新
-
-## Checklist / 检查清单
-
-- [ ] Code follows project style / 代码遵循项目风格
-- [ ] Self-reviewed the code / 自我审查了代码
-- [ ] Added tests (if applicable) / 添加了测试（如适用）
-- [ ] Updated documentation / 更新了文档
-- [ ] Added to CHANGELOG.md / 添加到 CHANGELOG.md
-
-## Related Issues / 相关问题
-
-Closes #(issue number)
-Resolves #(issue number)
+- [ ] 已检查受影响的链接或数据 / Checked affected links or data
+- [ ] 网站改动已构建并在桌面及手机宽度验证 / Built and checked site changes at both widths, if applicable
+- [ ] 已标注模拟数据或未验证的结论 / Labeled simulations and unverified claims
