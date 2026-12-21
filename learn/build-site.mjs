@@ -1,25 +1,31 @@
-// 生成可发布到 GitHub Pages 的静态站点：node learn/build-site.mjs  →  learn/_site/
-// 站点 = 预览总页(index.html) + 各知识点的互动页、图卡、共享脚本。需要先在 learn/ 下 npm ci。
-import { execFileSync } from "node:child_process";
-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const here = dirname(fileURLToPath(import.meta.url)), out = join(here, "_site");
-execFileSync("node", [join(here, "build-preview.mjs")], { stdio: "inherit" });
-rmSync(out, { recursive: true, force: true });
-// 复制内容，跳过图卡源 HTML（只发布 PNG）、Python 缓存
-const layers = readdirSync(here).filter((d) => /^\d+-/.test(d) && statSync(join(here, d)).isDirectory());
-for (const l of layers) cpSync(join(here, l), join(out, l), {
-  recursive: true,
-  filter: (src) => !/[\\/]cards[\\/]src(?:[\\/]|$)|__pycache__|\.DS_Store/.test(src),
-});
-cpSync(join(here, "preview.html"), join(out, "index.html"));
-writeFileSync(join(out, ".nojekyll"), "");
-// 互动页里的“讲解”链接指向 README.md，在站点里改成指向总页对应位置
-for (const l of layers) for (const t of readdirSync(join(out, l))) {
-  const f = join(out, l, t, "demo/index.html");
-  if (!existsSync(f) || !statSync(f).isFile()) continue;
-  writeFileSync(f, readFileSync(f, "utf8").replace(/href="\.\.\/README\.md"/g, `href="../../../index.html#${t}" target="_top"`));
-}
-console.log("site ->", out);
+// Publish only the standalone site. The archived course build stays out of Pages.
+import {build} from 'esbuild'
+import {mkdirSync,rmSync,writeFileSync,readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+import {createHash} from 'node:crypto'
+const here=fileURLToPath(new URL('.',import.meta.url))
+const out=join(here,'_site')
+rmSync(out,{recursive:true,force:true})
+mkdirSync(out,{recursive:true})
+const bundle=await build({
+ absWorkingDir:here,entryPoints:['site/main.tsx'],outdir:out,entryNames:'daily-[hash]',
+ jsx:'automatic',bundle:true,minify:true,target:'es2020',metafile:true,legalComments:'external'
+})
+const asset=ext=>Object.keys(bundle.metafile.outputs).find(f=>f.endsWith(ext)).split('/').pop()
+const engine=['3-llm/tf-04-mini-gpt/demo/model.js','3-llm/_shared/minigpt.js']
+ .map(f=>readFileSync(join(here,f),'utf8')).join('\n;\n')
+const model='model-'+createHash('sha256').update(engine).digest('hex').slice(0,12)+'.js'
+writeFileSync(join(out,model),engine)
+writeFileSync(join(out,'.nojekyll'),'')
+writeFileSync(join(out,'index.html'),`<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23faf8ef'/%3E%3Cpath fill='%2328322f' d='M4 4h8v6H4zM20 4h8v6h-8zM6 14h7v6H6zM19 14h7v6h-7zM13 22h6v4h-6z'/%3E%3C/svg%3E">
+<title>Daily LLM · 人工智能演进图鉴</title>
+<meta name="description" content="探索人工智能技术时间线、科技大事记和可交互的迷你 GPT。">
+<link rel="stylesheet" href="./${asset('.css')}">
+<script defer src="./${model}"></script>
+<script defer src="./${asset('.js')}"></script>
+</head><body><div id="root"></div><noscript>请开启 JavaScript 查看技术图鉴。</noscript></body></html>`)
+console.log('site ->',out)

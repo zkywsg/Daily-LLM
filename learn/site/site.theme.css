@@ -1,0 +1,22 @@
+.atlas,
+.viewer {
+  --pine: #68ad8e;
+  --fog: #d9e6db;
+  --meadow: #cfdf9a;
+  --blue: #9bcaec;
+  --sand: #f8e4af;
+  --trail: #b89556;
+  --track0: #328364;
+  --axis: #d3d5c8;
+  --tick: #565c51;
+  --dot: #f6c363;
+}
+.evo {
+  --track0: #30785d;
+  --track1: #6b54a2;
+  --track2: #aa4e26;
+  --track3: #235e83;
+  --track4: #9c455f;
+  --track5: #007671;
+  --sky: #e7f4f7;
+}

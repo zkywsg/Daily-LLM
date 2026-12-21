@@ -11,7 +11,7 @@
   ·
   <a href="#done"><strong>已完成部分</strong></a>
   ·
-  <a href="https://zkywsg.github.io/Daily-LLM/"><strong>在线读 / 玩</strong></a>
+  <a href="https://zkywsg.github.io/Daily-LLM/"><strong>演进地图与大事记</strong></a>
   ·
   <a href="#start"><strong>本地运行</strong></a>
   ·
@@ -184,6 +184,8 @@ Transformer 主线：结构 → 预训练 → 对齐 → 推理。共 9 个知�
 ## 本地运行
 
 **只想读**：直接看上面的链接，或打开 <https://zkywsg.github.io/Daily-LLM/>。
+
+网站源码位于 `learn/site/`。推送 `learn/` 改动到 master 后，GitHub Actions 自动发布 [演进地图](https://zkywsg.github.io/Daily-LLM/#map) 和 [科技大事记](https://zkywsg.github.io/Daily-LLM/#digest)。桌面默认展示地图，手机默认展示大事记。运行 `npm --prefix learn run preview` 可在构建后预览网站。原课程整页仅作本地归档，由 `node learn/build-legacy-site.mjs` 生成到 `learn/_legacy/`。
 
 **离线整页预览**（需要 Node 20+）：
 

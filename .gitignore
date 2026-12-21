@@ -56,3 +56,5 @@ data/
 learn/preview.html
 learn/_site/
 learn/node_modules/
+
+learn/_legacy/

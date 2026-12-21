@@ -4,7 +4,14 @@
   "type": "module",
   "description": "learn/ 预览与 Pages 构建所需依赖",
   "dependencies": {
+    "esbuild": "0.28.1",
     "katex": "0.17.0",
-    "marked": "16.4.2"
+    "marked": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "scripts": {
+    "build": "node build-site.mjs",
+    "preview": "python3 -m http.server 5173 --bind 127.0.0.1 --directory _site"
   }
 }
