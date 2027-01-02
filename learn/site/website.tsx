@@ -3,7 +3,7 @@ import { Experiment, Pixel, useExperiment } from "./design/lab";
 import { events, releases, tracks, type Milestone } from "./events";
 import { LineSprite } from "./landscape";
 import { EvolutionMap } from "./map";
-import { Post } from "./post";
+import { Post, type Ratio } from "./post";
 import {
   githubProjects,
   OSS_CATEGORIES,
@@ -675,6 +675,7 @@ export default function Website({
     entry: TimelineEntry;
     experiment: boolean;
     lang: Lang;
+    ratio?: Ratio;
   } | null>(null);
 
   const [draftLine, setDraftLine] = useState<LineId>("event");
@@ -778,7 +779,11 @@ export default function Website({
       return;
     }
     if (h === "share") {
-      openShot(viewerEntry, false, lang);
+      openShot(viewerEntry, false, lang, "16:9");
+      return;
+    }
+    if (h === "cover") {
+      openShot(viewerEntry, false, lang, "2.35:1");
       return;
     }
     const direct = allEntries.find((e) => e.id === h);
@@ -865,9 +870,14 @@ export default function Website({
     openShot(entry, false);
   }
 
-  function openShot(entry: TimelineEntry, experiment = false, nextLang: Lang = lang) {
+  function openShot(
+    entry: TimelineEntry,
+    experiment = false,
+    nextLang: Lang = lang,
+    ratio?: Ratio,
+  ) {
     setLastActiveId(entry.id);
-    setShot({ entry, experiment, lang: nextLang });
+    setShot({ entry, experiment, lang: nextLang, ratio });
     onViewChange?.(experiment ? "实验图卡" : "分享图卡");
   }
 
@@ -1739,7 +1749,7 @@ export default function Website({
           onClose={closeShot}
         >
           <div className="shotHead">
-            <strong>{shot.experiment ? "实验图卡 · X 分享" : "X 分享图卡"}</strong>
+            <strong>{shot.experiment ? "实验图卡 · 公众号 / X" : "分享图卡 · 公众号 / X"}</strong>
             <form method="dialog">
               <button aria-label="关闭截图">关闭 ×</button>
             </form>
@@ -1751,6 +1761,7 @@ export default function Website({
             lab={lab}
             experiment={shot.experiment}
             initialLang={shot.lang}
+            initialRatio={shot.ratio}
           />
         </dialog>
       )}

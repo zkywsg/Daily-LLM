@@ -1516,7 +1516,7 @@ body {
   margin: 0 auto;
 }
 .post.wide {
-  max-width: 560px;
+  max-width: 680px;
 }
 .viewer .post {
   max-width: none;
@@ -1545,7 +1545,7 @@ body {
   overscroll-behavior: contain;
 }
 .shot:has(.post.wide) {
-  width: min(95%, 640px);
+  width: min(95%, 740px);
 }
 .shot::backdrop {
   background: color-mix(in srgb, var(--ink) 56%, transparent);

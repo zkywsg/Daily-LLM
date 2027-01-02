@@ -139,3 +139,43 @@ export function buildTweetCopy(entry: TimelineEntry, lang: Lang): string {
   }
   return out.join("\n");
 }
+
+export function buildWeChatCopy(entry: TimelineEntry, lang: Lang): string {
+  const c = getCopy(entry, lang);
+  const lineName = lang === "en" ? LINES[entry.line].labelEn : LINES[entry.line].label;
+  const out: string[] = [];
+  out.push(
+    lang === "en"
+      ? `[${lineName}] ${c.title} (${entry.date})`
+      : `【${lineName}】${c.title}（${entry.date}）`,
+  );
+  if (entry.metrics && entry.metrics.length > 0) {
+    out.push(
+      lang === "en"
+        ? `Key Metrics: ${entry.metrics.join(" · ")}`
+        : `核心指标：${entry.metrics.join(" · ")}`,
+    );
+  }
+  if (c.take) {
+    out.push("");
+    out.push(lang === "en" ? `Core Takeaway: ${c.take}` : `核心判断：${c.take}`);
+  }
+  if (c.points.length > 0) {
+    out.push("");
+    out.push(lang === "en" ? "Key Facts:" : "关键事实：");
+    c.points.forEach((pt, i) => out.push(`${i + 1}. ${pt}`));
+  }
+  if (c.context) {
+    out.push("");
+    out.push(lang === "en" ? `Why It Matters: ${c.context}` : `背景与影响：${c.context}`);
+  }
+  if (entry.url) {
+    out.push("");
+    out.push(
+      lang === "en"
+        ? `Source: ${entry.source} (${entry.url})`
+        : `信息来源：${entry.source}（${entry.url}）`,
+    );
+  }
+  return out.join("\n");
+}

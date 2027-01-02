@@ -3,6 +3,7 @@ import { Pixel, Stack, type useExperiment } from "./design/lab";
 import { LineSprite } from "./landscape";
 import {
   buildTweetCopy,
+  buildWeChatCopy,
   getCopy,
   LINES,
   loadXHandle,
@@ -11,12 +12,13 @@ import {
   type TimelineEntry,
 } from "./timeline";
 
-type Ratio = "4:5" | "16:9" | "9:16";
+export type Ratio = "16:9" | "2.35:1" | "4:5" | "9:16";
 
 const DIMS: Record<Ratio, { w: number; h: number; label: string; hint: string }> = {
-  "4:5": { w: 1080, h: 1350, label: "4:5", hint: "X 竖图 · 信息流最稳" },
-  "16:9": { w: 1600, h: 900, label: "16:9", hint: "X 横图 · 零裁切卡片" },
-  "9:16": { w: 1080, h: 1920, label: "9:16", hint: "竖版长图 · 含背景与脉络" },
+  "16:9": { w: 1600, h: 900, label: "横版 16:9", hint: "公众号正文横图 · X 横卡" },
+  "2.35:1": { w: 1800, h: 766, label: "封面 2.35:1", hint: "公众号头条封面（900×383 @2x）" },
+  "4:5": { w: 1080, h: 1350, label: "竖版 4:5", hint: "X / 小红书竖图" },
+  "9:16": { w: 1080, h: 1920, label: "长图 9:16", hint: "完整背景与关联脉络" },
 };
 
 function lines(text: string, size: number, width = 920, maxLines = 8, bold = false): string[] {
@@ -79,6 +81,7 @@ export function Post({
   viewer = false,
   quick = false,
   initialLang = "zh",
+  initialRatio,
 }: {
   entry: TimelineEntry;
   allEntries?: TimelineEntry[];
@@ -87,11 +90,12 @@ export function Post({
   viewer?: boolean;
   quick?: boolean;
   initialLang?: Lang;
+  initialRatio?: Ratio;
 }) {
-  const [ratio, setRatio] = useState<Ratio>(quick ? "4:5" : "9:16");
+  const [ratio, setRatio] = useState<Ratio>(initialRatio ?? (quick ? "16:9" : "9:16"));
   const [lang, setLang] = useState<Lang>(initialLang);
   const [handle, setHandle] = useState<string>(() => loadXHandle());
-  const [copied, setCopied] = useState(false);
+  const [copiedMode, setCopiedMode] = useState<"wechat" | "x" | null>(null);
   const [error, fail] = useState(false);
   const ref = useRef<SVGSVGElement>(null);
 
@@ -99,9 +103,14 @@ export function Post({
     setLang(initialLang);
   }, [initialLang, entry.id]);
 
+  useEffect(() => {
+    if (initialRatio) setRatio(initialRatio);
+  }, [initialRatio, entry.id]);
+
   const activeRatio: Ratio = viewer ? "9:16" : ratio;
   const { w, h, hint } = DIMS[activeRatio];
-  const isWide = activeRatio === "16:9";
+  const isCover = activeRatio === "2.35:1";
+  const isWide = activeRatio === "16:9" || isCover;
   const isTall = activeRatio === "9:16";
 
   const { index, text, answer, baseline, row, angle, layer, head, off } = lab;
@@ -146,7 +155,7 @@ export function Post({
       );
       return new File(
         [blob],
-        `Daily-LLM-${slug}-${lang}-${activeRatio.replace(":", "x")}.png`,
+        `Daily-LLM-${slug}-${lang}-${activeRatio.replace(":", "x").replace(".", "_")}.png`,
         { type: "image/png" },
       );
     } finally {
@@ -189,8 +198,18 @@ export function Post({
   async function copyTweet() {
     try {
       await navigator.clipboard.writeText(buildTweetCopy(entry, lang));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setCopiedMode("x");
+      setTimeout(() => setCopiedMode(null), 1800);
+    } catch {
+      fail(true);
+    }
+  }
+
+  async function copyWeChat() {
+    try {
+      await navigator.clipboard.writeText(buildWeChatCopy(entry, lang));
+      setCopiedMode("wechat");
+      setTimeout(() => setCopiedMode(null), 1800);
     } catch {
       fail(true);
     }
@@ -376,14 +395,17 @@ export function Post({
     const titleSize = probe.length > 2 ? (lang === "en" ? 42 : 46) : titleSizeRaw;
     const titleLineH = Math.round(titleSize * 1.26);
     const titleLines = lines(copy.title, titleSize, 836, 3, true);
-    const titleStartY = 278;
+    const titleStartY = 282;
     const afterTitleY = titleStartY + (titleLines.length - 1) * titleLineH;
 
-    const takeLines = lines(copy.take || copy.context, 32, 766, 4);
-    const takeBoxY = Math.max(430, afterTitleY + 40);
+    const takeLines = lines(copy.take || copy.context, 31, 760, 4, true);
+    const takeBoxY = Math.max(434, afterTitleY + 42);
     const takeLineH = 46;
     const takeBoxH = Math.min(744 - takeBoxY, 74 + takeLines.length * takeLineH + 20);
-    const pointLinesList = copy.points.slice(0, 3).map((pt) => lines(pt, 27, 444, 3));
+    const pointLinesList = copy.points.slice(0, 3).map((pt) => lines(pt, 26, 446, 3));
+    const dateX = 72 + tagWidth + 24;
+    const dateW = measureWidth(entry.date, 29, false);
+    const topMetrics = (entry.metrics ?? []).slice(0, 2);
 
     return (
       <>
@@ -391,9 +413,42 @@ export function Post({
         <text x={72 + tagPad} y="185" fontSize={tagFontSize} fontWeight="700">
           {tagText}
         </text>
-        <text x={72 + tagWidth + 24} y="184" fontSize="29" fill="var(--quiet)">
+        <text x={dateX} y="184" fontSize="29" fill="var(--quiet)">
           {entry.date}
         </text>
+        {(() => {
+          let mx = dateX + dateW + 22;
+          return topMetrics.map((m) => {
+            const mw = Math.ceil(measureWidth(m, 22, true)) + 28;
+            if (mx + mw > 920) return null;
+            const curX = mx;
+            mx += mw + 10;
+            return (
+              <g key={m}>
+                <rect
+                  x={curX}
+                  y="156"
+                  width={mw}
+                  height="38"
+                  rx="19"
+                  fill="var(--cream)"
+                  stroke="var(--line)"
+                  strokeWidth="2"
+                />
+                <text
+                  x={curX + mw / 2}
+                  y="182"
+                  textAnchor="middle"
+                  fontSize="22"
+                  fontWeight="700"
+                  fill="var(--ink)"
+                >
+                  {m}
+                </text>
+              </g>
+            );
+          });
+        })()}
 
         {titleLines.map((ln, i) => (
           <text key={i} x="72" y={titleStartY + i * titleLineH} fontSize={titleSize} fontWeight="700">
@@ -428,7 +483,7 @@ export function Post({
               key={i}
               x="110"
               y={takeBoxY + 88 + i * takeLineH}
-              fontSize="32"
+              fontSize="31"
               fontWeight="600"
             >
               {ln}
@@ -454,15 +509,17 @@ export function Post({
 
         {pointLinesList.length > 0 ? (
           (() => {
-            let cursor = 304;
+            let cursor = 300;
             return pointLinesList.map((ptLines, idx) => {
               const startY = cursor;
-              cursor += ptLines.length * 40 + 28;
+              const blockH = ptLines.length * 38;
+              cursor += blockH + 22;
+              if (startY + blockH > 728) return null;
               return (
                 <g key={idx}>
                   <circle cx="1014" cy={startY - 9} r="7" fill="var(--ink)" />
                   {ptLines.map((ln, li) => (
-                    <text key={li} x="1038" y={startY + li * 40} fontSize="27">
+                    <text key={li} x="1038" y={startY + li * 38} fontSize="26">
                       {ln}
                     </text>
                   ))}
@@ -481,7 +538,161 @@ export function Post({
     );
   }
 
+  function renderCover() {
+    const titleSizeRaw = lang === "en" ? 54 : 58;
+    const probe = lines(copy.title, titleSizeRaw, 1088, 4, true);
+    const titleSize = probe.length > 2 ? (lang === "en" ? 44 : 48) : titleSizeRaw;
+    const titleLineH = Math.round(titleSize * 1.24);
+    const titleLines = lines(copy.title, titleSize, 1096, 2, true);
+    const titleStartY = 266;
+    const afterTitleY = titleStartY + (titleLines.length - 1) * titleLineH;
+
+    const takeLines = lines(copy.take || copy.context, 30, 1030, 2, true);
+    const takeBoxY = Math.max(418, afterTitleY + 42);
+    const takeBoxH = Math.min(636 - takeBoxY, 68 + takeLines.length * 44 + 22);
+    const badgeMetrics = (entry.metrics ?? []).slice(0, 2);
+
+    return (
+      <>
+        <rect x="72" y="138" width={tagWidth} height="52" rx="8" fill={accentFill} />
+        <text x={72 + tagPad} y="175" fontSize={tagFontSize} fontWeight="700">
+          {tagText}
+        </text>
+        <text x={72 + tagWidth + 24} y="174" fontSize="29" fill="var(--quiet)">
+          {entry.date}
+        </text>
+
+        {titleLines.map((ln, i) => (
+          <text key={i} x="72" y={titleStartY + i * titleLineH} fontSize={titleSize} fontWeight="700">
+            {ln}
+          </text>
+        ))}
+
+        <g>
+          <rect
+            x="72"
+            y={takeBoxY}
+            width="1120"
+            height={takeBoxH}
+            rx="16"
+            fill="var(--cream)"
+            stroke="var(--ink)"
+            strokeWidth="2.5"
+          />
+          <rect x="72" y={takeBoxY} width="12" height={takeBoxH} rx="6" fill={accentFill} />
+          <text
+            x="110"
+            y={takeBoxY + 40}
+            fontSize="22"
+            fontWeight="700"
+            letterSpacing="2"
+            fill="var(--quiet)"
+          >
+            {lang === "en" ? "KEY TAKE" : "核心判断"}
+          </text>
+          {takeLines.map((ln, i) => (
+            <text
+              key={i}
+              x="110"
+              y={takeBoxY + 86 + i * 44}
+              fontSize="30"
+              fontWeight="600"
+            >
+              {ln}
+            </text>
+          ))}
+        </g>
+
+        <rect x="1244" y="136" width="484" height="500" rx="24" fill="var(--fog)" />
+        <svg x="1394" y={badgeMetrics.length ? 204 : 292} width="184" height="150" viewBox="0 0 16 13">
+          <LineSprite line={entry.line} id={entry.id} />
+        </svg>
+        {badgeMetrics.length > 0 ? (
+          badgeMetrics.map((m, i) => {
+            const label = lines(m, 25, 380, 1, true)[0];
+            const pw = Math.min(416, Math.max(180, Math.ceil(measureWidth(label, 25, true)) + 48));
+            const px = 1486 - pw / 2;
+            const py = 408 + i * 68;
+            return (
+              <g key={m}>
+                <rect
+                  x={px}
+                  y={py}
+                  width={pw}
+                  height="52"
+                  rx="26"
+                  fill="var(--cream)"
+                  stroke="var(--ink)"
+                  strokeWidth="2"
+                />
+                <text
+                  x="1486"
+                  y={py + 35}
+                  textAnchor="middle"
+                  fontSize="25"
+                  fontWeight="700"
+                  fill="var(--ink)"
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })
+        ) : (
+          <text
+            x="1486"
+            y="498"
+            textAnchor="middle"
+            fontSize="25"
+            fontWeight="700"
+            fill="var(--quiet)"
+          >
+            {lines(entry.source, 25, 400, 1, true)[0]}
+          </text>
+        )}
+      </>
+    );
+  }
+
   function renderExperiment() {
+    if (isCover) {
+      return (
+        <>
+          <g transform="translate(72 162) scale(1.6)">
+            <Pixel index={index} />
+          </g>
+          <text x="200" y="246" fontSize="72" fontWeight="700">
+            {text}
+          </text>
+          <rect x={220 + text.length * 72} y="174" width="96" height="96" fill="var(--yellow)" />
+          <text x={232 + text.length * 72} y="246" fontSize="72">
+            {answer.c}
+          </text>
+          <text x="72" y="346" fontSize="34">
+            第一候选「{answer.c}」· 概率 {pct(answer.p)}
+          </text>
+          <text x="72" y="424" fontSize="28" fill="var(--quiet)">
+            2 层 · 8 个注意力头 · 27,520 参数浏览器本地推理
+          </text>
+          <rect x="1032" y="136" width="696" height="500" rx="24" fill="var(--fog)" />
+          <g transform="translate(1078 206)">
+            <text fontSize="30" fontWeight="700">
+              第 {layer + 1} 层 · H{head + 1}　{off ? "已关闭输出" : "注意力分布"}
+            </text>
+            {row.slice(0, 5).map((v, i) => (
+              <g key={i} transform={`translate(0 ${72 + i * 68})`}>
+                <text fontSize="28">{text[i]}</text>
+                <rect x="68" y="-22" width="388" height="24" fill="var(--cream)" />
+                <rect x="68" y="-22" width={388 * v} height="24" fill="var(--ink)" />
+                <text x="588" textAnchor="end" fontSize="28">
+                  {pct(v)}
+                </text>
+              </g>
+            ))}
+          </g>
+        </>
+      );
+    }
     if (isWide) {
       return (
         <>
@@ -580,23 +791,29 @@ export function Post({
         fontSize={isWide ? "30" : "38"}
       >
         <rect width={w} height={h} fill="var(--paper)" />
-        <text x="72" y={isWide ? 72 : 92} fontSize={isWide ? 26 : 30} letterSpacing="3">
+        <text x="72" y={isCover ? 66 : isWide ? 72 : 92} fontSize={isWide ? 26 : 30} letterSpacing="3">
           {kickerLabel}
         </text>
         <path
-          d={`M72 ${isWide ? 106 : 132}H${w - 72} M72 ${isWide ? 788 : h - 128}H${w - 72}`}
+          d={`M72 ${isCover ? 96 : isWide ? 106 : 132}H${w - 72} M72 ${isCover ? 672 : isWide ? 788 : h - 128}H${w - 72}`}
           stroke="var(--ink)"
           strokeWidth="2"
         />
 
-        {experiment ? renderExperiment() : isWide ? renderWide() : renderPortrait()}
+        {experiment
+          ? renderExperiment()
+          : isCover
+            ? renderCover()
+            : isWide
+              ? renderWide()
+              : renderPortrait()}
 
-        <text x="72" y={isWide ? 848 : h - 56} fontSize={isWide ? 25 : 28} fill="var(--quiet)">
+        <text x="72" y={isCover ? 726 : isWide ? 848 : h - 56} fontSize={isWide ? 25 : 28} fill="var(--quiet)">
           {sourceLabel}
         </text>
         <text
           x={w - 72}
-          y={isWide ? 848 : h - 56}
+          y={isCover ? 726 : isWide ? 848 : h - 56}
           textAnchor="end"
           fontSize={isWide ? 25 : 28}
           fontWeight="600"
@@ -609,7 +826,7 @@ export function Post({
       {!viewer && (
         <div className="postTools">
           <div className="filters">
-            {(["4:5", "16:9", "9:16"] as Ratio[]).map((r) => (
+            {(["16:9", "2.35:1", "4:5", "9:16"] as Ratio[]).map((r) => (
               <button key={r} aria-pressed={activeRatio === r} onClick={() => setRatio(r)}>
                 {DIMS[r].label}
               </button>
@@ -648,7 +865,12 @@ export function Post({
           </div>
 
           <div className="filters">
-            <button onClick={copyTweet}>{copied ? "已复制配文 ✓" : "复制 X 配文"}</button>
+            <button onClick={copyWeChat}>
+              {copiedMode === "wechat" ? "已复制公众号文案 ✓" : "复制公众号文案"}
+            </button>
+            <button onClick={copyTweet}>
+              {copiedMode === "x" ? "已复制 X 配文 ✓" : "复制 X 配文"}
+            </button>
             <button className="ink" onClick={save}>
               下载 PNG ↓
             </button>
