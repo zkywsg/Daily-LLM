@@ -5,7 +5,9 @@ import { LineSprite } from "./landscape";
 import {
   buildTweetCopy,
   buildWeChatCopy,
+  buildWeChatHtml,
   getCopy,
+  getWeChatParts,
   LINES,
   loadXHandle,
   saveXHandle,
@@ -98,12 +100,14 @@ export function Post({
   const [handle, setHandle] = useState<string>(() => loadXHandle());
   const [copiedMode, setCopiedMode] = useState<"wechat" | "x" | null>(null);
   const [error, fail] = useState(false);
+  const [showCopyPreview, setShowCopyPreview] = useState(false);
   const [previewImg, setPreviewImg] = useState<CompanionImage | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     setLang(initialLang);
+    setShowCopyPreview(false);
     setPreviewImg(null);
   }, [initialLang, entry.id]);
 
@@ -211,12 +215,45 @@ export function Post({
   }
 
   async function copyWeChat() {
+    const plain = buildWeChatCopy(entry, lang);
+    const svg = ref.current;
+    const style = svg ? svg.ownerDocument.defaultView?.getComputedStyle(svg) : null;
+    const resolveVar = (val: string) => {
+      const m = /^var\((--[\w-]+)\)$/.exec(val.trim());
+      return m && style ? style.getPropertyValue(m[1]).trim() || val : val;
+    };
+    const palette = style
+      ? {
+          ink: style.getPropertyValue("--ink").trim() || "currentColor",
+          quiet: style.getPropertyValue("--quiet").trim() || "currentColor",
+          cream: style.getPropertyValue("--cream").trim() || "transparent",
+          line: style.getPropertyValue("--line").trim() || "currentColor",
+          accent: resolveVar(meta.color),
+        }
+      : undefined;
+    const html = buildWeChatHtml(entry, lang, palette);
+
     try {
-      await navigator.clipboard.writeText(buildWeChatCopy(entry, lang));
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([plain], { type: "text/plain" }),
+          }),
+        ]);
+      } else {
+        await navigator.clipboard.writeText(plain);
+      }
       setCopiedMode("wechat");
       setTimeout(() => setCopiedMode(null), 1800);
     } catch {
-      fail(true);
+      try {
+        await navigator.clipboard.writeText(plain);
+        setCopiedMode("wechat");
+        setTimeout(() => setCopiedMode(null), 1800);
+      } catch {
+        fail(true);
+      }
     }
   }
 
@@ -905,6 +942,12 @@ export function Post({
             <button onClick={copyWeChat}>
               {copiedMode === "wechat" ? "已复制公众号文案 ✓" : "复制公众号文案"}
             </button>
+            <button
+              aria-pressed={showCopyPreview}
+              onClick={() => setShowCopyPreview((v) => !v)}
+            >
+              {showCopyPreview ? "收起文案" : "预览文案"}
+            </button>
             <button onClick={copyTweet}>
               {copiedMode === "x" ? "已复制 X 配文 ✓" : "复制 X 配文"}
             </button>
@@ -924,6 +967,43 @@ export function Post({
           {error && <p>操作失败，请重试或下载 PNG。</p>}
         </div>
       )}
+
+      {!viewer && !experiment && showCopyPreview && (() => {
+        const parts = getWeChatParts(entry, lang);
+        const charCount = buildWeChatCopy(entry, lang).replace(/\s+/g, "").length;
+        return (
+          <section
+            className="wechatPreview"
+            aria-label={lang === "en" ? "WeChat copy preview" : "公众号文案预览"}
+          >
+            <div className="wechatPreviewHead">
+              <b>{lang === "en" ? "WeChat Layout Preview" : "公众号短版排版预览"}</b>
+              <span>
+                {lang === "en"
+                  ? `~${charCount} chars · paste-ready`
+                  : `约 ${charCount} 字 · 适配公众号粘贴`}
+              </span>
+            </div>
+            <div className="wechatPreviewBody">
+              <p className="wechatPreviewTitle">
+                <span className="wechatPreviewTag" style={{ background: accentFill }}>
+                  {parts.lineName}
+                </span>
+                {parts.title}
+              </p>
+              {parts.lead && <p className="wechatPreviewLead">{parts.lead}</p>}
+              {parts.bullets.length > 0 && (
+                <div className="wechatPreviewBullets">
+                  {parts.bullets.map((b, i) => (
+                    <p key={i}>· {b}</p>
+                  ))}
+                </div>
+              )}
+              {parts.footer && <p className="wechatPreviewFoot">{parts.footer}</p>}
+            </div>
+          </section>
+        );
+      })()}
 
       {companions.length > 0 && (
         <section className="companionPanel" aria-label={lang === "en" ? "Related backup images" : "相关备选配图"}>

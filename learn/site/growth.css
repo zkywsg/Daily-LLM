@@ -1947,3 +1947,81 @@ body {
   color: var(--quiet);
   font-family: ui-monospace, monospace;
 }
+
+/* ---- Concise WeChat Copy Preview inside Share Modal ---- */
+.wechatPreview {
+  margin-top: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+.wechatPreviewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wechatPreviewHead b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.wechatPreviewHead span {
+  font: 500 11px/1.3 ui-monospace, monospace;
+  color: var(--quiet);
+}
+.wechatPreviewBody {
+  background: var(--cream);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: 0.3px;
+}
+.wechatPreviewTitle {
+  margin: 0 0 10px;
+  padding-left: 9px;
+  border-left: 3px solid var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.wechatPreviewTag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: 1px;
+  color: var(--ink);
+}
+.wechatPreviewLead {
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.wechatPreviewBullets {
+  display: grid;
+  gap: 4px;
+  padding-left: 8px;
+}
+.wechatPreviewBullets p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+.wechatPreviewFoot {
+  margin: 10px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--quiet);
+}
