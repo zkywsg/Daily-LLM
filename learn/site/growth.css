@@ -65,15 +65,15 @@ body {
 .deskHeaderInner {
   max-width: 1480px;
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 10px 18px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 .deskBrandGroup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: none;
 }
 .deskMeta {
@@ -91,18 +91,29 @@ body {
   min-width: 0;
   justify-content: center;
 }
+.deskHeader .deskTracks button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.navSep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  flex: none;
+  margin: 0 2px;
+}
 .deskTools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex: none;
 }
 .deskSearch {
-  width: 176px;
+  width: 148px;
   transition: width 160ms ease;
 }
 .deskSearch:focus-within {
-  width: 214px;
+  width: 192px;
 }
 .atlas .drawerToggle {
   border: 1px solid var(--line);
@@ -1597,4 +1608,109 @@ body {
   text-align: center;
   font: 500 11.5px/1.4 ui-monospace, monospace;
   color: var(--quiet);
+}
+
+/* ---- Standalone GitHub Open-Source Projects Tab (Rail-Free) ---- */
+.ossList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  padding-bottom: 12px;
+  min-width: 0;
+}
+.ossCard {
+  background: var(--cream);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: 12px;
+  padding: 11px 14px 9px;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color 160ms ease, background-color 200ms ease;
+}
+.ossCard:hover {
+  border-color: color-mix(in srgb, var(--ink) 55%, var(--line));
+}
+.ossToggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 2px 0 4px;
+}
+.ossToggle:hover {
+  background: none;
+  color: var(--ink);
+}
+.ossToggle:hover .itemTitle {
+  color: var(--track0);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atlas .ossCard .itemTitle {
+  margin: 0;
+  font: 700 16px/1.42 Georgia, "Songti SC", serif;
+  color: var(--ink);
+}
+.atlas .ossCard .itemTake {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.56;
+  color: var(--quiet);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.atlas .ossCard.expanded .itemTake {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.ossRepo {
+  font: 600 11.5px/1.2 ui-monospace, monospace;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 210px;
+  min-width: 0;
+}
+.ossStars {
+  font: 700 11px/1.2 ui-monospace, monospace;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 45%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, var(--line));
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.ossFootBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ghLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font: 700 11.5px/1.4 system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ghLinkBtn:hover {
+  background: var(--track0);
+  color: var(--cream);
+}
+.ossBody {
+  background: var(--paper);
+}
+@media (max-width: 600px) {
+  .ossCard {
+    padding: 10px 12px 8px;
+  }
+  .ossRepo {
+    max-width: 140px;
+  }
 }

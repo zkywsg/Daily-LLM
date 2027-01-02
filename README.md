@@ -10,7 +10,7 @@
 
 **无需安装，浏览器点开即用** · 支持桌面与手机 · 内置 `中 / EN` 切换
 
-[🗺️ 演进地图](https://zkywsg.github.io/Daily-LLM/#map)　·　[🔥 行业大事件](https://zkywsg.github.io/Daily-LLM/#event)　·　[🧪 迷你 GPT 实验](https://zkywsg.github.io/Daily-LLM/#model)　·　[🖼️ X 图卡导出](https://zkywsg.github.io/Daily-LLM/#share)
+[🗺️ 演进地图](https://zkywsg.github.io/Daily-LLM/#map)　·　[🔥 行业大事件](https://zkywsg.github.io/Daily-LLM/#event)　·　[🐙 开源项目](https://zkywsg.github.io/Daily-LLM/#oss)　·　[🧪 迷你 GPT 实验](https://zkywsg.github.io/Daily-LLM/#model)　·　[🖼️ X 图卡导出](https://zkywsg.github.io/Daily-LLM/#share)
 
 <br>
 
@@ -70,6 +70,7 @@
 
 - **时间段分布**：`1943–2011` **29 条** · `2012–2016` **35 条** · `2017–2021` **48 条** · `2022–2027` **324 条**（事件覆盖 2022–2026 全部 60 个月 + 2027-01 最新披露）
 - **演进地图**：[`#map`](https://zkywsg.github.io/Daily-LLM/#map) 共 **108 个节点、112 条演化/对照连线**，默认全幅居中展示，滚轮缩放、拖动平移，点击节点后右侧阅读小窗流动展开
+- **独立开源项目分栏（不混入时间轴）**：[`#oss`](https://zkywsg.github.io/Daily-LLM/#oss) 精选 **30 个** 爆款 AI GitHub 仓库（OpenClaw、REA、OpenCode、Orca、T3 Code、Matt Pocock Skills、Caveman、llama.cpp、Ollama、vLLM、SGLang、Unsloth、ComfyUI、Dify、n8n、nanochat 等），按 Agent/编程、技能包、推理部署、视觉工作流、极简学习 5 类独立浏览
 - **更多直达**：[`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn)（3×3 卷积演示）· [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
 ## 从手算到训练（21 篇中文教程）
@@ -84,7 +85,7 @@
 
 ## 本地运行与数据位置
 
-- **数据正本**：[`learn/data/timeline.json`](learn/data/timeline.json)（436 条）与 [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **数据正本**：[`learn/data/timeline.json`](learn/data/timeline.json)（436 条）、[`learn/data/github-projects.json`](learn/data/github-projects.json)（30 个独立开源项目）与 [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
 - **网站源码**：[`learn/site/`](learn/site/)（`events.ts`、`map.tsx`、`website.tsx`、`post.tsx`）
 
 ```bash

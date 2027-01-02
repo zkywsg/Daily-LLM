@@ -1,0 +1,994 @@
+{
+  "projects": [
+    {
+      "id": "oss-openclaw",
+      "repo": "openclaw/openclaw",
+      "category": "agent",
+      "stars": "390K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/openclaw/openclaw",
+      "tags": [
+        "本地助手",
+        "自写技能",
+        "IM 网关"
+      ],
+      "zh": {
+        "title": "OpenClaw · 全网现象级自托管个人 AI 助手网关",
+        "take": "前身 Clawdbot / Moltbot，把 LLM 直接接进 WhatsApp、Telegram、Slack、iMessage 与本机 Shell，还能自己编写新技能自我扩展。",
+        "points": [
+          "常驻本机或私有服务器，打通 50+ 聊天应用、浏览器自动化与智能家居控制",
+          "具备自写 Skills 模块的递归扩展能力，把常用操作沉淀为可复用指令",
+          "GitHub 史上增长最快的现象级 AI 开源项目之一，引爆个人 Agent 浪潮"
+        ],
+        "context": "让 AI 走出浏览器标签页、真正住在你的日常聊天软件与操作系统里。"
+      },
+      "en": {
+        "title": "OpenClaw · Viral Self-Hosted Personal AI Agent Gateway",
+        "take": "Originally Clawdbot/Moltbot, it bridges frontier LLMs directly into WhatsApp, Telegram, Slack, iMessage, and your local shell—and writes its own new skills.",
+        "points": [
+          "Runs always-on locally or on a private server with 50+ messaging and device integrations",
+          "Self-extending Skills system lets the agent package recurring workflows automatically",
+          "One of the fastest-growing open-source projects in GitHub history"
+        ],
+        "context": "Moves AI out of browser tabs and straight into your everyday messaging apps and OS."
+      }
+    },
+    {
+      "id": "oss-rea",
+      "repo": "morluto/rea",
+      "category": "agent",
+      "stars": "490K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/morluto/rea",
+      "tags": [
+        "逆向工程",
+        "MCP",
+        "二进制分析"
+      ],
+      "zh": {
+        "title": "REA（Reverse Engineer Anything）· 让编码 Agent 直接逆向闭源软件",
+        "take": "通过 MCP 把 AI 编程助手直连 Ghidra、IDA 与 Hopper，直接剖析编译后的二进制、Android 包与压缩前端代码。",
+        "points": [
+          "无需原始源码即可自动定位核心函数、还原数据结构与协议逻辑",
+          "原生支持 Ghidra / Hopper / IDA 等专业反编译工具链与本地沙箱分析",
+          "2026–2027 现象级爆款，重新定义了软件安全审计与兼容性分析效率"
+        ],
+        "context": "把过去只有资深逆向大神才摸得透的二进制世界，首次向普通 Agent 工作流打开大门。"
+      },
+      "en": {
+        "title": "REA (Reverse Engineer Anything) · MCP Bridge for AI Reverse Engineering",
+        "take": "Connects coding agents directly to Ghidra, IDA, and Hopper via MCP so agents can inspect compiled binaries, mobile apps, and minified web code without source access.",
+        "points": [
+          "Maps unknown binary functions, data structures, and API protocols autonomously",
+          "Integrates cleanly with standard decompiler toolchains via Model Context Protocol",
+          "Reshaped security auditing, interoperability research, and legacy code recovery"
+        ],
+        "context": "Opens deep binary analysis—once reserved for veteran reversers—to everyday agent loops."
+      }
+    },
+    {
+      "id": "oss-opencode",
+      "repo": "anomalyco/opencode",
+      "category": "agent",
+      "stars": "239K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/anomalyco/opencode",
+      "tags": [
+        "终端 Agent",
+        "模型无关",
+        "MCP"
+      ],
+      "zh": {
+        "title": "OpenCode · 模型无关的开源编程 Agent 控制中枢",
+        "take": "不绑定任何单一厂商，支持并行拉起多个自主编程 Agent、自由接入闭源或开源模型，并提供清晰的成本追踪与 MCP 扩展。",
+        "points": [
+          "原生支持多 Agent 并发任务、细粒度事件钩子插件与远程/本地 MCP 服务器",
+          "内置透明 Token 花费统计与会话分享，适合多模型混搭的工程团队",
+          "成为开源生态对标闭源终端编程工具的头号选择之一"
+        ],
+        "context": "不想被某一家 API 锁死又想拥有顶级终端编程体验，OpenCode 是绕不开的底座。"
+      },
+      "en": {
+        "title": "OpenCode · Model-Agnostic Open-Source Coding Agent",
+        "take": "Run parallel autonomous coding agents across frontier or open-weight models with native MCP plugins, granular event hooks, and transparent spend tracking.",
+        "points": [
+          "Decouples terminal coding workflows from any single model vendor",
+          "Supports parallel agent sessions, custom personas, and shareable debug logs",
+          "Widely adopted open alternative to proprietary CLI coding suites"
+        ],
+        "context": "The premier open foundation for teams mixing multiple frontier and local coding models."
+      }
+    },
+    {
+      "id": "oss-orca",
+      "repo": "stablyai/orca",
+      "category": "agent",
+      "stars": "18K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/stablyai/orca",
+      "tags": [
+        "Agent 舰队",
+        "多工作区",
+        "跨端"
+      ],
+      "zh": {
+        "title": "Orca · 并行调度多台编程 Agent 的开源工作台（ADE）",
+        "take": "采用自带一切（BYO）理念，统一编排 Claude Code、Codex、Grok、Aider、Cline，还支持从手机或 Slack 远程派单。",
+        "points": [
+          "同时在独立工作区跑多只不同模型的编码 Agent，避免改文件互相打架",
+          "支持从手机端、Slack 或 Linear 直接触发任务并审阅 PR 进度",
+          "专注“管理一支 AI 开发小队”的下一代 Agent 开发环境（ADE）"
+        ],
+        "context": "当每人同时开 5 个 Agent 写代码时，痛点不再是补全速度，而是谁来调度它们。"
+      },
+      "en": {
+        "title": "Orca · Open-Source Agent Development Environment (ADE)",
+        "take": "A bring-your-own-agent workbench for running parallel fleets of Claude Code, Codex, Aider, or Cline across isolated workspaces—with mobile and Slack triggers.",
+        "points": [
+          "Isolates concurrent agent branches so parallel edits never collide",
+          "Dispatches and monitors tasks from Slack, Linear, or mobile check-ins",
+          "Built for supervising teams of coding agents rather than single tabs"
+        ],
+        "context": "Once you run five coding agents at once, orchestration replaces autocomplete as the real bottleneck."
+      }
+    },
+    {
+      "id": "oss-t3code",
+      "repo": "pingdotgg/t3code",
+      "category": "agent",
+      "stars": "100K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/pingdotgg/t3code",
+      "tags": [
+        "手机遥控",
+        "跨设备",
+        "会话续跑"
+      ],
+      "zh": {
+        "title": "T3 Code · 把桌面终端 Agent 装进口袋，随时随地续跑",
+        "take": "专治“出门离开电脑就没法看 Agent 跑完没”的痛点，手机端无缝接管电脑或服务器上的终端编码会话。",
+        "points": [
+          "实时同步终端日志、审批弹窗与代码变更，地铁上也能点放行或改指令",
+          "支持多端无缝切换，电脑合盖后任务照样在远端跑完并推送通知",
+          "带火“人在外地，Agent 在家打工”的新一代远程 Vibe Coding 体验"
+        ],
+        "context": "编程 Agent 从几分钟变成几小时后，跨设备接力立刻成了刚需。"
+      },
+      "en": {
+        "title": "T3 Code · Take Desktop Coding Agent Sessions Anywhere",
+        "take": "Solves mobile continuity for CLI agents—letting developers monitor, approve, and steer long-running desktop or server coding sessions straight from a phone.",
+        "points": [
+          "Mirrors live logs, permission prompts, and diffs across desktop and mobile clients",
+          "Keeps long tasks running remotely even when your laptop lid closes",
+          "Popularized the 'manage your agents from the couch' workflow"
+        ],
+        "context": "As coding runs stretch from minutes into hours, mobile handoff turns into an essential tool."
+      }
+    },
+    {
+      "id": "oss-openhands",
+      "repo": "All-Hands-AI/OpenHands",
+      "category": "agent",
+      "stars": "60K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/All-Hands-AI/OpenHands",
+      "tags": [
+        "SWE-bench",
+        "沙箱",
+        "全自动"
+      ],
+      "zh": {
+        "title": "OpenHands（原 OpenDevin）· 开源软件工程自主 Agent 标杆",
+        "take": "在隔离沙箱里像人类工程师一样读写代码、跑终端、搜网页和修测试，长期霸榜 SWE-bench 开源路线。",
+        "points": [
+          "内置完整的 Docker 沙箱执行器、文件编辑器与无头浏览器工具",
+          "支持从 GitHub Issue 直接自动定位 Bug、写测试并提交可合并 PR",
+          "社区活跃度高，是评测和研究端到端代码 Agent 的经典基线"
+        ],
+        "context": "如果你想搞懂“给一个 Issue、还一个 PR”的底层闭环是怎么跑的，看它就够了。"
+      },
+      "en": {
+        "title": "OpenHands (ex-OpenDevin) · Open Autonomous Software Engineer",
+        "take": "A sandboxed autonomous developer that edits files, runs shells, browses docs, and submits pull requests—serving as a long-running SWE-bench open baseline.",
+        "points": [
+          "Pairs Docker isolation with terminal, editor, and browser execution loops",
+          "Automates issue-to-PR workflows including test running and patch validation",
+          "Widely referenced open baseline for agentic software engineering research"
+        ],
+        "context": "The clearest open blueprint for understanding end-to-end issue-to-PR agent loops."
+      }
+    },
+    {
+      "id": "oss-cline",
+      "repo": "cline/cline",
+      "category": "agent",
+      "stars": "55K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/cline/cline",
+      "tags": [
+        "VS Code",
+        "人机审批",
+        "MCP"
+      ],
+      "zh": {
+        "title": "Cline · VS Code 生态最火的透明可控编码 Agent 插件",
+        "take": "每次改文件、跑命令都清晰列出 Diff 并经你确认，原生支持 Plan/Act 双模式与 MCP 外部工具挂载。",
+        "points": [
+          "无缝接入几乎所有 API 提供商与本地 Ollama 模型，零订阅绑定",
+          "Plan 模式先拆方案、Act 模式再动代码，极大减少大模型乱改仓库",
+          "内置浏览器测试能力，能自己截屏检查前端页面是否渲染炸掉"
+        ],
+        "context": "既想要自主多步执行，又怕 Agent 一把删库？Cline 的审批节奏拿捏得最稳。"
+      },
+      "en": {
+        "title": "Cline · Transparent Human-in-the-Loop Coding Agent for VS Code",
+        "take": "A beloved VS Code agent featuring explicit approval diffs, Plan/Act separation, headless browser verification, and universal MCP and model support.",
+        "points": [
+          "Works with nearly every frontier API and local Ollama endpoint",
+          "Plan/Act toggle cuts down reckless multi-file edits before execution",
+          "Captures screenshots to verify frontend changes visually"
+        ],
+        "context": "Balances autonomous multi-step power with crisp human approval checkpoints."
+      }
+    },
+    {
+      "id": "oss-aider",
+      "repo": "Aider-AI/aider",
+      "category": "agent",
+      "stars": "40K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/Aider-AI/aider",
+      "tags": [
+        "Git 原生",
+        "终端结对",
+        "仓库地图"
+      ],
+      "zh": {
+        "title": "Aider · 把 Git 玩成艺术的极客终端结对编程老将",
+        "take": "每改完一步自动生成规范 Git Commit、随时一键 /undo 回滚，靠 AST 驱动的 Repo Map 把大仓库精准塞进上下文。",
+        "points": [
+          "极度克制的命令行交互，几乎兼容所有开源和闭源大模型接口",
+          "独创基于 Tree-sitter 的代码仓库结构地图，用最少 Token 懂全局",
+          "内置 Architect / Editor 双模型分工模式，省钱又稳"
+        ],
+        "context": "浮躁的概念层出不穷，但 Aider 一直是老程序员心里最稳如老狗的终端搭子。"
+      },
+      "en": {
+        "title": "Aider · Git-Native Terminal Pair Programmer",
+        "take": "A lean CLI veteran that auto-commits clean Git diffs, supports instant /undo, and compresses whole codebases into context with a Tree-sitter Repo Map.",
+        "points": [
+          "Compatible with virtually every cloud API and local inference server",
+          "Tree-sitter repo map keeps large project structure inside tight token budgets",
+          "Architect/Editor dual-model mode pairs strong planners with cheap coders"
+        ],
+        "context": "Through every wave of hype, Aider stays the rock-solid terminal companion."
+      }
+    },
+    {
+      "id": "oss-browser-use",
+      "repo": "browser-use/browser-use",
+      "category": "agent",
+      "stars": "75K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/browser-use/browser-use",
+      "tags": [
+        "浏览器控制",
+        "GUI 自动化",
+        "多模态"
+      ],
+      "zh": {
+        "title": "Browser Use · 给任意 LLM 装上会看会点的真实浏览器",
+        "take": "结合 DOM 结构提取与网页截图视觉标注，让大模型像真人一样登录、填表、查机票、跑后台操作。",
+        "points": [
+          "几行 Python 代码即可拉起 Playwright 并赋予 Agent 完整网页交互能力",
+          "同时支持多标签页并发与复杂表单自动纠错重试",
+          "迅速成为网页自动化与 RPA 替代方案最受欢迎的开源桥梁"
+        ],
+        "context": "很多软件根本没有 API，但只要有网页界面，Browser Use 就能把它们变成 Agent 的工具。"
+      },
+      "en": {
+        "title": "Browser Use · Give Any LLM Eyes and Hands in a Real Browser",
+        "take": "Blends DOM extraction with visual element overlays so LLMs can click, scroll, fill forms, and complete multi-tab web workflows like a human.",
+        "points": [
+          "Wraps Playwright in a few lines of Python for rapid web automation",
+          "Handles multi-tab flows, dynamic UIs, and automatic error recovery",
+          "Popular open bridge for replacing brittle legacy RPA scripts"
+        ],
+        "context": "When an app refuses to offer an API, a real browser becomes the universal interface."
+      }
+    },
+    {
+      "id": "oss-mattpocock-skills",
+      "repo": "mattpocock/skills",
+      "category": "skills",
+      "stars": "340K+ ★",
+      "lang": "Markdown",
+      "url": "https://github.com/mattpocock/skills",
+      "tags": [
+        "Skills",
+        "工程规范",
+        "Claude Code"
+      ],
+      "zh": {
+        "title": "Matt Pocock's Skills · 全网疯抄的资深工程师 Agent 技能包",
+        "take": "没有一行复杂框架代码，全是从真实 .agents 目录里掏出来的 Markdown 工作流（/tdd、/grill-me、/diagnosing-bugs），却狂揽数十万 Star。",
+        "points": [
+          "把需求对齐、测试驱动开发、缺陷根因排查拆成小而美的可组合指令",
+          "直接复制进项目即可让 Claude Code、Codex 等 Agent 立刻变身严谨老手",
+          "标志开源社区从“拼代码行数”转向“拼工程经验沉淀（Skills）”"
+        ],
+        "context": "原来教好一个顶尖 Agent 最值钱的资产，不是庞大框架，而是几页写透了的经验手册。"
+      },
+      "en": {
+        "title": "Matt Pocock's Skills · Breakout Markdown Playbooks for Coding Agents",
+        "take": "Pulled straight from Matt Pocock's .agents folder, these compact Markdown workflows (/tdd, /grill-me, /diagnosing-bugs) turned practical engineering habits into viral agent skills.",
+        "points": [
+          "Packages real-world TDD, alignment interviews, and bug diagnosis as composable prompts",
+          "Drops straight into Claude Code, Codex, and compatible agent harnesses",
+          "Proved curated engineering judgment can beat sprawling frameworks"
+        ],
+        "context": "Shows why the hottest open-source repos of 2026–2027 are often crisp Markdown playbooks."
+      }
+    },
+    {
+      "id": "oss-karpathy-skills",
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "category": "skills",
+      "stars": "65K+ ★",
+      "lang": "Markdown",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "tags": [
+        "CLAUDE.md",
+        "防翻车",
+        "Karpathy"
+      ],
+      "zh": {
+        "title": "andrej-karpathy-skills · 把 Karpathy 的 AI 编程避坑指南变成规则文件",
+        "take": "提炼 Karpathy 公开吐槽 LLM 写代码的常见坏毛病，整理成即插即用的 CLAUDE.md / 规则集，专治过度封装与静默脑补。",
+        "points": [
+          "强约束 Agent 先讲清假设、优先最小改动、拒绝偷偷加没要求的抽象层",
+          "要求每次修改都有明确可验证目标，杜绝“看起来能跑其实全错”",
+          "几乎成了每个开发者新建 AI 编程仓库时的默认起手式文件"
+        ],
+        "context": "把大神在 X 上随手写的痛点总结工程化成规则，立竿见影让模型少犯 80% 蠢错。"
+      },
+      "en": {
+        "title": "andrej-karpathy-skills · Turning Karpathy's LLM Pitfalls into CLAUDE.md",
+        "take": "Codifies Andrej Karpathy's widely shared observations about LLM coding quirks into a drop-in ruleset that curbs over-engineering and silent assumptions.",
+        "points": [
+          "Enforces explicit assumptions, surgical minimal diffs, and zero unrequested abstractions",
+          "Requires clear verification criteria before declaring any task finished",
+          "Adopted widely as a day-one starter file for AI-assisted repositories"
+        ],
+        "context": "Turns sharp public observations into immediate, measurable guardrail gains."
+      }
+    },
+    {
+      "id": "oss-caveman",
+      "repo": "JuliusBrussee/caveman",
+      "category": "skills",
+      "stars": "42K+ ★",
+      "lang": "Markdown",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "tags": [
+        "省 Token",
+        "极简回复",
+        "幽默神器"
+      ],
+      "zh": {
+        "title": "Caveman · 逼 AI 说“原始人短话”，狠砍废话狂省 API 账单",
+        "take": "爆笑却极度实用的社区神器：强制 Agent 丢掉“好问题！我很乐意帮您…”等客套废话，改用极简技术电报体输出。",
+        "points": [
+          "在复杂多轮 Agent 循环中显著削减输出 Token 数、加快响应速度",
+          "只保留代码改动、关键报错与执行结论，人眼扫起来反而更清爽",
+          "堪称 2026–2027 开发者“抗 Token 账单焦虑”的代表性整活开源项目"
+        ],
+        "context": "AI 废话少一半，钱包和耐心都能多活一倍。"
+      },
+      "en": {
+        "title": "Caveman · Force Agents to Drop Fluff and Slash Output Tokens",
+        "take": "A hilarious yet practical viral prompt skill that strips conversational filler and makes agents communicate in terse technical shorthand to save tokens and time.",
+        "points": [
+          "Cuts verbose greetings and padding across long multi-turn agent loops",
+          "Keeps diffs, errors, and conclusions crisp and scannable for developers",
+          "Became a cult favorite for fighting runaway API token bills"
+        ],
+        "context": "Less polite filler means lower API bills and faster terminal feedback."
+      }
+    },
+    {
+      "id": "oss-ponytail",
+      "repo": "DietrichGebert/ponytail",
+      "category": "skills",
+      "stars": "28K+ ★",
+      "lang": "Markdown",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "tags": [
+        "极简主义",
+        "反过度设计",
+        "Prompt 层"
+      ],
+      "zh": {
+        "title": "Ponytail · 教 AI 像“最懒的资深架构师”一样写最少的代码",
+        "take": "给爱堆代码、爱造轮子的 Agent 戴上紧箍咒：能删代码绝不新增，能用原生 API 绝不引新库。",
+        "points": [
+          "优先搜索复用仓库既有函数与标准库，把代码膨胀率压到最低",
+          "把“少即是多”刻进审查步骤，有效遏制 Vibe Coding 留下的屎山",
+          "和 Caveman、Karpathy Skills 并称新一代轻量提示词三件套"
+        ],
+        "context": "AI 写代码不要钱之后，真正稀缺的能力变成了“敢于不写多余代码”。"
+      },
+      "en": {
+        "title": "Ponytail · Teach Your Agent to Think Like a Lazy Senior Dev",
+        "take": "Curbs bloated vibe-coded repos by training coding agents to prefer deletion, native platform APIs, and existing helpers over shiny new abstractions.",
+        "points": [
+          "Prioritizes reusing repo patterns and standard libraries before writing new code",
+          "Adds a simplicity gate against unnecessary dependencies and wrapper layers",
+          "Popular companion to Caveman and Karpathy Skills in minimalist agent setups"
+        ],
+        "context": "When generating code costs almost nothing, knowing what not to write becomes priceless."
+      }
+    },
+    {
+      "id": "oss-graphify",
+      "repo": "Graphify-Labs/graphify",
+      "category": "skills",
+      "stars": "35K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "tags": [
+        "知识图谱",
+        "代码理解",
+        "RAG"
+      ],
+      "zh": {
+        "title": "Graphify · 把整个代码库 + 文档 + SQL 一键织成 Agent 知识图谱",
+        "take": "不止切文本块！它把源码、配置、数据库 Schema 与 PDF 文档统一解析成可查询的结构化关系图，大幅降低长程检索幻觉。",
+        "points": [
+          "自动提取函数调用、表关联、接口依赖与文档引用形成全局知识网",
+          "为 Agent 提供精准的子图上下文，避免盲目 grep 拖爆窗口",
+          "适合中大型遗留仓库重构、微服务影响面评估与新人快速摸底"
+        ],
+        "context": "给大模型读代码装上“X 光透视眼”，让它先看清骨架再动刀。"
+      },
+      "en": {
+        "title": "Graphify · Turn Codebases, Docs & Schemas into an Agent Graph",
+        "take": "Ingests source code, configs, SQL schemas, and PDFs into a queryable structural knowledge graph tailored for accurate agent context retrieval.",
+        "points": [
+          "Maps call graphs, table joins, and doc references instead of flat text chunks",
+          "Feeds focused subgraphs to agents so large repos stop overflowing context",
+          "Shines during legacy refactors and cross-service impact analysis"
+        ],
+        "context": "Gives coding agents an X-ray view of architecture before they touch a line."
+      }
+    },
+    {
+      "id": "oss-auto-ontology",
+      "repo": "NVIDIA/auto-ontology",
+      "category": "skills",
+      "stars": "19K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "tags": [
+        "NVIDIA",
+        "Text-to-SQL",
+        "本体建模"
+      ],
+      "zh": {
+        "title": "NVIDIA auto-ontology · 自动从数据库建业务本体，治好 Text-to-SQL 幻觉",
+        "take": "企业数据查表最怕 AI 搞混“营收”“开票额”“净利”——它自动从元数据推导业务语义本体，让数据 Agent 真正听懂黑话。",
+        "points": [
+          "自动解析表结构、外键与历史查询模式生成统一业务术语图谱",
+          "大幅提高复杂多表 JOIN 与指标口径问答的准确率",
+          "NVIDIA 开源企业 Agent 基础设施版图中的关键拼图"
+        ],
+        "context": "大模型不缺 SQL 语法能力，缺的是你们公司表字段背后的真实业务定义。"
+      },
+      "en": {
+        "title": "NVIDIA auto-ontology · Semantic Business Graphs for Text-to-SQL Agents",
+        "take": "Automatically infers semantic business ontologies from database metadata so analytics agents know exactly what 'revenue' versus 'invoiced total' means.",
+        "points": [
+          "Derives shared metric definitions from schemas, keys, and sample queries",
+          "Sharply cuts hallucinated joins and miscalculated enterprise KPIs",
+          "Part of NVIDIA's growing open stack for reliable enterprise agents"
+        ],
+        "context": "Models already know SQL; they stumble on unspoken company definitions."
+      }
+    },
+    {
+      "id": "oss-fastmcp",
+      "repo": "jlowin/fastmcp",
+      "category": "skills",
+      "stars": "24K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/jlowin/fastmcp",
+      "tags": [
+        "MCP",
+        "工具封装",
+        "开发效率"
+      ],
+      "zh": {
+        "title": "FastMCP · 像写 FastAPI 一样几行装饰器造出 MCP 服务器",
+        "take": "把任意 Python 函数加上 @mcp.tool() 就能立刻暴露给 Claude、Cursor、OpenCode 等所有 Agent 调用，生态事实标准之一。",
+        "points": [
+          "自动从类型注解与文档字符串生成严谨的 JSON Schema",
+          "支持 stdio、SSE 与 Streamable HTTP 多种传输模式及鉴权中间件",
+          "让团队半小时就能把内部数据库、CRM 和运维脚本接进 AI 工作流"
+        ],
+        "context": "MCP 成了 AI 时代的 USB-C，而 FastMCP 就是最好用的那个电烙铁。"
+      },
+      "en": {
+        "title": "FastMCP · Build MCP Servers with FastAPI-Style Python Decorators",
+        "take": "Turn any Python function into a typed Model Context Protocol server with one decorator, ready for Claude, Cursor, OpenCode, and every MCP client.",
+        "points": [
+          "Generates strict JSON schemas automatically from type hints and docstrings",
+          "Supports stdio, SSE, Streamable HTTP, and authentication primitives",
+          "Lets teams expose internal tools and scripts to agents in minutes"
+        ],
+        "context": "If MCP is AI's USB-C port, FastMCP is the cleanest way to wire a device into it."
+      }
+    },
+    {
+      "id": "oss-llama-cpp",
+      "repo": "ggml-org/llama.cpp",
+      "category": "infra",
+      "stars": "95K+ ★",
+      "lang": "C/C++",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "tags": [
+        "本地推理",
+        "GGUF",
+        "跨平台"
+      ],
+      "zh": {
+        "title": "llama.cpp · 让消费级笔记本与手机也能飞跑大模型的底层传奇",
+        "take": "零重型依赖的纯 C/C++ 推理引擎，开创 GGUF 量化格式，把曾经需要百万机房的模型塞进你的 MacBook 与家用显卡。",
+        "points": [
+          "极致适配 Apple Silicon Metal、NVIDIA CUDA、AMD ROCm 与纯 CPU",
+          "从 2-bit 到 8-bit 丰富的量化方案平衡精度与显存占用",
+          "Ollama、LM Studio 等无数本地 AI 应用背后的共同发动机"
+        ],
+        "context": "没有 llama.cpp，开源大模型就只是大公司的玩具，永远飞不进普通人的电脑。"
+      },
+      "en": {
+        "title": "llama.cpp · The C/C++ Engine That Brought LLMs to Laptops",
+        "take": "A dependency-light C/C++ runtime and GGUF quantization ecosystem that runs frontier open-weight models smoothly on MacBooks, gaming GPUs, and edge devices.",
+        "points": [
+          "Optimized backends across Apple Metal, CUDA, ROCm, Vulkan, and CPU SIMD",
+          "Flexible 2-bit to 8-bit quantizations stretch modest VRAM dramatically",
+          "Core inference engine powering Ollama, LM Studio, and dozens of local apps"
+        ],
+        "context": "Turned open-weight LLMs from datacenter curiosities into personal software."
+      }
+    },
+    {
+      "id": "oss-ollama",
+      "repo": "ollama/ollama",
+      "category": "infra",
+      "stars": "165K+ ★",
+      "lang": "Go",
+      "url": "https://github.com/ollama/ollama",
+      "tags": [
+        "一键部署",
+        "本地 API",
+        "模型商店"
+      ],
+      "zh": {
+        "title": "Ollama · 大模型界的 Docker，一行命令本地跑起开源模型",
+        "take": "把复杂的下载权重、配置量化、启动 OpenAI 兼容 API 浓缩成 ollama run，成为开发者玩转本地模型的绝对入口。",
+        "points": [
+          "内置庞大开箱即用模型库，覆盖 Qwen、DeepSeek、Llama、Gemma、Muse",
+          "自动暴露本地 REST 接口，无缝对接 OpenCode、Cline、Open WebUI",
+          "大幅降低隐私敏感场景与离线编码的部署心理门槛"
+        ],
+        "context": "像当年 docker run 普及容器一样，ollama run 让每个开发者都能一分钟拥有私有模型。"
+      },
+      "en": {
+        "title": "Ollama · The 'Docker Run' Moment for Local Open-Weight Models",
+        "take": "Packages weight downloads, quantization setup, and OpenAI-compatible serving into one command—becoming the universal front door to local AI.",
+        "points": [
+          "One-line access to Qwen, DeepSeek, Llama, Gemma, and Muse checkpoints",
+          "Auto-exposes local APIs for OpenCode, Cline, and Open WebUI integrations",
+          "Drastically simplifies private offline experimentation and CI testing"
+        ],
+        "context": "What Docker did for containers, Ollama did for running local language models."
+      }
+    },
+    {
+      "id": "oss-vllm",
+      "repo": "vllm-project/vllm",
+      "category": "infra",
+      "stars": "68K+ ★",
+      "lang": "Python/CUDA",
+      "url": "https://github.com/vllm-project/vllm",
+      "tags": [
+        "PagedAttention",
+        "高吞吐",
+        "生产标准"
+      ],
+      "zh": {
+        "title": "vLLM · 靠 PagedAttention 把开源大模型线上服务吞吐拉爆数倍",
+        "take": "将操作系统虚拟内存分页思想搬进 KV Cache 管理，几乎成为全球云厂商与企业私有化部署大模型的默认事实标准。",
+        "points": [
+          "根治显存碎片化，在相同显卡下并发吞吐提升数倍至十余倍",
+          "持续跟进 FP8/FP4、推测解码、MLA 与混合线性注意力等最新架构",
+          "原生兼容 OpenAI API 协议，开箱即插企业生产网关"
+        ],
+        "context": "模型越卷越便宜的背后，一半功劳归算法，另一半功劳归 vLLM 这类推理引擎。"
+      },
+      "en": {
+        "title": "vLLM · High-Throughput Production Serving Built on PagedAttention",
+        "take": "Applied OS virtual-memory paging to KV cache management, becoming the de facto open-source inference engine for enterprise and cloud LLM serving.",
+        "points": [
+          "Virtually eliminates KV cache memory waste, multiplying concurrent throughput",
+          "Fast adoption of FP8/FP4, speculative decoding, MLA, and hybrid attention",
+          "Drop-in OpenAI-compatible API server ready for production clusters"
+        ],
+        "context": "Half of today's falling token prices come from model tweaks; the other half comes from engines like vLLM."
+      }
+    },
+    {
+      "id": "oss-sglang",
+      "repo": "sgl-project/sglang",
+      "category": "infra",
+      "stars": "22K+ ★",
+      "lang": "Python/CUDA",
+      "url": "https://github.com/sgl-project/sglang",
+      "tags": [
+        "RadixAttention",
+        "Agent 加速",
+        "前缀复用"
+      ],
+      "zh": {
+        "title": "SGLang · 专为多轮 Agent 与结构化输出打造的超快推理框架",
+        "take": "独创 RadixAttention 前缀树缓存，让多轮对话、长 System Prompt 与 JSON 约束生成的吞吐和延迟双双起飞。",
+        "points": [
+          "自动跨请求共享相同前缀 KV Cache，在 Agent 多步循环里狂省重复计算",
+          "原生正则/JSON 有限状态机加速，大幅压低结构化工具调用开销",
+          "与 vLLM 形成良性双雄竞速，不断刷低开源部署每百万 Token 成本"
+        ],
+        "context": "当应用从“一问一答”全面转向“一个任务调用 30 次模型”，RadixAttention 的威力直接拉满。"
+      },
+      "en": {
+        "title": "SGLang · Fast Serving Tailored for Multi-Turn Agents & Structured Outputs",
+        "take": "Uses RadixAttention prefix caching and fast constrained decoding to accelerate multi-turn agent loops, shared system prompts, and JSON tool calls.",
+        "points": [
+          "Reuses KV caches across branching requests to skip redundant prefill work",
+          "Compiles JSON/regex grammars for near-zero-overhead structured generation",
+          "Drives fierce healthy competition alongside vLLM on cost-per-million tokens"
+        ],
+        "context": "When one agent task triggers 30 model calls, prefix reuse stops feeling optional."
+      }
+    },
+    {
+      "id": "oss-unsloth",
+      "repo": "unslothai/unsloth",
+      "category": "infra",
+      "stars": "48K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/unslothai/unsloth",
+      "tags": [
+        "微调加速",
+        "省显存",
+        "GRPO"
+      ],
+      "zh": {
+        "title": "Unsloth · 单张消费卡也能把大模型微调提速 2–5 倍、显存砍掉 70%",
+        "take": "手写 Triton 反向传播内核消除冗余开销，还迅速跟进 GRPO/RLVR 强化学习微调，成独立开发者炼丹第一利器。",
+        "points": [
+          "无精度损失地大幅压低 LoRA / QLoRA 微调显存峰值，免费 Colab 也能跑",
+          "内置大量开箱即用 Notebook，覆盖 Qwen、Llama、Gemma 与推理模型",
+          "让“垂直领域小模型自训”从大厂专属变成周末个人项目"
+        ],
+        "context": "推理靠 llama.cpp，线上靠 vLLM，个人炼丹微调则离不开 Unsloth。"
+      },
+      "en": {
+        "title": "Unsloth · 2–5× Faster, 70% Less VRAM Fine-Tuning & GRPO",
+        "take": "Hand-written Triton kernels strip memory overhead from LoRA, QLoRA, and GRPO reinforcement fine-tuning—letting solo devs train models on a single consumer GPU.",
+        "points": [
+          "Zero-accuracy-loss speedups fit larger models onto free Colab or 24GB GPUs",
+          "Ships beginner-friendly notebooks for Qwen, Llama, Gemma, and reasoning tuning",
+          "Democratized custom domain fine-tuning into a weekend project"
+        ],
+        "context": "If llama.cpp owns local inference and vLLM owns serving, Unsloth owns accessible fine-tuning."
+      }
+    },
+    {
+      "id": "oss-open-webui",
+      "repo": "open-webui/open-webui",
+      "category": "infra",
+      "stars": "120K+ ★",
+      "lang": "Svelte/Python",
+      "url": "https://github.com/open-webui/open-webui",
+      "tags": [
+        "私有前端",
+        "RAG",
+        "多模型"
+      ],
+      "zh": {
+        "title": "Open WebUI · 颜值与功能双在线的开源自托管 ChatGPT 替代品",
+        "take": "一条 Docker 命令搭起团队内部 AI 工作台，无缝挂载 Ollama、OpenAI、Claude 与本地知识库 RAG。",
+        "points": [
+          "自带多用户权限、文档 RAG、联网搜索、语音对话与 Artifacts 实时预览",
+          "插件系统丰富，支持自定义 Python 管道与函数工具扩展",
+          "无数公司与高校搭建内网私有 AI 门户的零成本首选"
+        ],
+        "context": "有模型接口还不够，团队真正每天打开用的那个“漂亮壳子”往往就是 Open WebUI。"
+      },
+      "en": {
+        "title": "Open WebUI · Feature-Rich Self-Hosted AI Workspace",
+        "take": "A polished, Docker-ready ChatGPT alternative uniting Ollama, cloud APIs, team RBAC, built-in RAG, voice chat, and live artifacts in one self-hosted interface.",
+        "points": [
+          "Ships with user management, document RAG, web search, and Python pipelines",
+          "Connects cleanly to local models alongside OpenAI and Anthropic endpoints",
+          "Go-to zero-cost internal AI portal for startups, labs, and universities"
+        ],
+        "context": "Models provide the brain; Open WebUI provides the polished workspace teams actually open daily."
+      }
+    },
+    {
+      "id": "oss-comfyui",
+      "repo": "comfyanonymous/ComfyUI",
+      "category": "creative",
+      "stars": "98K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "tags": [
+        "节点流",
+        "图像视频",
+        "开源生态"
+      ],
+      "zh": {
+        "title": "ComfyUI · 开源 AI 图像与视频生成的绝对节点工作流霸主",
+        "take": "把扩散模型、FLUX、ControlNet、LoRA 与开源视频模型拆成可自由连线的有向无环图，新论文发布当天就能用上节点。",
+        "points": [
+          "极度高效的显存调度与缓存机制，复杂工作流也能在消费级显卡跑通",
+          "支持把一整套出图/视频管线导出为 JSON，一键复现或封装成 API 服务",
+          "影视特效、电商设计与独立创作者离不开的开源视觉“Blender”"
+        ],
+        "context": "在开源视觉生成界，模型可以换代，但大家的画布依然都是 ComfyUI。"
+      },
+      "en": {
+        "title": "ComfyUI · The Node-Graph Standard for Open Image & Video AI",
+        "take": "Breaks diffusion, FLUX, ControlNet, LoRA, and open video pipelines into modular DAG nodes—usually supporting brand-new research releases within hours.",
+        "points": [
+          "Smart VRAM offloading and caching run intricate workflows on consumer GPUs",
+          "Exports reproducible JSON pipelines ready for sharing or headless API serving",
+          "Serves as the open-source 'Blender' for AI artists and VFX teams"
+        ],
+        "context": "Models keep turning over, yet ComfyUI remains the canvas everyone builds on."
+      }
+    },
+    {
+      "id": "oss-dify",
+      "repo": "langgenius/dify",
+      "category": "creative",
+      "stars": "125K+ ★",
+      "lang": "TypeScript/Python",
+      "url": "https://github.com/langgenius/dify",
+      "tags": [
+        "LLMOps",
+        "工作流",
+        "知识库"
+      ],
+      "zh": {
+        "title": "Dify · 最受欢迎的开源 LLM 应用与可视化 Agent 编排平台",
+        "take": "把可视化工作流、RAG 知识库、Prompt 版本管理与 API 发布打包一体，让产品经理和开发者快速上线企业级 AI 应用。",
+        "points": [
+          "拖拽式编排分支、循环、工具调用与多模型节点，直观易交接",
+          "内置文档切片、混合检索与评估日志监控，覆盖从原型到线上全周期",
+          "中国团队打造却风靡全球开发者圈的代表性开源 LLMOps 明星"
+        ],
+        "context": "从“Demo 玩票”跨越到“公司里有人长期维护的 AI 工具”，Dify 是最省心的脚手架。"
+      },
+      "en": {
+        "title": "Dify · Open-Source Visual LLM App & Agent Orchestration Platform",
+        "take": "Combines visual workflow builders, managed RAG pipelines, prompt versioning, and instant API deployment to take AI apps cleanly from prototype to production.",
+        "points": [
+          "Drag-and-drop canvas for branching logic, loops, tools, and multi-model routing",
+          "Includes document chunking, hybrid retrieval, observability, and API keys",
+          "Globally adopted open-source LLMOps star for product and engineering teams"
+        ],
+        "context": "Turns fragile weekend prototypes into maintainable internal apps teams can actually operate."
+      }
+    },
+    {
+      "id": "oss-n8n",
+      "repo": "n8n-io/n8n",
+      "category": "creative",
+      "stars": "150K+ ★",
+      "lang": "TypeScript",
+      "url": "https://github.com/n8n-io/n8n",
+      "tags": [
+        "自动化",
+        "AI 节点",
+        "SaaS 互联"
+      ],
+      "zh": {
+        "title": "n8n · 接管全栈 SaaS 工作流的开源自动化神器（AI 时代翻红巅峰）",
+        "take": "原生集成数百个办公与开发服务，再插上 AI Agent / MCP 节点，一个人就能拼出自动化客服、线索筛选与舆情日报。",
+        "points": [
+          "可视化节点流与手写 JS/Python 代码块无缝混用，自由度远超封闭工具",
+          "支持自托管、无高额按步计费陷阱，独立开发者与中小企业最爱",
+          "凭借超强 AI Agent 编排体验在 2025–2026 迎来爆发式二次增长"
+        ],
+        "context": "让 AI 真正产生商业回报的往往不是炫酷聊天，而是 n8n 里默默跑着的定时自动化流。"
+      },
+      "en": {
+        "title": "n8n · Fair-Code Workflow Automation Supercharged with AI Agents",
+        "take": "Connects hundreds of SaaS apps with built-in AI Agent and MCP nodes—letting solo builders ship automated triage, research digests, and ops pipelines effortlessly.",
+        "points": [
+          "Blends visual nodes seamlessly with custom JavaScript and Python steps",
+          "Self-hostable with predictable costs compared to closed per-task tools",
+          "Surged in popularity as the practical glue connecting agents to real business apps"
+        ],
+        "context": "The unglamorous scheduled workflows inside n8n often pay for themselves faster than flashy chatbots."
+      }
+    },
+    {
+      "id": "oss-markitdown",
+      "repo": "microsoft/markitdown",
+      "category": "creative",
+      "stars": "78K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/microsoft/markitdown",
+      "tags": [
+        "文档解析",
+        "Markdown",
+        "RAG 预处理"
+      ],
+      "zh": {
+        "title": "MarkItDown（微软）· 万物一键转干净 Markdown，专喂大模型",
+        "take": "把 PDF、Word、PPT、Excel、HTML 甚至音视频转录统统压成保留表格与层级的纯净 Markdown，省 Token 又提准度。",
+        "points": [
+          "极简 Python API 与命令行工具，并原生提供 MCP 服务封装",
+          "相比暴力抽纯文本，保留标题、列表和表格结构让 LLM 理解力倍增",
+          "成为几乎所有 RAG 管道与 Agent 读文档前必过的“净水器”"
+        ],
+        "context": "给大模型喂干净的 Markdown，常常比换更贵一档的模型还管用。"
+      },
+      "en": {
+        "title": "MarkItDown (Microsoft) · Convert Everything into Clean LLM-Ready Markdown",
+        "take": "Turns PDFs, Office docs, spreadsheets, HTML, and media transcripts into crisp Markdown preserving tables and headings—complete with MCP support.",
+        "points": [
+          "Minimal Python utility and CLI that cuts parsing boilerplate dramatically",
+          "Retains structural hierarchy so RAG retrieval and summarization stay accurate",
+          "Became a standard preprocessing step across modern agent document pipelines"
+        ],
+        "context": "Clean Markdown inputs often boost accuracy more cheaply than upgrading model tiers."
+      }
+    },
+    {
+      "id": "oss-nanochat",
+      "repo": "karpathy/nanochat",
+      "category": "learn",
+      "stars": "52K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/karpathy/nanochat",
+      "tags": [
+        "Karpathy",
+        "百美元训 GPT",
+        "全栈极简"
+      ],
+      "zh": {
+        "title": "nanochat（Karpathy）· “100 美元能买到的最好 ChatGPT”，全栈零黑盒",
+        "take": "继 nanoGPT 后的全新力作：在单台 8×H100 节点上用大约一箱油钱（$48–$100）跑通分词、预训练、微调、评测与推理全链路。",
+        "points": [
+          "依赖极少、代码通透，彻底拆穿闭源聊天助手的神秘面纱",
+          "一条脚本端到端复现现代对话大模型生命周期并支持速度竞速（speedrun）",
+          "成为 2026–2027 全球学习“亲手造大模型”的头号教科书级仓库"
+        ],
+        "context": "读一百篇公众号科普，不如亲手把 nanochat 从分词到对话跑通一遍。"
+      },
+      "en": {
+        "title": "nanochat (Karpathy) · The Best ChatGPT That $100 Can Buy",
+        "take": "Andrej Karpathy's dependency-lite, hackable full-stack pipeline covering tokenization, pre-training, fine-tuning, eval, and CLI chat on a single GPU node for ~$48–$100.",
+        "points": [
+          "End-to-end transparent codebase stripping away heavy framework magic",
+          "Encourages community speedruns optimizing cost-to-quality training recipes",
+          "Successor to nanoGPT as the favorite hands-on classroom for building LLMs"
+        ],
+        "context": "Running nanochat once teaches more than reading a hundred high-level explainers."
+      }
+    },
+    {
+      "id": "oss-nanogpt",
+      "repo": "karpathy/nanoGPT",
+      "category": "learn",
+      "stars": "48K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/karpathy/nanoGPT",
+      "tags": [
+        "入门圣经",
+        "300 行",
+        "PyTorch"
+      ],
+      "zh": {
+        "title": "nanoGPT · 约 300 行可读代码手搓 GPT-2 的永恒经典",
+        "take": "把复杂的分布式大模型压缩成一页能从头读到尾的干净 PyTorch 代码，至今仍是初学者理解 Transformer 训练的第一站。",
+        "points": [
+          "零过度抽象，model.py 和 train.py 清晰对应论文里的每一行公式",
+          "几分钟就能在单张消费级显卡甚至 MacBook 上训练莎士比亚文本生成器",
+          "配套 B 站 / YouTube 千万播放神课“Let's build GPT from scratch”"
+        ],
+        "context": "如果一个人这辈子只读懂一个 AI 开源仓库，大多数人会选 nanoGPT。"
+      },
+      "en": {
+        "title": "nanoGPT · The Classic ~300-Line GPT-2 Teaching Repo",
+        "take": "Strips GPT training down to roughly 300 lines of crystal-clear PyTorch—still the gold-standard starting point for understanding Transformers end to end.",
+        "points": [
+          "Zero framework bloat; model.py and train.py mirror core paper equations directly",
+          "Trains a playful Shakespeare generator on a laptop or single GPU in minutes",
+          "Paired with Karpathy's iconic 'Let's build GPT from scratch' lecture"
+        ],
+        "context": "If you read only one AI repository all year, make it nanoGPT."
+      }
+    },
+    {
+      "id": "oss-llm-c",
+      "repo": "karpathy/llm.c",
+      "category": "learn",
+      "stars": "32K+ ★",
+      "lang": "C/CUDA",
+      "url": "https://github.com/karpathy/llm.c",
+      "tags": [
+        "裸写 CUDA",
+        "无 PyTorch",
+        "底层性能"
+      ],
+      "zh": {
+        "title": "llm.c · 扔掉 PyTorch，用纯 C 与原生 CUDA 裸写大模型训练",
+        "take": "直接贴着 GPU 硬件写前向、反向传播与通信内核，证明不用庞大 Python 框架也能在多卡集群高速复现 GPT-2 训练。",
+        "points": [
+          "彻底揭开 PyTorch Autograd 黑盒，手把手展示矩阵乘、LayerNorm 与交叉熵的 CUDA 实现",
+          "训练速度与内存效率直逼甚至优于重型工业框架",
+          "AI 系统工程师理解 Tensor Core、HBM 带宽与算子融合的绝佳教材"
+        ],
+        "context": "看懂了 llm.c，你就再也不会觉得 GPU 集群算力调优是什么玄学了。"
+      },
+      "en": {
+        "title": "llm.c · Training LLMs in Pure C & Raw CUDA Without PyTorch",
+        "take": "Reproduces GPT-2 pre-training directly in clean C and native CUDA kernels—peeling back autograd layers to expose how GPUs really crunch matrix math.",
+        "points": [
+          "Implements forward, backward, LayerNorm, and AdamW explicitly without heavy frameworks",
+          "Matches or beats mainstream Python frameworks on raw training throughput",
+          "Essential study guide for aspiring AI systems and kernel engineers"
+        ],
+        "context": "Demystifies GPU kernels, memory bandwidth, and training efficiency down to the metal."
+      }
+    },
+    {
+      "id": "oss-llms-from-scratch",
+      "repo": "rasbt/LLMs-from-scratch",
+      "category": "learn",
+      "stars": "72K+ ★",
+      "lang": "Python",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "tags": [
+        "系统教材",
+        "逐章代码",
+        "图解"
+      ],
+      "zh": {
+        "title": "LLMs-from-scratch · 从零手写大模型的保姆级逐章实战代码库",
+        "take": "Sebastian Raschka 打造的配套开源仓，从分词、注意力、预训练一路写到分类微调、指令微调与推理优化，插图和注释极度用心。",
+        "points": [
+          "配套畅销书《Build a Large Language Model (From Scratch)》，章节清晰循序渐进",
+          "不断增补 Qwen3、DeepSeek、MoE、LoRA 等现代前沿变体的独立可读实现",
+          "GitHub 最适合系统啃透 LLM 原理的常青学习项目之一"
+        ],
+        "context": "nanoGPT 教你直觉入门，LLMs-from-scratch 则帮你稳扎稳打建起完整知识树。"
+      },
+      "en": {
+        "title": "LLMs-from-scratch · Step-by-Step Illustrated LLM Implementation",
+        "take": "Sebastian Raschka's acclaimed companion repo walks chapter by chapter from tokenization and attention through pre-training, instruction tuning, and modern MoE/Qwen extensions.",
+        "points": [
+          "Cleanly structured PyTorch notebooks paired with clear diagrams and explanations",
+          "Regularly adds bonus standalone implementations of modern architectures and LoRA",
+          "One of GitHub's most reliable evergreen learning paths for LLM engineering"
+        ],
+        "context": "Pairs intuition with systematic depth across the full modern LLM lifecycle."
+      }
+    }
+  ]
+}

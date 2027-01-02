@@ -143,9 +143,15 @@ export function StorySprite({ kind }: { kind?: string }) {
     </svg>
   );
 }
-export function LineSprite({ line, id }: { line: "tech" | "model" | "event"; id?: string }) {
+export function LineSprite({
+  line,
+  id,
+}: {
+  line: "tech" | "model" | "event" | "oss";
+  id?: string;
+}) {
   if (id === "transformer-2017") return <Pixel index={0} />;
-  const idx = line === "tech" ? 2 : line === "model" ? 4 : 1;
+  const idx = line === "tech" ? 2 : line === "model" ? 4 : line === "oss" ? 3 : 1;
   return (
     <svg viewBox="0 0 16 13" shapeRendering="crispEdges" aria-hidden="true">
       {sprites[idx].flatMap((r, y) =>

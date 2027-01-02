@@ -5,6 +5,14 @@ import { LineSprite } from "./landscape";
 import { EvolutionMap } from "./map";
 import { Post } from "./post";
 import {
+  githubProjects,
+  OSS_CATEGORIES,
+  ossCategoryLabel,
+  projectToShareEntry,
+  type GitHubProject,
+  type OssCategory,
+} from "./github-projects";
+import {
   baseEntries,
   buildTweetCopy,
   getCopy,
@@ -82,6 +90,10 @@ const LINE_DESC: Record<LineId, { zh: string; en: string }> = {
   tech: { zh: "架构、算法与交互范式", en: "Architecture & paradigms" },
   model: { zh: "旗舰与开源世代演进", en: "Frontier & open models" },
   event: { zh: "技术里程碑与公司拐点", en: "Tech & industry shifts" },
+  oss: {
+    zh: "独立收录 · 改变 AI 工作流的爆款 GitHub 开源项目（不混入时间轴）",
+    en: "Standalone curated AI GitHub repos (separate from timeline)",
+  },
 };
 
 const MAP_NODE_TO_ENTRY: Record<string, string> = {
@@ -642,6 +654,8 @@ export default function Website({
   const [lang, setLang] = useState<Lang>("zh");
   const [filter, setFilter] = useState<Filter>("all");
   const [yearFilter, setYearFilter] = useState<YearFilter>("all");
+  const [ossCat, setOssCat] = useState<OssCategory>("all");
+  const [expandedOssIds, setExpandedOssIds] = useState<Record<string, boolean>>({});
   const [query, setQuery] = useState("");
   const [showAdd, setShowAdd] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -729,6 +743,10 @@ export default function Website({
     }
     if (h === "event" || h === "digest") {
       selectFilter("event");
+      return;
+    }
+    if (h === "oss" || h === "github") {
+      selectFilter("oss");
       return;
     }
     if (h === "model") {
@@ -952,7 +970,164 @@ export default function Website({
     tech: allEntries.filter((e) => e.line === "tech").length,
     model: allEntries.filter((e) => e.line === "model").length,
     event: allEntries.filter((e) => e.line === "event").length,
+    oss: githubProjects.length,
   };
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredOssProjects = githubProjects
+    .filter((p) => (ossCat === "all" ? true : p.category === ossCat))
+    .filter((p) => {
+      if (!normalizedQuery) return true;
+      const hay = [
+        p.repo,
+        p.lang,
+        p.stars,
+        ...p.tags,
+        p.zh.title,
+        p.zh.take,
+        ...p.zh.points,
+        p.zh.context,
+        p.en.title,
+        p.en.take,
+        ...p.en.points,
+        p.en.context,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(normalizedQuery);
+    });
+
+  function toggleOssExpand(id: string) {
+    setExpandedOssIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  function copyOssCaption(p: GitHubProject) {
+    copyTweet(projectToShareEntry(p));
+  }
+
+  function renderOssCard(p: GitHubProject) {
+    const c = lang === "en" ? p.en : p.zh;
+    const expanded = Boolean(expandedOssIds[p.id]);
+    const panelId = `oss-panel-${p.id}`;
+    return (
+      <article
+        key={p.id}
+        className={"ossCard" + (expanded ? " expanded" : "")}
+      >
+        <button
+          type="button"
+          className="ossToggle"
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={() => toggleOssExpand(p.id)}
+        >
+          <div className="itemMeta">
+            <b className="linePill" style={{ background: LINES.oss.color }}>
+              {ossCategoryLabel(p.category, lang)}
+            </b>
+            <code className="ossRepo">{p.repo}</code>
+            <span className="ossStars">{p.stars}</span>
+            <span className="subTag">{p.lang}</span>
+          </div>
+          <h2 className="itemTitle">{c.title}</h2>
+          <p className="itemTake">{c.take}</p>
+        </button>
+
+        <div className="itemFoot">
+          <button
+            type="button"
+            className="expandBtn"
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            onClick={() => toggleOssExpand(p.id)}
+          >
+            {expanded
+              ? lang === "en"
+                ? "Collapse ▴"
+                : "收起 ▴"
+              : lang === "en"
+                ? "Details ▾"
+                : "展开详情 ▾"}
+          </button>
+          <div className="ossFootBtns">
+            <button
+              type="button"
+              className="shotBtn"
+              onClick={() => openShot(projectToShareEntry(p), false)}
+            >
+              {lang === "en" ? "Card ↗" : "出图 ↗"}
+            </button>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              className="ghLinkBtn"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        {expanded && (
+          <div
+            id={panelId}
+            className="entryBody ossBody"
+            style={{ borderLeftColor: LINES.oss.color }}
+          >
+            <div className="metricRow">
+              {p.tags.map((t) => (
+                <span key={t} className="metricPill">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <section className="expandSec">
+              <small>{lang === "en" ? "HIGHLIGHTS" : "项目亮点"}</small>
+              <ul className="factList">
+                {c.points.map((pt, i) => (
+                  <li key={i}>{pt}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="expandSec">
+              <small>{lang === "en" ? "WHY IT MATTERS" : "为什么值得关注"}</small>
+              <p>{c.context}</p>
+            </section>
+            <div className="expandActions">
+              <button
+                type="button"
+                className="textBtn"
+                onClick={() => copyOssCaption(p)}
+              >
+                {copiedId === p.id
+                  ? lang === "en"
+                    ? "Copied ✓"
+                    : "已复制 ✓"
+                  : lang === "en"
+                    ? "Copy Caption"
+                    : "复制推荐语"}
+              </button>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+                className="srcLink"
+              >
+                {lang === "en" ? "Open Repository ↗" : "打开 GitHub 仓库 ↗"}
+              </a>
+              <button
+                type="button"
+                className="textBtn quiet collapseEnd"
+                onClick={() => toggleOssExpand(p.id)}
+              >
+                {lang === "en" ? "Collapse ▴" : "收起 ▴"}
+              </button>
+            </div>
+          </div>
+        )}
+      </article>
+    );
+  }
 
   if (viewer) {
     return (
@@ -1229,24 +1404,49 @@ export default function Website({
               </button>
             );
           })}
+          <span className="navSep" aria-hidden="true" />
+          <button
+            type="button"
+            className="ossTabBtn"
+            aria-pressed={filter === "oss"}
+            onClick={() => selectFilter("oss")}
+          >
+            <i style={{ background: LINES.oss.color }} aria-hidden="true" />
+            {lang === "en" ? LINES.oss.labelEn : LINES.oss.label} <em>{counts.oss}</em>
+          </button>
         </nav>
       </header>
 
       <main className="feedStream">
         <div className="subFilters">
           <div className="subFilterTop">
-            <div className="yearBar" role="group" aria-label="按年份筛选">
-              {YEAR_OPTIONS.map((y) => (
-                <button
-                  key={y.id}
-                  type="button"
-                  aria-pressed={yearFilter === y.id}
-                  onClick={() => setYearFilter(y.id)}
-                >
-                  {lang === "en" ? y.labelEn : y.label}
-                </button>
-              ))}
-            </div>
+            {filter === "oss" ? (
+              <div className="yearBar" role="group" aria-label="按开源项目分类筛选">
+                {OSS_CATEGORIES.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={ossCat === c.id}
+                    onClick={() => setOssCat(c.id)}
+                  >
+                    {lang === "en" ? c.labelEn : c.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="yearBar" role="group" aria-label="按年份筛选">
+                {YEAR_OPTIONS.map((y) => (
+                  <button
+                    key={y.id}
+                    type="button"
+                    aria-pressed={yearFilter === y.id}
+                    onClick={() => setYearFilter(y.id)}
+                  >
+                    {lang === "en" ? y.labelEn : y.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {!mobile && (
               <button
                 type="button"
@@ -1264,9 +1464,13 @@ export default function Website({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
-                lang === "en"
-                  ? "Filter models, tech, events..."
-                  : "筛选模型、技术或事件（如 Tibo / #DeClaude / MLA）"
+                filter === "oss"
+                  ? lang === "en"
+                    ? "Filter repos (e.g. OpenClaw / MCP / llama.cpp)"
+                    : "筛选项目（如 OpenClaw / REA / nanochat / MCP）"
+                  : lang === "en"
+                    ? "Filter models, tech, events..."
+                    : "筛选模型、技术或事件（如 Tibo / #DeClaude / MLA）"
               }
             />
             {query && (
@@ -1286,7 +1490,7 @@ export default function Website({
           <div className="trackNote">
             <i style={{ background: LINES[filter].color }} aria-hidden="true" />
             <span>{LINE_DESC[filter][lang]}</span>
-            <em>{filteredEntries.length}</em>
+            <em>{filter === "oss" ? filteredOssProjects.length : filteredEntries.length}</em>
           </div>
         )}
 
@@ -1369,7 +1573,17 @@ export default function Website({
           </section>
         )}
 
-        {groupedBuckets.length === 0 ? (
+        {filter === "oss" ? (
+          filteredOssProjects.length === 0 ? (
+            <p className="emptyTip">
+              {lang === "en"
+                ? "No matching GitHub projects. Try another category or clear search."
+                : "没有匹配的开源项目，试试切换分类或清空搜索词。"}
+            </p>
+          ) : (
+            <div className="ossList">{filteredOssProjects.map(renderOssCard)}</div>
+          )
+        ) : groupedBuckets.length === 0 ? (
           <p className="emptyTip">
             {lang === "en"
               ? "No matching entries. Try clearing filters or search."
@@ -1425,6 +1639,16 @@ export default function Website({
               </button>
             );
           })}
+          <span className="navSep" aria-hidden="true" />
+          <button
+            type="button"
+            className="ossTabBtn"
+            aria-pressed={filter === "oss"}
+            onClick={() => selectFilter("oss")}
+          >
+            <i style={{ background: LINES.oss.color }} aria-hidden="true" />
+            {lang === "en" ? LINES.oss.labelEn : LINES.oss.label} <em>{counts.oss}</em>
+          </button>
         </nav>
 
         <div className="deskTools">

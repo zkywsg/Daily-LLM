@@ -1,6 +1,6 @@
 import raw from "../data/timeline.json";
 
-export type LineId = "tech" | "model" | "event";
+export type LineId = "tech" | "model" | "event" | "oss";
 export type Era = "recent" | "classic";
 export type Lang = "zh" | "en";
 
@@ -58,6 +58,13 @@ export const LINES: Record<
     labelEn: "Big Event",
     short: "大事件",
     color: "var(--yellow)",
+  },
+  oss: {
+    id: "oss",
+    label: "开源项目",
+    labelEn: "GitHub",
+    short: "开源",
+    color: "var(--peach)",
   },
 };
 

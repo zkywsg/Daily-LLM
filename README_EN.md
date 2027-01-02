@@ -10,7 +10,7 @@
 
 **Nothing to install—just click and explore in your browser** · Desktop & Mobile · Built-in **`中 / EN`** toggle
 
-[🗺️ Evolution Map](https://zkywsg.github.io/Daily-LLM/#map) · [🔥 Industry Events](https://zkywsg.github.io/Daily-LLM/#event) · [🧪 Mini-GPT Lab](https://zkywsg.github.io/Daily-LLM/#model) · [🖼️ X Card Studio](https://zkywsg.github.io/Daily-LLM/#share)
+[🗺️ Evolution Map](https://zkywsg.github.io/Daily-LLM/#map) · [🔥 Industry Events](https://zkywsg.github.io/Daily-LLM/#event) · [🐙 GitHub Projects](https://zkywsg.github.io/Daily-LLM/#oss) · [🧪 Mini-GPT Lab](https://zkywsg.github.io/Daily-LLM/#model) · [🖼️ X Card Studio](https://zkywsg.github.io/Daily-LLM/#share)
 
 <br>
 
@@ -72,6 +72,7 @@ This 2-layer GPT (27,520 parameters) was trained in NumPy on rule-generated Chin
 
 - **By period**: `1943–2011` **29** · `2012–2016` **35** · `2017–2021` **48** · `2022–2027` **324** (60/60 months covered across 2022–2026 + Jan 2027 breaking stories)
 - **Evolution map**: [`#map`](https://zkywsg.github.io/Daily-LLM/#map) covers **108 nodes and 112 edges** in a full-canvas hero view with zoom, pan, track filtering, and a fluid click-to-expand reading drawer
+- **Standalone GitHub projects tab (separate from timeline)**: [`#oss`](https://zkywsg.github.io/Daily-LLM/#oss) curates **30** breakout AI repos (OpenClaw, REA, OpenCode, Orca, T3 Code, Matt Pocock Skills, Caveman, llama.cpp, Ollama, vLLM, SGLang, Unsloth, ComfyUI, Dify, n8n, nanochat, and more) across 5 categories
 - **Deep links**: [`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn) (3×3 convolution demo) · [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
 ## From pencil and paper to a trained model (21 Chinese lessons)
@@ -84,7 +85,7 @@ See [all 21 lessons](learn/README.md) and the [full curriculum](learn/ROADMAP.md
 
 ## Run Locally & Data Layout
 
-- **Data**: [`learn/data/timeline.json`](learn/data/timeline.json) (436 entries) and [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **Data**: [`learn/data/timeline.json`](learn/data/timeline.json) (436 entries), [`learn/data/github-projects.json`](learn/data/github-projects.json) (30 standalone GitHub repos), and [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
 - **Source**: [`learn/site/`](learn/site/) (`events.ts`, `map.tsx`, `website.tsx`, `post.tsx`)
 
 ```bash
