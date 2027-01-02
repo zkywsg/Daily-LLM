@@ -53,32 +53,118 @@ body {
   }
 }
 
+/* ---- Unified Desktop Top Header ---- */
+.deskHeader {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.deskHeaderInner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.deskBrandGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.deskMeta {
+  font: 600 11px/1 ui-monospace, monospace;
+  color: var(--quiet);
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: var(--cream);
+  white-space: nowrap;
+}
+.deskHeader .deskTracks {
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+.deskTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.deskSearch {
+  width: 210px;
+  transition: width 160ms ease;
+}
+.deskSearch:focus-within {
+  width: 248px;
+}
+
 /* ---- Desktop 2-Pane Split: Left Evolution Map + Right Vertical Stream ---- */
 .deskLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 460px;
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 520px);
+  gap: 24px;
   align-items: start;
   max-width: 1480px;
   margin: 0 auto;
-  min-height: 100vh;
+  padding: 18px 24px 48px;
+  min-height: calc(100vh - 58px);
+}
+.deskLayout > * {
+  min-width: 0;
 }
 .deskLayout .streamShell {
   max-width: none;
   margin: 0;
   border-inline: none;
+  min-width: 0;
 }
 .mapPane {
   position: sticky;
-  top: 0;
-  max-height: 100vh;
+  top: 75px;
+  max-height: calc(100vh - 93px);
   overflow-y: auto;
-  padding: 14px 20px 18px;
-  border-right: 1px solid var(--line);
-  background: var(--paper);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+}
+@media (min-width: 961px) {
+  .deskLayout .topDock {
+    display: none;
+  }
+  .deskLayout .subFilters .searchBox {
+    display: none;
+  }
+  .deskLayout .feedStream {
+    padding: 0;
+  }
+  .deskLayout .subFilters {
+    position: sticky;
+    top: 55px;
+    z-index: 15;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(8px);
+    padding: 4px 0 10px;
+    margin: 0 0 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  }
 }
 @media (max-width: 960px) {
+  .deskHeader {
+    display: none;
+  }
   .deskLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+    min-height: 100vh;
   }
   .mapPane {
     display: none;
@@ -86,6 +172,7 @@ body {
   .deskLayout .streamShell {
     max-width: 560px;
     margin: 0 auto;
+    width: 100%;
   }
 }
 @media (min-width: 601px) and (max-width: 960px) {
@@ -97,7 +184,7 @@ body {
 /* ---- Compact Evolution Map inside Left Pane ---- */
 .atlas .evo {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 .atlas .evo .mapTitle,
 .atlas .evo .mapTools,
@@ -113,18 +200,23 @@ body {
 }
 .atlas .evo .mapTitle {
   justify-content: space-between;
-  margin: 0 0 2px;
+  margin: 0;
+}
+.atlas .evo .mapHeadLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .atlas .evo .mapTitle small {
-  display: block;
-  font: 600 11px/1.3 ui-monospace, monospace;
-  letter-spacing: 0.8px;
+  font: 600 11px/1.2 ui-monospace, monospace;
+  letter-spacing: 0.4px;
   color: var(--quiet);
 }
 .atlas .evo .mapTitle h1 {
-  font: 700 24px/1.15 Georgia, "Songti SC", serif;
+  font: 700 18px/1.2 Georgia, "Songti SC", serif;
   color: var(--ink);
-  margin: 2px 0 0;
+  margin: 0;
 }
 .atlas .evo .mapTools {
   gap: 5px;
@@ -191,7 +283,7 @@ body {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  height: 418px;
+  height: 456px;
   touch-action: none;
   user-select: none;
   background: var(--sky);
@@ -360,8 +452,10 @@ body {
 }
 
 .atlas .evo .mapInfo {
-  border-top: 1px solid var(--line);
-  padding: 12px 0 6px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: 12px;
+  padding: 12px 14px;
   gap: 12px;
   align-items: flex-start;
   flex-wrap: nowrap;
@@ -372,7 +466,7 @@ body {
   flex: none;
   margin-top: 2px;
 }
-.atlas .evo .mapInfo > div {
+.atlas .evo .mapInfo > .mapInfoMain {
   flex: 1;
   min-width: 0;
 }
@@ -382,12 +476,12 @@ body {
   color: var(--quiet);
 }
 .atlas .evo .mapInfo h2 {
-  font: 700 20px/1.25 Georgia, "Songti SC", serif;
+  font: 700 17px/1.3 Georgia, "Songti SC", serif;
   margin: 2px 0 4px;
   color: var(--ink);
 }
 .atlas .evo .mapInfo p {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.55;
   color: var(--quiet);
   margin: 0;
@@ -404,11 +498,13 @@ body {
 .atlas .evo .mapInfo a:hover {
   text-decoration: underline;
 }
-.atlas .evo .mapInfoBtns {
+.atlas .evo .mapInfo > .mapInfoBtns {
   flex: none;
-  flex-direction: column;
-  align-items: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: 6px;
+  padding-top: 2px;
 }
 .atlas .evo .mapInfoBtns button {
   white-space: nowrap;
@@ -585,11 +681,14 @@ body {
 /* ---- Main Vertical Feed ---- */
 .feedStream {
   padding: 12px 20px 0;
+  min-width: 0;
 }
 .subFilters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-bottom: 12px;
+  min-width: 0;
 }
 .yearBar {
   display: flex;
@@ -597,6 +696,7 @@ body {
   gap: 5px;
   overflow-x: auto;
   scrollbar-width: none;
+  min-width: 0;
 }
 .yearBar::-webkit-scrollbar {
   display: none;
@@ -758,13 +858,16 @@ body {
 /* ---- Vertical Timeline Rail & In-Place Expandable Cards ---- */
 .rail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
 }
 .entryItem {
   position: relative;
   border-left: 1.5px dashed var(--line);
   margin-left: 5px;
-  padding: 0 0 18px 18px;
-  scroll-margin-top: 112px;
+  padding: 0 0 12px 18px;
+  scroll-margin-top: 120px;
+  min-width: 0;
 }
 .entryItem:last-child {
   border-left-color: transparent;
@@ -773,17 +876,24 @@ body {
 .dot {
   position: absolute;
   left: -6px;
-  top: 7px;
+  top: 15px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
 }
 .entryCard {
+  background: var(--cream);
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
   border-radius: 12px;
-  padding: 4px 8px 6px;
-  margin: -4px -8px 0;
-  transition: background-color 220ms ease, box-shadow 220ms ease;
+  padding: 11px 14px 9px;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color 160ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+.entryCard:hover {
+  border-color: color-mix(in srgb, var(--ink) 55%, var(--line));
 }
 .entryItem[data-highlight="true"] .entryCard {
   background: color-mix(in srgb, var(--yellow) 24%, var(--paper));
@@ -828,6 +938,12 @@ body {
 .src {
   font-size: 11.5px;
   color: var(--quiet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 .draftTag,
 .labTag,
@@ -845,19 +961,29 @@ body {
   background: var(--cream);
 }
 
-.itemTitle {
+.atlas .entryCard .itemTitle {
   margin: 0;
-  font: 700 19.5px/1.32 Georgia, "Songti SC", serif;
+  font: 700 16.5px/1.42 Georgia, "Songti SC", serif;
   color: var(--ink);
 }
-.entryItem.compact .itemTitle {
-  font-size: 17.5px;
+.atlas .entryItem.compact .entryCard .itemTitle {
+  font-size: 15.5px;
+  line-height: 1.44;
 }
-.itemTake {
-  margin: 5px 0 0;
-  font-size: 13.5px;
-  line-height: 1.58;
+.atlas .entryCard .itemTake {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.56;
   color: var(--quiet);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.atlas .entryItem.expanded .entryCard .itemTake {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
 }
 
 .itemFoot {
@@ -865,7 +991,9 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 55%, transparent);
 }
 .atlas .expandBtn {
   font-size: 12px;
@@ -878,15 +1006,17 @@ body {
   color: var(--ink);
 }
 .atlas .shotBtn {
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 3px 11px;
   font-size: 11.5px;
-  font-weight: 700;
-  background: var(--ink);
-  color: var(--cream);
+  font-weight: 600;
+  background: var(--paper);
+  color: var(--ink);
 }
 .atlas .shotBtn:hover {
-  background: var(--track0);
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--cream);
 }
 
@@ -894,7 +1024,7 @@ body {
 .entryBody {
   margin-top: 10px;
   padding: 12px 14px;
-  background: var(--cream);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-left-width: 3px;
   border-radius: 10px;
@@ -1055,7 +1185,7 @@ body {
   margin: 12px 0 14px;
 }
 .atlas .pap-copy h2 {
-  font-size: 22px;
+  font-size: 20px;
 }
 .atlas .pap-foot {
   display: grid;
@@ -1184,10 +1314,10 @@ body {
   padding: 14px 14px 0;
 }
 .atlas.phone .itemTitle {
-  font-size: 18px;
+  font-size: 16.5px;
 }
 .atlas.phone .entryItem.compact .itemTitle {
-  font-size: 16.5px;
+  font-size: 15.5px;
 }
 .atlas.phone .entryBody {
   padding: 11px 12px;
@@ -1203,11 +1333,20 @@ body {
   .feedStream {
     padding: 14px 14px 0;
   }
-  .itemTitle {
-    font-size: 18px;
+  .entryItem {
+    padding: 0 0 12px 14px;
   }
-  .entryItem.compact .itemTitle {
-    font-size: 16.5px;
+  .entryCard {
+    padding: 10px 12px 8px;
+  }
+  .src {
+    max-width: 145px;
+  }
+  .atlas .entryCard .itemTitle {
+    font-size: 16px;
+  }
+  .atlas .entryItem.compact .entryCard .itemTitle {
+    font-size: 15px;
   }
   .entryBody {
     padding: 11px 12px;

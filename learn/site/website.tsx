@@ -1254,6 +1254,84 @@ export default function Website({
     </div>
   );
 
+  const deskHeader = (
+    <header className="deskHeader">
+      <div className="deskHeaderInner">
+        <div className="deskBrandGroup">
+          <button type="button" className="brand" onClick={resetToHome}>
+            <Pixel index={0} />
+            <b>Daily LLM</b>
+          </button>
+          <span className="deskMeta">1948–2027</span>
+        </div>
+
+        <nav className="trackBar deskTracks" aria-label="按三条主线筛选">
+          <button
+            type="button"
+            aria-pressed={filter === "all"}
+            onClick={() => selectFilter("all")}
+          >
+            {lang === "en" ? "All" : "全部"} <em>{counts.all}</em>
+          </button>
+          {LINE_ORDER.map((id) => {
+            const m = LINES[id];
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filter === id}
+                onClick={() => selectFilter(id)}
+              >
+                <i style={{ background: m.color }} aria-hidden="true" />
+                {lang === "en" ? m.labelEn : m.label} <em>{counts[id]}</em>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="deskTools">
+          <label className="searchBox deskSearch">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                lang === "en" ? "Search models, tech, events..." : "搜索模型、技术或事件…"
+              }
+            />
+            {query && (
+              <button
+                type="button"
+                className="searchClear"
+                aria-label={lang === "en" ? "Clear search" : "清空搜索"}
+                onClick={() => setQuery("")}
+              >
+                ×
+              </button>
+            )}
+          </label>
+          <div className="langSeg" role="group" aria-label="语言切换">
+            <button type="button" aria-pressed={lang === "zh"} onClick={() => setLang("zh")}>
+              中
+            </button>
+            <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
+              EN
+            </button>
+          </div>
+          <button
+            type="button"
+            className={showAdd ? "addBtn active" : "addBtn"}
+            aria-label={showAdd ? "收起录入" : "快速录入一条"}
+            aria-expanded={showAdd}
+            onClick={() => setShowAdd((v) => !v)}
+          >
+            {showAdd ? "×" : "＋"}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+
   return (
     <div ref={rootRef} className={"paper atlas" + (mobile ? " phone" : "")}>
       {shot && (
@@ -1297,19 +1375,22 @@ export default function Website({
       {mobile ? (
         streamShell
       ) : (
-        <div className="deskLayout">
-          <aside className="mapPane" aria-label="AI 演进地图">
-            <EvolutionMap
-              item={mapItem}
-              pick={setMapItem}
-              capture={captureMilestone}
-              onOpenInFeed={openMilestoneInFeed}
-              hasFeedEntry={(m) => Boolean(findFeedEntryForMilestone(m))}
-              focusTick={mapFocusTick}
-            />
-          </aside>
-          {streamShell}
-        </div>
+        <>
+          {deskHeader}
+          <div className="deskLayout">
+            <aside className="mapPane" aria-label="AI 演进地图">
+              <EvolutionMap
+                item={mapItem}
+                pick={setMapItem}
+                capture={captureMilestone}
+                onOpenInFeed={openMilestoneInFeed}
+                hasFeedEntry={(m) => Boolean(findFeedEntryForMilestone(m))}
+                focusTick={mapFocusTick}
+              />
+            </aside>
+            {streamShell}
+          </div>
+        </>
       )}
     </div>
   );

@@ -168,7 +168,7 @@ function bound(v: View) {
 }
 const start = (span: number) => bound({ center: end - span / 2, span, y: 0 });
 
-const STAGE_HEIGHT = 418;
+const STAGE_HEIGHT = 456;
 
 export function EvolutionMap({
   item,
@@ -205,7 +205,7 @@ export function EvolutionMap({
   const left = view.center - view.span / 2;
   const dx = length / view.span;
   const x = (e: Milestone) => gutter + pad + (slot(e) - left) * dx;
-  const y = (e: Milestone) => 76 + lanes.indexOf(e.track) * (57 + extra(view.span) / 5) - view.y;
+  const y = (e: Milestone) => 78 + lanes.indexOf(e.track) * (64 + extra(view.span) / 5) - view.y;
   const links = edges.filter(([a, b]) => a === item.name || b === item.name);
   const near = new Set(links.flatMap(([a, b]) => [a, b]));
   near.add(item.name);
@@ -364,9 +364,9 @@ export function EvolutionMap({
   return (
     <section className="evo">
       <div className="mapTitle">
-        <div>
-          <small>1948 — 2026</small>
+        <div className="mapHeadLeft">
           <h1>演进地图</h1>
+          <small>1948—2027 · {events.length} 节点</small>
         </div>
         <div className="mapTools">
           <button type="button" onClick={() => preset(end)}>
@@ -469,7 +469,7 @@ export function EvolutionMap({
           {ticks.map((e) => (
             <path
               key={e.name}
-              d={"M" + x(e) + " 34V410"}
+              d={"M" + x(e) + " 34V448"}
               stroke="var(--ink)"
               strokeOpacity=".12"
               strokeDasharray="3 6"
@@ -635,13 +635,13 @@ export function EvolutionMap({
           step="any"
           onChange={(e) => set({ ...view, center: +e.target.value })}
         />
-        <span>2026</span>
+        <span>2027</span>
         <span>滚轮缩放 · 拖动平移</span>
       </div>
 
       <div className="mapInfo">
         <Sprite name={item.name} />
-        <div>
+        <div className="mapInfoMain">
           <small>
             {item.date || item.year}　/　{item.vendor || tracks[item.track]}
             {item === latest ? " · 最新" : ""}
