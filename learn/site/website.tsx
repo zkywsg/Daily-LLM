@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { getCompanionImages } from "./companion-media";
 import { Experiment, Pixel, useExperiment } from "./design/lab";
 import { events, releases, tracks, type Milestone } from "./events";
 import { LineSprite } from "./landscape";
 import { EvolutionMap } from "./map";
-import { Post, type Ratio } from "./post";
+import { Post } from "./post";
 import {
   githubProjects,
   OSS_CATEGORIES,
@@ -676,7 +675,6 @@ export default function Website({
     entry: TimelineEntry;
     experiment: boolean;
     lang: Lang;
-    ratio?: Ratio;
   } | null>(null);
 
   const [draftLine, setDraftLine] = useState<LineId>("event");
@@ -780,11 +778,7 @@ export default function Website({
       return;
     }
     if (h === "share") {
-      openShot(viewerEntry, false, lang, "16:9");
-      return;
-    }
-    if (h === "cover") {
-      openShot(viewerEntry, false, lang, "2.35:1");
+      openShot(viewerEntry, false, lang);
       return;
     }
     const direct = allEntries.find((e) => e.id === h);
@@ -871,14 +865,9 @@ export default function Website({
     openShot(entry, false);
   }
 
-  function openShot(
-    entry: TimelineEntry,
-    experiment = false,
-    nextLang: Lang = lang,
-    ratio?: Ratio,
-  ) {
+  function openShot(entry: TimelineEntry, experiment = false, nextLang: Lang = lang) {
     setLastActiveId(entry.id);
-    setShot({ entry, experiment, lang: nextLang, ratio });
+    setShot({ entry, experiment, lang: nextLang });
     onViewChange?.(experiment ? "实验图卡" : "分享图卡");
   }
 
@@ -1226,13 +1215,7 @@ export default function Website({
                     : "展开详情 ▾"}
             </button>
             <button type="button" className="shotBtn" onClick={() => openShot(entry, false)}>
-              {(() => {
-                const altCount = getCompanionImages(entry.id).length;
-                if (altCount > 0) {
-                  return lang === "en" ? `Card +${altCount} ↗` : `出图 · ${altCount}配图 ↗`;
-                }
-                return lang === "en" ? "Card ↗" : "出图 ↗";
-              })()}
+              {lang === "en" ? "Card ↗" : "出图 ↗"}
             </button>
           </div>
 
@@ -1756,7 +1739,7 @@ export default function Website({
           onClose={closeShot}
         >
           <div className="shotHead">
-            <strong>{shot.experiment ? "实验图卡 · 公众号 / X" : "分享图卡 · 公众号 / X"}</strong>
+            <strong>{shot.experiment ? "实验图卡 · X 分享" : "X 分享图卡"}</strong>
             <form method="dialog">
               <button aria-label="关闭截图">关闭 ×</button>
             </form>
@@ -1768,7 +1751,6 @@ export default function Website({
             lab={lab}
             experiment={shot.experiment}
             initialLang={shot.lang}
-            initialRatio={shot.ratio}
           />
         </dialog>
       )}

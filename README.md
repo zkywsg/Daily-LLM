@@ -40,8 +40,8 @@
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://zkywsg.github.io/Daily-LLM/#share"><img src=".github/assets/preview-xcard.png" alt="一键生成双语 X 图卡" width="100%"></a>
-<br><strong>🖼️ 一键生成公众号 / X 图卡</strong>
-<br><sub>默认 <strong>16:9 公众号横图</strong> + <strong>2.35:1 头条封面</strong>，支持 4:5 / 9:16、<code>@handle</code> 与一键复制公众号文案。</sub>
+<br><strong>🖼️ 一键生成双语 X 图卡</strong>
+<br><sub>导出 4:5 / 16:9 / 9:16 PNG，自定义 <code>@handle</code> 与一键复制配文。</sub>
 <br><a href="https://zkywsg.github.io/Daily-LLM/#share"><strong>打开图卡编辑器 ↗</strong></a>
 </td>
 </tr>

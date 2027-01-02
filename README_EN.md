@@ -40,8 +40,8 @@
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://zkywsg.github.io/Daily-LLM/#share"><img src=".github/assets/preview-xcard.png" alt="Bilingual X card exporter" width="100%"></a>
-<br><strong>🖼️ WeChat / X Card Studio</strong>
-<br><sub>Defaults to <strong>16:9 WeChat landscape</strong> & <strong>2.35:1 cover</strong>, plus 4:5 / 9:16, custom <code>@handle</code>, and one-click WeChat copy.</sub>
+<br><strong>🖼️ Bilingual X Card Studio</strong>
+<br><sub>Export 4:5, 16:9, or 9:16 PNGs with a custom <code>@handle</code> and one-click tweet copy.</sub>
 <br><a href="https://zkywsg.github.io/Daily-LLM/#share"><strong>Open card studio ↗</strong></a>
 </td>
 </tr>

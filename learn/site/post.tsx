@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { getCompanionImages, resolveMediaUrl, type CompanionImage } from "./companion-media";
 import { Pixel, Stack, type useExperiment } from "./design/lab";
 import { LineSprite } from "./landscape";
 import {
   buildTweetCopy,
-  buildWeChatCopy,
-  buildWeChatHtml,
   getCopy,
-  getWeChatParts,
   LINES,
   loadXHandle,
   saveXHandle,
@@ -15,13 +11,12 @@ import {
   type TimelineEntry,
 } from "./timeline";
 
-export type Ratio = "16:9" | "2.35:1" | "4:5" | "9:16";
+type Ratio = "4:5" | "16:9" | "9:16";
 
 const DIMS: Record<Ratio, { w: number; h: number; label: string; hint: string }> = {
-  "16:9": { w: 1600, h: 900, label: "横版 16:9", hint: "公众号正文横图 · X 横卡" },
-  "2.35:1": { w: 1800, h: 766, label: "封面 2.35:1", hint: "公众号头条封面（900×383 @2x）" },
-  "4:5": { w: 1080, h: 1350, label: "竖版 4:5", hint: "X / 小红书竖图" },
-  "9:16": { w: 1080, h: 1920, label: "长图 9:16", hint: "完整背景与关联脉络" },
+  "4:5": { w: 1080, h: 1350, label: "4:5", hint: "X 竖图 · 信息流最稳" },
+  "16:9": { w: 1600, h: 900, label: "16:9", hint: "X 横图 · 零裁切卡片" },
+  "9:16": { w: 1080, h: 1920, label: "9:16", hint: "竖版长图 · 含背景与脉络" },
 };
 
 function lines(text: string, size: number, width = 920, maxLines = 8, bold = false): string[] {
@@ -84,7 +79,6 @@ export function Post({
   viewer = false,
   quick = false,
   initialLang = "zh",
-  initialRatio,
 }: {
   entry: TimelineEntry;
   allEntries?: TimelineEntry[];
@@ -93,34 +87,22 @@ export function Post({
   viewer?: boolean;
   quick?: boolean;
   initialLang?: Lang;
-  initialRatio?: Ratio;
 }) {
-  const [ratio, setRatio] = useState<Ratio>(initialRatio ?? (quick ? "16:9" : "9:16"));
+  const [ratio, setRatio] = useState<Ratio>(quick ? "4:5" : "9:16");
   const [lang, setLang] = useState<Lang>(initialLang);
   const [handle, setHandle] = useState<string>(() => loadXHandle());
-  const [copiedMode, setCopiedMode] = useState<"wechat" | "x" | null>(null);
+  const [copied, setCopied] = useState(false);
   const [error, fail] = useState(false);
-  const [showCopyPreview, setShowCopyPreview] = useState(false);
-  const [previewImg, setPreviewImg] = useState<CompanionImage | null>(null);
-  const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     setLang(initialLang);
-    setShowCopyPreview(false);
-    setPreviewImg(null);
   }, [initialLang, entry.id]);
-
-  useEffect(() => {
-    if (initialRatio) setRatio(initialRatio);
-  }, [initialRatio, entry.id]);
 
   const activeRatio: Ratio = viewer ? "9:16" : ratio;
   const { w, h, hint } = DIMS[activeRatio];
-  const isCover = activeRatio === "2.35:1";
-  const isWide = activeRatio === "16:9" || isCover;
+  const isWide = activeRatio === "16:9";
   const isTall = activeRatio === "9:16";
-  const companions = !viewer && !experiment ? getCompanionImages(entry.id) : [];
 
   const { index, text, answer, baseline, row, angle, layer, head, off } = lab;
   const copy = getCopy(entry, lang);
@@ -164,7 +146,7 @@ export function Post({
       );
       return new File(
         [blob],
-        `Daily-LLM-${slug}-${lang}-${activeRatio.replace(":", "x").replace(".", "_")}.png`,
+        `Daily-LLM-${slug}-${lang}-${activeRatio.replace(":", "x")}.png`,
         { type: "image/png" },
       );
     } finally {
@@ -207,53 +189,10 @@ export function Post({
   async function copyTweet() {
     try {
       await navigator.clipboard.writeText(buildTweetCopy(entry, lang));
-      setCopiedMode("x");
-      setTimeout(() => setCopiedMode(null), 1800);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
       fail(true);
-    }
-  }
-
-  async function copyWeChat() {
-    const plain = buildWeChatCopy(entry, lang);
-    const svg = ref.current;
-    const style = svg ? svg.ownerDocument.defaultView?.getComputedStyle(svg) : null;
-    const resolveVar = (val: string) => {
-      const m = /^var\((--[\w-]+)\)$/.exec(val.trim());
-      return m && style ? style.getPropertyValue(m[1]).trim() || val : val;
-    };
-    const palette = style
-      ? {
-          ink: style.getPropertyValue("--ink").trim() || "currentColor",
-          quiet: style.getPropertyValue("--quiet").trim() || "currentColor",
-          cream: style.getPropertyValue("--cream").trim() || "transparent",
-          line: style.getPropertyValue("--line").trim() || "currentColor",
-          accent: resolveVar(meta.color),
-        }
-      : undefined;
-    const html = buildWeChatHtml(entry, lang, palette);
-
-    try {
-      if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            "text/html": new Blob([html], { type: "text/html" }),
-            "text/plain": new Blob([plain], { type: "text/plain" }),
-          }),
-        ]);
-      } else {
-        await navigator.clipboard.writeText(plain);
-      }
-      setCopiedMode("wechat");
-      setTimeout(() => setCopiedMode(null), 1800);
-    } catch {
-      try {
-        await navigator.clipboard.writeText(plain);
-        setCopiedMode("wechat");
-        setTimeout(() => setCopiedMode(null), 1800);
-      } catch {
-        fail(true);
-      }
     }
   }
 
@@ -263,38 +202,6 @@ export function Post({
       await navigator.share({ files: [png] });
     } catch (e) {
       if ((e as Error).name !== "AbortError") fail(true);
-    }
-  }
-
-  async function downloadCompanion(item: CompanionImage) {
-    const resolved = resolveMediaUrl(item.src);
-    setDownloadingId(item.id);
-    try {
-      const res = await fetch(resolved);
-      if (!res.ok) throw new Error("fetch failed");
-      const blob = await res.blob();
-      const objUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.download = item.filename;
-      link.href = objUrl;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
-    } catch {
-      const link = document.createElement("a");
-      link.download = item.filename;
-      link.href = resolved;
-      link.target = "_blank";
-      link.rel = "noreferrer";
-      link.click();
-    } finally {
-      setTimeout(() => setDownloadingId(null), 500);
-    }
-  }
-
-  async function downloadAllCompanions() {
-    for (const item of companions) {
-      await downloadCompanion(item);
-      await new Promise((r) => setTimeout(r, 260));
     }
   }
 
@@ -612,161 +519,7 @@ export function Post({
     );
   }
 
-  function renderCover() {
-    const titleSizeRaw = lang === "en" ? 54 : 58;
-    const probe = lines(copy.title, titleSizeRaw, 1088, 4, true);
-    const titleSize = probe.length > 2 ? (lang === "en" ? 44 : 48) : titleSizeRaw;
-    const titleLineH = Math.round(titleSize * 1.24);
-    const titleLines = lines(copy.title, titleSize, 1096, 2, true);
-    const titleStartY = 266;
-    const afterTitleY = titleStartY + (titleLines.length - 1) * titleLineH;
-
-    const takeLines = lines(copy.take || copy.context, 30, 1030, 2, true);
-    const takeBoxY = Math.max(418, afterTitleY + 42);
-    const takeBoxH = Math.min(636 - takeBoxY, 68 + takeLines.length * 44 + 22);
-    const badgeMetrics = (entry.metrics ?? []).slice(0, 2);
-
-    return (
-      <>
-        <rect x="72" y="138" width={tagWidth} height="52" rx="8" fill={accentFill} />
-        <text x={72 + tagPad} y="175" fontSize={tagFontSize} fontWeight="700">
-          {tagText}
-        </text>
-        <text x={72 + tagWidth + 24} y="174" fontSize="29" fill="var(--quiet)">
-          {entry.date}
-        </text>
-
-        {titleLines.map((ln, i) => (
-          <text key={i} x="72" y={titleStartY + i * titleLineH} fontSize={titleSize} fontWeight="700">
-            {ln}
-          </text>
-        ))}
-
-        <g>
-          <rect
-            x="72"
-            y={takeBoxY}
-            width="1120"
-            height={takeBoxH}
-            rx="16"
-            fill="var(--cream)"
-            stroke="var(--ink)"
-            strokeWidth="2.5"
-          />
-          <rect x="72" y={takeBoxY} width="12" height={takeBoxH} rx="6" fill={accentFill} />
-          <text
-            x="110"
-            y={takeBoxY + 40}
-            fontSize="22"
-            fontWeight="700"
-            letterSpacing="2"
-            fill="var(--quiet)"
-          >
-            {lang === "en" ? "KEY TAKE" : "核心判断"}
-          </text>
-          {takeLines.map((ln, i) => (
-            <text
-              key={i}
-              x="110"
-              y={takeBoxY + 86 + i * 44}
-              fontSize="30"
-              fontWeight="600"
-            >
-              {ln}
-            </text>
-          ))}
-        </g>
-
-        <rect x="1244" y="136" width="484" height="500" rx="24" fill="var(--fog)" />
-        <svg x="1394" y={badgeMetrics.length ? 204 : 292} width="184" height="150" viewBox="0 0 16 13">
-          <LineSprite line={entry.line} id={entry.id} />
-        </svg>
-        {badgeMetrics.length > 0 ? (
-          badgeMetrics.map((m, i) => {
-            const label = lines(m, 25, 380, 1, true)[0];
-            const pw = Math.min(416, Math.max(180, Math.ceil(measureWidth(label, 25, true)) + 48));
-            const px = 1486 - pw / 2;
-            const py = 408 + i * 68;
-            return (
-              <g key={m}>
-                <rect
-                  x={px}
-                  y={py}
-                  width={pw}
-                  height="52"
-                  rx="26"
-                  fill="var(--cream)"
-                  stroke="var(--ink)"
-                  strokeWidth="2"
-                />
-                <text
-                  x="1486"
-                  y={py + 35}
-                  textAnchor="middle"
-                  fontSize="25"
-                  fontWeight="700"
-                  fill="var(--ink)"
-                >
-                  {label}
-                </text>
-              </g>
-            );
-          })
-        ) : (
-          <text
-            x="1486"
-            y="498"
-            textAnchor="middle"
-            fontSize="25"
-            fontWeight="700"
-            fill="var(--quiet)"
-          >
-            {lines(entry.source, 25, 400, 1, true)[0]}
-          </text>
-        )}
-      </>
-    );
-  }
-
   function renderExperiment() {
-    if (isCover) {
-      return (
-        <>
-          <g transform="translate(72 162) scale(1.6)">
-            <Pixel index={index} />
-          </g>
-          <text x="200" y="246" fontSize="72" fontWeight="700">
-            {text}
-          </text>
-          <rect x={220 + text.length * 72} y="174" width="96" height="96" fill="var(--yellow)" />
-          <text x={232 + text.length * 72} y="246" fontSize="72">
-            {answer.c}
-          </text>
-          <text x="72" y="346" fontSize="34">
-            第一候选「{answer.c}」· 概率 {pct(answer.p)}
-          </text>
-          <text x="72" y="424" fontSize="28" fill="var(--quiet)">
-            2 层 · 8 个注意力头 · 27,520 参数浏览器本地推理
-          </text>
-          <rect x="1032" y="136" width="696" height="500" rx="24" fill="var(--fog)" />
-          <g transform="translate(1078 206)">
-            <text fontSize="30" fontWeight="700">
-              第 {layer + 1} 层 · H{head + 1}　{off ? "已关闭输出" : "注意力分布"}
-            </text>
-            {row.slice(0, 5).map((v, i) => (
-              <g key={i} transform={`translate(0 ${72 + i * 68})`}>
-                <text fontSize="28">{text[i]}</text>
-                <rect x="68" y="-22" width="388" height="24" fill="var(--cream)" />
-                <rect x="68" y="-22" width={388 * v} height="24" fill="var(--ink)" />
-                <text x="588" textAnchor="end" fontSize="28">
-                  {pct(v)}
-                </text>
-              </g>
-            ))}
-          </g>
-        </>
-      );
-    }
     if (isWide) {
       return (
         <>
@@ -865,29 +618,23 @@ export function Post({
         fontSize={isWide ? "30" : "38"}
       >
         <rect width={w} height={h} fill="var(--paper)" />
-        <text x="72" y={isCover ? 66 : isWide ? 72 : 92} fontSize={isWide ? 26 : 30} letterSpacing="3">
+        <text x="72" y={isWide ? 72 : 92} fontSize={isWide ? 26 : 30} letterSpacing="3">
           {kickerLabel}
         </text>
         <path
-          d={`M72 ${isCover ? 96 : isWide ? 106 : 132}H${w - 72} M72 ${isCover ? 672 : isWide ? 788 : h - 128}H${w - 72}`}
+          d={`M72 ${isWide ? 106 : 132}H${w - 72} M72 ${isWide ? 788 : h - 128}H${w - 72}`}
           stroke="var(--ink)"
           strokeWidth="2"
         />
 
-        {experiment
-          ? renderExperiment()
-          : isCover
-            ? renderCover()
-            : isWide
-              ? renderWide()
-              : renderPortrait()}
+        {experiment ? renderExperiment() : isWide ? renderWide() : renderPortrait()}
 
-        <text x="72" y={isCover ? 726 : isWide ? 848 : h - 56} fontSize={isWide ? 25 : 28} fill="var(--quiet)">
+        <text x="72" y={isWide ? 848 : h - 56} fontSize={isWide ? 25 : 28} fill="var(--quiet)">
           {sourceLabel}
         </text>
         <text
           x={w - 72}
-          y={isCover ? 726 : isWide ? 848 : h - 56}
+          y={isWide ? 848 : h - 56}
           textAnchor="end"
           fontSize={isWide ? 25 : 28}
           fontWeight="600"
@@ -900,7 +647,7 @@ export function Post({
       {!viewer && (
         <div className="postTools">
           <div className="filters">
-            {(["16:9", "2.35:1", "4:5", "9:16"] as Ratio[]).map((r) => (
+            {(["4:5", "16:9", "9:16"] as Ratio[]).map((r) => (
               <button key={r} aria-pressed={activeRatio === r} onClick={() => setRatio(r)}>
                 {DIMS[r].label}
               </button>
@@ -939,17 +686,8 @@ export function Post({
           </div>
 
           <div className="filters">
-            <button onClick={copyWeChat}>
-              {copiedMode === "wechat" ? "已复制公众号文案 ✓" : "复制公众号文案"}
-            </button>
-            <button
-              aria-pressed={showCopyPreview}
-              onClick={() => setShowCopyPreview((v) => !v)}
-            >
-              {showCopyPreview ? "收起文案" : "预览文案"}
-            </button>
             <button onClick={copyTweet}>
-              {copiedMode === "x" ? "已复制 X 配文 ✓" : "复制 X 配文"}
+              {copied ? "已复制 X 配文 ✓" : "复制 X 配文"}
             </button>
             <button className="ink" onClick={save}>
               下载 PNG ↓
@@ -968,153 +706,6 @@ export function Post({
         </div>
       )}
 
-      {!viewer && !experiment && showCopyPreview && (() => {
-        const parts = getWeChatParts(entry, lang);
-        const charCount = buildWeChatCopy(entry, lang).replace(/\s+/g, "").length;
-        return (
-          <section
-            className="wechatPreview"
-            aria-label={lang === "en" ? "WeChat copy preview" : "公众号文案预览"}
-          >
-            <div className="wechatPreviewHead">
-              <b>{lang === "en" ? "WeChat Layout Preview" : "公众号短版排版预览"}</b>
-              <span>
-                {lang === "en"
-                  ? `~${charCount} chars · paste-ready`
-                  : `约 ${charCount} 字 · 适配公众号粘贴`}
-              </span>
-            </div>
-            <div className="wechatPreviewBody">
-              <p className="wechatPreviewTitle">
-                <span className="wechatPreviewTag" style={{ background: accentFill }}>
-                  {parts.lineName}
-                </span>
-                {parts.title}
-              </p>
-              {parts.lead && <p className="wechatPreviewLead">{parts.lead}</p>}
-              {parts.bullets.length > 0 && (
-                <div className="wechatPreviewBullets">
-                  {parts.bullets.map((b, i) => (
-                    <p key={i}>· {b}</p>
-                  ))}
-                </div>
-              )}
-              {parts.footer && <p className="wechatPreviewFoot">{parts.footer}</p>}
-            </div>
-          </section>
-        );
-      })()}
-
-      {companions.length > 0 && (
-        <section className="companionPanel" aria-label={lang === "en" ? "Related backup images" : "相关备选配图"}>
-          <div className="companionHead">
-            <div className="companionTitleGroup">
-              <b>
-                {lang === "en"
-                  ? `Related Backup Images · ${companions.length}`
-                  : `相关备选配图 · ${companions.length} 张`}
-              </b>
-              <span>
-                {lang === "en"
-                  ? "16:9 watermark-free · ready for WeChat & X posts"
-                  : "16:9 原创无水印 · 适配公众号正文与 X 配图"}
-              </span>
-            </div>
-            {companions.length > 1 && (
-              <button type="button" className="companionAllBtn" onClick={downloadAllCompanions}>
-                {lang === "en" ? "Download All ↓" : "一键下载全部 ↓"}
-              </button>
-            )}
-          </div>
-
-          {previewImg && (
-            <div className="companionLightbox">
-              <img
-                src={resolveMediaUrl(previewImg.src)}
-                alt={lang === "en" ? previewImg.captionEn : previewImg.captionZh}
-              />
-              <div className="companionLightboxBar">
-                <div className="companionLightboxCopy">
-                  <b>{lang === "en" ? previewImg.kindEn : previewImg.kindZh}</b>
-                  <span>{lang === "en" ? previewImg.captionEn : previewImg.captionZh}</span>
-                  {previewImg.credit && <small className="companionCredit">{previewImg.credit}</small>}
-                </div>
-                <div className="companionActions">
-                  <button
-                    type="button"
-                    className="ink"
-                    onClick={() => downloadCompanion(previewImg)}
-                  >
-                    {lang === "en" ? "Download JPG ↓" : "下载此图 ↓"}
-                  </button>
-                  <button type="button" onClick={() => setPreviewImg(null)}>
-                    {lang === "en" ? "Close ×" : "收起预览 ×"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div
-            className={
-              "companionGrid" +
-              (companions.length === 1 ? " single" : companions.length >= 3 ? " tri" : "")
-            }
-          >
-            {companions.map((item) => {
-              const isOpen = previewImg?.id === item.id;
-              return (
-                <article key={item.id} className={"companionCard" + (isOpen ? " active" : "")}>
-                  <button
-                    type="button"
-                    className="companionThumbBtn"
-                    onClick={() => setPreviewImg(isOpen ? null : item)}
-                    title={lang === "en" ? "Click to enlarge preview" : "点击放大预览"}
-                  >
-                    <img
-                      src={resolveMediaUrl(item.src)}
-                      alt={lang === "en" ? item.captionEn : item.captionZh}
-                      loading="lazy"
-                    />
-                    <span className="companionZoomHint">
-                      {isOpen
-                        ? lang === "en"
-                          ? "Previewing"
-                          : "预览中"
-                        : lang === "en"
-                          ? "Zoom"
-                          : "点击放大"}
-                    </span>
-                  </button>
-                  <div className="companionMeta">
-                    <div className="companionMetaTop">
-                      <span className="companionKind">
-                        {lang === "en" ? item.kindEn : item.kindZh}
-                      </span>
-                      <button
-                        type="button"
-                        className="companionDlBtn"
-                        disabled={downloadingId === item.id}
-                        onClick={() => downloadCompanion(item)}
-                      >
-                        {downloadingId === item.id
-                          ? lang === "en"
-                            ? "Saving…"
-                            : "下载中…"
-                          : lang === "en"
-                            ? "JPG ↓"
-                            : "下载 JPG ↓"}
-                      </button>
-                    </div>
-                    <p>{lang === "en" ? item.captionEn : item.captionZh}</p>
-                    {item.credit && <small className="companionCredit">{item.credit}</small>}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
