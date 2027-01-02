@@ -16,7 +16,8 @@
       "relatedIds": [
         "grok-4-7-2026",
         "looped-transformer-gated-deltanet-2027",
-        "claude-opus-sonnet-5-6"
+        "claude-opus-sonnet-5-6",
+        "xqc-grok-5-rage-coding-700k-stream-2027"
       ],
       "zh": {
         "title": "SpaceXAI（原 xAI）发布 Grok 5 Beta：1.8T 循环 Transformer 杀回牌桌",
@@ -310,6 +311,49 @@
           "OpenAI's Thibault Sottiaux acknowledged the bypass on Dec 31 and shut down server ingestion—maintaining data went unused for training while security pros urged immediate key rotation"
         ],
         "context": "Landing days after Anthropic's own privacy firestorm, both frontier coding giants blew their year-end goodwill on desktop trust."
+      }
+    },
+    {
+      "id": "xqc-grok-5-rage-coding-700k-stream-2027",
+      "era": "recent",
+      "line": "event",
+      "date": "2027-01-01",
+      "source": "NDTV / Gizmodo / Decrypt / Twitch",
+      "url": "https://www.ndtv.com/",
+      "subtag": "出圈名场面",
+      "metrics": [
+        "~700K live viewers",
+        "Rage Coding / Swarm",
+        "Grok 5 Beta live"
+      ],
+      "quote": {
+        "text": "500K is nothing for us.",
+        "by": "xQc（跨年 Grok 5 直播破 70 万在线）"
+      },
+      "relatedIds": [
+        "grok-5-beta-looped-transformer-2027",
+        "looped-transformer-gated-deltanet-2027",
+        "tibo-boris-harness-war-2026"
+      ],
+      "zh": {
+        "title": "xQc 跨年实测 Grok 5.0 狂轰 70 万在线：“Rage Coding” 多 Agent 暴躁做游戏刷屏全网",
+        "take": "头部主播 xQc 抢先拿到 Grok 5 Beta 内测，跨年夜连线 SpaceXAI 首席工程师 Lauren Tan（“土豆姐” poteto），靠咆哮式指挥多 Agent 群（swarm it / mega-cook）现场从零做出多款多人联机游戏，把 AI 编程彻底推成全球娱乐大秀。",
+        "points": [
+          "12 月 31 日至 1 月 1 日跨年直播同时在线逼近 70 万，xQc 一句话生成并魔改 Chomp Kart、雪夜小镇放烟花/拆迁模拟器与瓶子火箭模拟器等多款联机游戏",
+          "凭暴躁口令“mega-cook”“swarm it / zerg it”和威胁“解雇数字员工”带火 Rage Coding（暴躁氛围编程）新梗；期间 AI 跑满 CPU 100%、粉丝涌入挤爆服务器、狂开云实例担心账单等名场面疯传",
+          "SpaceXAI 首席工程师 Lauren Tan（poteto）直播连线盛赞他是“划时代 Prompt 大师（generational prompter）”并抛出星舰发射邀请，OpenAI 等竞对工程师也在围观拆解他的多 Agent 并发玩法"
+        ],
+        "context": "此前大家总觉得 AI 写代码是极客在安静终端里敲的苦差事；xQc 用 70 万观众的狂欢直播证明，普通人只需靠“当暴躁老板指挥一群 Agent”就能现场上线多人游戏——Grok 5.0 也借此完成 AI 史上最炸裂的破圈营销。"
+      },
+      "en": {
+        "title": "xQc's Grok 5.0 New Year's Stream Hits ~700K Viewers: Viral 'Rage Coding' Game Show",
+        "take": "Top streamer xQc tested early Grok 5 Beta live on New Year's Eve—yelling at multi-agent swarms to build playable multiplayer games on the fly while SpaceXAI principal engineer Lauren Tan (Poteto) joined on call.",
+        "points": [
+          "Peaked near 700,000 concurrent viewers across Dec 31–Jan 1 while vibe-coding browser and 3D multiplayer games including Chomp Kart, a snowy town fireworks/destruction sim, and a bottle-rocket simulator",
+          "Popularized 'Rage Coding' with chaotic prompts like 'mega-cook,' 'swarm it / zerg it,' and firing unruly bots—complete with 100% CPU lockups, fan-crashed servers, and cloud-bill panic clips going viral",
+          "SpaceXAI's Lauren Tan (Poteto) hopped on call, joking xQc was a 'generational prompter' and floating a Starship launch invite as engineers from rival labs including OpenAI tuned in to study the swarm loop"
+        ],
+        "context": "Turning AI coding from quiet IDE work into a 700K-viewer spectator sport gave Grok 5.0 one of the wildest consumer breakout moments in AI history."
       }
     },
     {

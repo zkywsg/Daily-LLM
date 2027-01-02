@@ -192,6 +192,7 @@ const MAP_NODE_TO_ENTRY: Record<string, string> = {
 const ENTRY_TO_MAP_NODE: Record<string, string> = {
   ...Object.fromEntries(Object.entries(MAP_NODE_TO_ENTRY).map(([node, id]) => [id, node])),
   // Jan 1-2, 2027 entries
+  "xqc-grok-5-rage-coding-700k-stream-2027": "Grok 5 Beta",
   "looped-transformer-gated-deltanet-2027": "Grok 5 Beta",
   "usc-rii-deepmind-agent-guard-2027": "Gemini Helium",
   "meta-tokenmaxxing-budgets-muse-enterprise-2027": "Muse Glimmer 1.5",
