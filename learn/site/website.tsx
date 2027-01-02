@@ -21,7 +21,16 @@ import {
 export const pages = ["时间线", "图卡"];
 
 type Filter = "all" | LineId;
-type YearFilter = "all" | "2026" | "2025" | "2024" | "2023" | "2022" | "early";
+type YearFilter =
+  | "all"
+  | "2026"
+  | "2025"
+  | "2024"
+  | "2023"
+  | "2022"
+  | "2017-21"
+  | "2012-16"
+  | "early";
 
 const YEAR_OPTIONS: { id: YearFilter; label: string; labelEn: string }[] = [
   { id: "all", label: "全部", labelEn: "All" },
@@ -30,7 +39,9 @@ const YEAR_OPTIONS: { id: YearFilter; label: string; labelEn: string }[] = [
   { id: "2024", label: "2024", labelEn: "2024" },
   { id: "2023", label: "2023", labelEn: "2023" },
   { id: "2022", label: "2022", labelEn: "2022" },
-  { id: "early", label: "≤2021", labelEn: "≤2021" },
+  { id: "2017-21", label: "2017–21", labelEn: "2017–21" },
+  { id: "2012-16", label: "2012–16", labelEn: "2012–16" },
+  { id: "early", label: "≤2011", labelEn: "≤2011" },
 ];
 
 const BUCKET_ORDER: Exclude<YearFilter, "all">[] = [
@@ -39,19 +50,31 @@ const BUCKET_ORDER: Exclude<YearFilter, "all">[] = [
   "2024",
   "2023",
   "2022",
+  "2017-21",
+  "2012-16",
   "early",
 ];
 
 const bucketOf = (date: string): Exclude<YearFilter, "all"> => {
-  const y = date.slice(0, 4);
-  if (y === "2027" || y === "2026") return "2026";
-  if (y === "2025" || y === "2024" || y === "2023" || y === "2022") return y;
+  const y = Number(date.slice(0, 4));
+  if (y >= 2026) return "2026";
+  if (y === 2025) return "2025";
+  if (y === 2024) return "2024";
+  if (y === 2023) return "2023";
+  if (y === 2022) return "2022";
+  if (y >= 2017) return "2017-21";
+  if (y >= 2012) return "2012-16";
   return "early";
 };
 
 const bucketLabel = (b: Exclude<YearFilter, "all">, lang: Lang) => {
   if (b === "2026") return lang === "en" ? "2026–2027 · Recent" : "2026–2027 · 近期动态";
-  if (b === "early") return lang === "en" ? "1948–2021 · Foundations" : "1948–2021 · 奠基演进";
+  if (b === "2017-21")
+    return lang === "en" ? "2017–2021 · Transformer Era" : "2017–2021 · Transformer 崛起";
+  if (b === "2012-16")
+    return lang === "en" ? "2012–2016 · Deep Learning Boom" : "2012–2016 · 深度学习爆发";
+  if (b === "early")
+    return lang === "en" ? "1943–2011 · Neural Origins" : "1943–2011 · 神经网络奠基";
   return b;
 };
 
@@ -149,10 +172,85 @@ const MAP_NODE_TO_ENTRY: Record<string, string> = {
   反向传播: "backpropagation-1986",
   感知机: "perceptron-1958",
   信息论: "information-theory-1948",
+  "McCulloch-Pitts": "mcculloch-pitts-neuron-1943",
+  Neocognitron: "neocognitron-fukushima-1980",
+  Hopfield: "hopfield-network-1982",
+  "LeNet-5": "lenet-cnn-1998",
+  "Neural LM": "bengio-neural-lm-2003",
+  DBN: "hinton-deep-belief-net-2006",
+  ImageNet: "imagenet-feifei-li-2009",
+  ReLU: "relu-activation-2010",
+  DQN: "dqn-atari-2013",
+  VAE: "vae-2013",
+  WaveNet: "wavenet-deepmind-2016",
+  StyleGAN: "stylegan-nvidia-2018",
+  MuZero: "muzero-deepmind-2019",
+  "DALL-E": "dalle-1-openai-2021",
 };
 
 const ENTRY_TO_MAP_NODE: Record<string, string> = {
   ...Object.fromEntries(Object.entries(MAP_NODE_TO_ENTRY).map(([node, id]) => [id, node])),
+  // Deep learning origins (1943-2021) anchors
+  "turing-test-paper-1950": "McCulloch-Pitts",
+  "dartmouth-conference-1956": "感知机",
+  "minsky-papert-perceptrons-ai-winter-1969": "感知机",
+  "boltzmann-machine-1985": "Hopfield",
+  "second-ai-winter-lisp-crash-1987": "反向传播",
+  "lenet-1-zip-code-1989": "LeNet-5",
+  "elman-rnn-1990": "LSTM",
+  "svm-vapnik-1995": "反向传播",
+  "deep-blue-kasparov-1997": "LSTM",
+  "cifar-ncap-deep-learning-conspiracy-2004": "DBN",
+  "nvidia-cuda-2006": "DBN",
+  "denoising-autoencoder-2007": "DBN",
+  "raina-ng-gpu-deep-learning-2009": "ImageNet",
+  "deepmind-founded-2010": "DQN",
+  "ibm-watson-jeopardy-2011": "ImageNet",
+  "dan-ciresan-danny-gpu-cnn-2011": "AlexNet",
+  "google-brain-founded-2011": "AlexNet",
+  "google-brain-cat-paper-2012": "AlexNet",
+  "dropout-hinton-2012": "AlexNet",
+  "dnnresearch-tahoe-auction-2012": "AlexNet",
+  "alex-graves-speech-rnn-2013": "LSTM",
+  "facebook-fair-lecun-2013": "AlexNet",
+  "gru-cho-2014": "Seq2Seq",
+  "glove-stanford-2014": "Word2Vec",
+  "vggnet-googlenet-2014": "ResNet",
+  "baidu-svail-deepspeech-2014": "Seq2Seq",
+  "keras-chollet-2015": "ResNet",
+  "faster-rcnn-yolo-2015": "ResNet",
+  "neural-style-transfer-2015": "GAN",
+  "tensorflow-open-source-2015": "ResNet",
+  "alphago-move-37-shock-2016": "AlphaGo",
+  "google-tpu-v1-2016": "AlphaGo",
+  "nvidia-dgx-1-openai-2016": "AlphaGo",
+  "gnmt-google-translate-2016": "Seq2Seq",
+  "pytorch-launch-2016": "ResNet",
+  "neural-architecture-search-2016": "PPO",
+  "sparse-moe-shazeer-2017": "Transformer",
+  "mask-rcnn-2017": "ResNet",
+  "rlhf-christiano-2017": "PPO",
+  "adamw-loshchilov-2017": "Adam",
+  "elmo-allenai-2018": "BERT",
+  "elon-musk-leaves-openai-2018": "Transformer",
+  "ulmfit-howard-ruder-2018": "BERT",
+  "turing-award-dl-godfathers-2019": "反向传播",
+  "openai-capped-profit-microsoft-1b-2019": "GPT-2",
+  "openai-five-dota2-2019": "PPO",
+  "roberta-xlnet-albert-2019": "BERT",
+  "alphastar-grandmaster-2019": "MuZero",
+  "huggingface-transformers-ecosystem-2019": "BERT",
+  "nvidia-a100-ampere-2020": "GPT-3",
+  "rag-lewis-meta-2020": "GPT-3",
+  "gpt-3-api-commercial-wave-2020": "GPT-3",
+  "google-timnit-gebru-stochastic-parrots-2020": "GPT-3",
+  "switch-transformer-1-6t-2021": "MoE",
+  "swin-transformer-2021": "ViT",
+  "anthropic-founded-2021": "Scaling Laws",
+  "alphafold-db-open-science-2021": "AlphaFold 2",
+  "flan-instruction-tuning-2021": "GPT-3",
+  "megatron-turing-gopher-2021": "Chinchilla",
+  "retro-deepmind-2021": "Chinchilla",
   // 2026 events & viral tweets
   "waymo-15cities-optimus-2026": "Genie 4",
   "microsoft-ignite-agent365-capex-2026": "AlphaGenome 2",
@@ -628,7 +726,7 @@ export default function Website({
       const target = allEntries.find((e) => e.id === "transformer-2017");
       if (target) {
         setFilter("all");
-        setYearFilter("early");
+        setYearFilter("2017-21");
         setQuery("自注意力");
         setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
         setLastActiveId(target.id);
@@ -642,7 +740,7 @@ export default function Website({
       const target = allEntries.find((e) => e.id === "alexnet-2012");
       if (target) {
         setFilter("all");
-        setYearFilter("early");
+        setYearFilter("2012-16");
         setQuery("AlexNet");
         setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
         setLastActiveId(target.id);
@@ -1293,7 +1391,7 @@ export default function Website({
             <Pixel index={0} />
             <b>Daily LLM</b>
           </button>
-          <span className="deskMeta">1948–2027</span>
+          <span className="deskMeta">1943–2027</span>
         </div>
 
         <nav className="trackBar deskTracks" aria-label="按三条主线筛选">

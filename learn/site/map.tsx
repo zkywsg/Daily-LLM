@@ -103,6 +103,22 @@ const edges: [string, string, string, boolean?][] = [
   ["LLaVA", "GPT-4o", "从拼接式视觉语言助手走向原生多模态", true],
   ["AlphaFold 2", "AlphaFold 3", "从蛋白质扩展至 DNA/RNA/小分子复合物"],
   ["Gemini 1.5 Pro", "Gemma", "同源研究权重下沉为轻量开源模型"],
+  ["McCulloch-Pitts", "感知机", "引入可学习权重规则迈向第一台感知机"],
+  ["Hopfield", "反向传播", "推动联结主义穿越寒冬并走向多层误差反传", true],
+  ["Hopfield", "DBN", "经玻尔兹曼机演化出逐层无监督 RBM 预训练"],
+  ["反向传播", "DBN", "预训练后用全局反向传播微调深层网络"],
+  ["DBN", "AlexNet", "重新点燃深层表征学习并吸引核心人才", true],
+  ["Neocognitron", "LeNet-5", "融合局部感受野、卷积权值共享与反向传播"],
+  ["LeNet-5", "AlexNet", "从手写数字扩展到 GPU + 大规模彩色图像识别"],
+  ["ImageNet", "AlexNet", "1400 万标注图像提供跨临界点数据燃料"],
+  ["ReLU", "AlexNet", "破解饱和梯度消失让深层卷积高速收敛"],
+  ["Neural LM", "Word2Vec", "将连续词向量预测简化为高效分布式嵌入"],
+  ["DQN", "AlphaGo", "将深度强化学习从雅达利像素推向围棋博弈"],
+  ["AlphaGo", "MuZero", "从已知规则进阶为自建潜空间世界模型"],
+  ["VAE", "DDPM", "从概率变分潜空间走向迭代去噪生成", true],
+  ["GAN", "StyleGAN", "经风格注入实现 1024×1024 逼真人脸巅峰"],
+  ["CLIP", "DALL-E", "同日发布并协同完成文生图与语义重排", true],
+  ["WaveNet", "GPT-4o", "从原始声波合成演进为原生全双工语音对话", true],
 ];
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(x, b));
@@ -158,6 +174,15 @@ const main = [
   "SAM",
   "LLaVA",
   "AlphaFold 3",
+  "McCulloch-Pitts",
+  "LeNet-5",
+  "Neural LM",
+  "DBN",
+  "ImageNet",
+  "DQN",
+  "VAE",
+  "StyleGAN",
+  "DALL-E",
 ];
 
 type View = { center: number; span: number; y: number };
@@ -366,7 +391,7 @@ export function EvolutionMap({
       <div className="mapTitle">
         <div className="mapHeadLeft">
           <h1>演进地图</h1>
-          <small>1948—2027 · {events.length} 节点</small>
+          <small>1943—2027 · {events.length} 节点</small>
         </div>
         <div className="mapTools">
           <button type="button" onClick={() => preset(end)}>
@@ -625,7 +650,7 @@ export function EvolutionMap({
       </div>
 
       <div className="mapBar">
-        <span>1948</span>
+        <span>1943</span>
         <input
           type="range"
           aria-label="平移时间轴"

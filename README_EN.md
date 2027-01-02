@@ -16,7 +16,7 @@
 
 [![Click to open the live web app: desktop evolution map synced with vertical timeline stream](.github/assets/preview-desktop.png)](https://zkywsg.github.io/Daily-LLM/)
 
-<sub>👆 **Click any screenshot to open the live web app** (desktop map + vertical stream in two-way sync · **357** bilingual entries, 1948–2027)</sub>
+<sub>👆 **Click any screenshot to open the live web app** (desktop full-canvas map + click-to-expand reading drawer · **428** bilingual entries, 1943–2027)</sub>
 
 </div>
 
@@ -62,16 +62,16 @@ The top prediction stays the same, yet its probability drops **7.2 percentage po
 
 This 2-layer GPT (27,520 parameters) was trained in NumPy on rule-generated Chinese sentences and runs locally in your browser. [Training code](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [Browser inference](learn/3-llm/_shared/minigpt.js)
 
-## Three Tracks & 357 Entries (1948–2027)
+## Three Tracks & 428 Entries (1943–2027)
 
 | Track | Count | Link | Focus |
 | --- | ---: | --- | --- |
-| **Tech** | **72** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | Information theory, backprop, LSTM, Seq2Seq, U-Net, ResNet, Transformer, PPO, LoRA, RoPE, FlashAttention, DPO, ReAct, ControlNet, Flow Matching, MLA, MCP, Muon, RLVR, full-duplex audio & 3D CAD generation. |
-| **Models** | **88** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet, AlexNet, BERT, GPT-1 to GPT-6.3 Astra, AlphaFold 2/3, PaLM, Stable Diffusion, LLaMA 1–4, SAM, LLaVA, Qwen 1–4, Gemma, Claude 2–5.6, Gemini 1–4, DeepSeek V2–V4, o1/o3, FLUX.1, Veo 3 & Genie 4. |
-| **Events** | **197** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | **60/60 months across `2022–2026`** plus breaking **`2027-01`**: alliances, chip rules, copyright suits, regulations, privacy & safety incidents, employee tweets, benchmark saturation & viral memes (**22** quotes). |
+| **Tech** | **98** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | McCulloch-Pitts neuron, info theory, Hopfield, backprop, Neocognitron, LSTM, Neural LM, DBN, CUDA, ReLU, Dropout, Transformer, PPO, AdamW, Sparse MoE, FLAN, LoRA, RoPE, FlashAttention, DPO, MLA, MCP, Muon, RLVR, full-duplex audio & 3D CAD generation. |
+| **Models** | **106** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet-1/5, DanNet, AlexNet, VGGNet/GoogLeNet, Faster R-CNN/YOLO, WaveNet, GNMT, ELMo, StyleGAN, BERT, MuZero, Switch Transformer, Swin, DALL-E 1, GPT-1 to GPT-6.3 Astra, AlphaFold 2/3, LLaMA 1–4, Qwen 1–4, Claude 2–5.6, Gemini 1–4, DeepSeek V2–V4, o1/o3, FLUX.1, Veo 3 & Genie 4. |
+| **Events** | **224** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | Turing Test, Dartmouth Workshop, two AI winters, Deep Blue, ImageNet, DNNresearch auction, FAIR/Google Brain/DeepMind/OpenAI/Anthropic foundings, AlphaGo Move 37, Turing Award, PyTorch vs TensorFlow, plus **60/60 months across `2022–2026`** and breaking **`2027-01`** (**24** quotes). |
 
-- **By period**: `1948–2021` **41** · `2022–2025` **207** (events: 16 / 34 / 39 / 31) · `2026–2027` **109** (59 events in 2026 + Jan 2027 breaking stories)
-- **Evolution map**: [`#map`](https://zkywsg.github.io/Daily-LLM/#map) covers **93 nodes and 94 edges** with zoom, pan, track filtering, and instant card sync
+- **By period**: `1943–2011` **29** · `2012–2016` **35** · `2017–2021` **48** · `2022–2027` **316** (60/60 months covered across 2022–2026 + Jan 2027 breaking stories)
+- **Evolution map**: [`#map`](https://zkywsg.github.io/Daily-LLM/#map) covers **107 nodes and 110 edges** in a full-canvas hero view with zoom, pan, track filtering, and a fluid click-to-expand reading drawer
 - **Deep links**: [`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn) (3×3 convolution demo) · [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
 ## From pencil and paper to a trained model (21 Chinese lessons)
@@ -84,7 +84,7 @@ See [all 21 lessons](learn/README.md) and the [full curriculum](learn/ROADMAP.md
 
 ## Run Locally & Data Layout
 
-- **Data**: [`learn/data/timeline.json`](learn/data/timeline.json) (357 entries) and [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **Data**: [`learn/data/timeline.json`](learn/data/timeline.json) (428 entries) and [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
 - **Source**: [`learn/site/`](learn/site/) (`events.ts`, `map.tsx`, `website.tsx`, `post.tsx`)
 
 ```bash

@@ -77,8 +77,8 @@ const preview=`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640"
 <g transform="translate(0 51)" shape-rendering="crispEdges">${parts.join('\n')}</g>
 <rect y="159" width="480" height="81" fill="#bfdf94"/>
 <g fill="${ink}" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.2">
-<text x="240" y="34">1948  —  2027</text>
-<text x="240" y="191" font-size="9.5" font-weight="bold">357 ENTRIES  /  EVOLUTION MAP  /  MINI GPT  /  X CARDS</text>
+<text x="240" y="34">1943  —  2027</text>
+<text x="240" y="191" font-size="9.5" font-weight="bold">428 ENTRIES  /  EVOLUTION MAP  /  MINI GPT  /  X CARDS</text>
 <text x="240" y="214">zkywsg.github.io/Daily-LLM</text>
 </g></svg>\n`
 writeFileSync(new URL('../.github/assets/social-preview.svg',import.meta.url),preview)

@@ -12329,6 +12329,123 @@
       }
     },
     {
+      "id": "retro-deepmind-2021",
+      "era": "classic",
+      "line": "model",
+      "date": "2021-12",
+      "source": "ICML 2022 / DeepMind",
+      "url": "https://deepmind.google/discover/blog/improving-language-models-by-retrieving-from-trillions-of-tokens/",
+      "subtag": "检索预训练",
+      "metrics": [
+        "2T token database",
+        "7.5B vs 175B",
+        "25× smaller"
+      ],
+      "relatedIds": [
+        "rag-lewis-meta-2020",
+        "chinchilla-scaling-2022",
+        "gpt-3-2020"
+      ],
+      "zh": {
+        "title": "DeepMind RETRO · 外挂 2 万亿 Token 检索库，让 7.5B 模型追平 175B 巨头",
+        "take": "与其把人类全部知识硬背进千亿参数里，DeepMind 让仅 75 亿参数的小模型在预训练与推理时实时查阅 2 万亿 Token 外挂数据库，达成惊人的 25 倍参数效率。",
+        "points": [
+          "采用分块交叉注意力（Chunked Cross-Attention）把相邻检索片段丝滑融入每一层解码预测",
+          "以约 1/25 的参数量和大幅减少的算力成本，在 The Pile 等语言建模基准追平 GPT-3 175B 与 Jurassic-1",
+          "证明“记忆”与“推理”可以解耦，是后世长上下文检索、记忆网络与 Agentic Search 的重要先驱"
+        ],
+        "context": "模型越做越小、外部工具与记忆越做越大——RETRO 早在 2021 年底就剧透了今天的 Agent 架构方向。"
+      },
+      "en": {
+        "title": "DeepMind RETRO · Retrieval-Enhanced Pre-Training Cuts Model Size 25×",
+        "take": "Instead of cramming the web inside massive weights, DeepMind wired a 7.5B model directly to a 2-trillion-token lookup database—matching 175B GPT-3 at 25× smaller parameter size.",
+        "points": [
+          "Introduced Chunked Cross-Attention to blend retrieved nearest-neighbor text chunks seamlessly during decoding",
+          "Matched Jurassic-1 and GPT-3 on language modeling metrics with drastically lower training FLOPs",
+          "Demonstrated decoupled memory and reasoning—foreshadowing modern retrieval agents and external memory stacks"
+        ],
+        "context": "Smaller reasoning cores attached to giant external memory—RETRO previewed today's agent architecture back in 2021."
+      }
+    },
+    {
+      "id": "megatron-turing-gopher-2021",
+      "era": "classic",
+      "line": "model",
+      "date": "2021-10",
+      "source": "NVIDIA/Microsoft & DeepMind",
+      "url": "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-a-large-scale-generative-language-model/",
+      "subtag": "稠密见顶",
+      "metrics": [
+        "530B / 280B dense",
+        "2021-10 / 2021-12",
+        "Pre-Chinchilla"
+      ],
+      "relatedIds": [
+        "megatron-zero-2019",
+        "chinchilla-scaling-2022",
+        "palm-540b-2022"
+      ],
+      "zh": {
+        "title": "Megatron-Turing 530B 与 Gopher 280B · 稠密盲目堆参数的最后狂欢",
+        "take": "2021 年底迎来“拼谁参数大”的巅峰：NVIDIA+微软祭出 5300 亿参数 MT-NLG，DeepMind 祭出 2800 亿 Gopher——却共同暴露了训练数据严重不足的硬伤。",
+        "points": [
+          "MT-NLG 530B 由 Megatron-LM 与 DeepSpeed ZeRO 联手驱动，耗费数千张 A100 跑完仅约 2700 亿 Token",
+          "Gopher 280B 在阅读与人文问答刷新 SOTA，却很快被同门仅 700 亿参数的 Chinchilla 全面吊打",
+          "这两尊算力巨兽的惨痛性价比教训，直接逼出 2022 年春天改变全行业的 Chinchilla 缩放律修正"
+        ],
+        "context": "它们是“参数虚胖时代”最后两座纪念碑：从此大模型圈再也不敢只报参数量不报训练 Token 数了。"
+      },
+      "en": {
+        "title": "Megatron-Turing 530B & Gopher 280B · Last Hurrah of Undertrained Dense Giants",
+        "take": "Late 2021 saw dense parameter bravado peak with NVIDIA/Microsoft's 530B MT-NLG and DeepMind's 280B Gopher—both severely undertrained relative to their massive weights.",
+        "points": [
+          "MT-NLG 530B exercised Megatron + ZeRO across thousands of A100s on roughly 270B tokens",
+          "Gopher topped reading and knowledge tests briefly before smaller 70B Chinchilla crushed it months later",
+          "Forced the entire industry to stop chasing raw parameter counts and balance compute with training tokens"
+        ],
+        "context": "These two giants cured AI of parameter vanity—nobody brags about parameter count without token count anymore."
+      }
+    },
+    {
+      "id": "flan-instruction-tuning-2021",
+      "era": "classic",
+      "line": "tech",
+      "date": "2021-09",
+      "source": "ICLR 2022 / Google Research",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "subtag": "指令微调",
+      "metrics": [
+        "2021-09",
+        "60+ NLP tasks",
+        "Zero-shot jump"
+      ],
+      "relatedIds": [
+        "t5-2019",
+        "chatgpt-launch-2022",
+        "rlhf-christiano-2017"
+      ],
+      "zh": {
+        "title": "FLAN 与 T0 指令微调 · 教会大模型按“人话指令”零样本泛化",
+        "take": "Google（FLAN）与 BigScience（T0）在 2021 年秋先后证实：把几十个传统 NLP 任务改写成自然语言指令一起微调，大模型面对从未见过的新任务居然能直接听懂人话开干。",
+        "points": [
+          "发现“先在 60+ 任务指令模板上微调，再去考完全陌生的任务”，137B 模型零样本表现击败未微调 GPT-3",
+          "揭示 SFT（监督指令微调）才是释放预训练知识潜力的关键钥匙，而非单纯靠续写猜词",
+          "与 RLHF 共同构成 ChatGPT 诞生前最后一块决定性拼图，并催生后来 Flan-T5、Alpaca 等开源热潮"
+        ],
+        "context": "Pre-training 教会了模型海量的知识，而指令微调教会了它“哦，原来你在跟我提需求呢！”"
+      },
+      "en": {
+        "title": "FLAN & T0 Instruction Tuning · Teaching LLMs to Follow Natural Instructions",
+        "take": "Google's FLAN and BigScience's T0 showed that fine-tuning LLMs across dozens of tasks phrased as plain-English instructions unlocked striking zero-shot generalization on brand-new tasks.",
+        "points": [
+          "Finetuned across 60+ templated NLP tasks so models learned to interpret intent instead of blindly completing text",
+          "Outperformed larger raw GPT-3 baselines on numerous zero-shot benchmarks",
+          "Formed the final SFT puzzle piece alongside RLHF right before InstructGPT and ChatGPT launched"
+        ],
+        "context": "Pre-training stuffed knowledge inside the brain; instruction tuning taught models how to answer when spoken to."
+      }
+    },
+    {
       "id": "alibi-context-extrapolation-2021",
       "era": "classic",
       "line": "tech",
@@ -12407,6 +12524,45 @@
       }
     },
     {
+      "id": "alphafold-db-open-science-2021",
+      "era": "classic",
+      "line": "event",
+      "date": "2021-07",
+      "source": "Nature / DeepMind & EMBL-EBI",
+      "url": "https://alphafold.ebi.ac.uk/",
+      "subtag": "开放科学",
+      "metrics": [
+        "2021-07-15",
+        "98.5% human proteome",
+        "Open code & DB"
+      ],
+      "relatedIds": [
+        "alphafold-2-2020",
+        "alphafold-3-2024",
+        "alphagenome-2-2026"
+      ],
+      "zh": {
+        "title": "DeepMind 开源 AlphaFold 2 并免费开放人类蛋白质数据库 · AI 馈赠全人类",
+        "take": "在 CASP14 震惊科学界半年后，DeepMind 与欧洲生物信息学研究所不仅在《Nature》公开完整代码，还免费放出覆盖 98.5% 人类蛋白质的 3D 预测结构库（次年扩至 2 亿+）。",
+        "points": [
+          "把过去可能需要博士生耗费几年 X 射线晶体衍射才能解析的结构，压缩成打开网页 1 秒查询",
+          "短短几年被全球超过 200 万名生物学家使用，加速疟疾疫苗、抗生素耐药性与降解塑料酶研究",
+          "为 Demis Hassabis 与 John Jumper 赢得 2024 年诺贝尔化学奖奠定不可动摇的事实基础"
+        ],
+        "context": "在 AI 满世界炒作估值与骂战的喧嚣里，AlphaFold DB 是迄今最纯粹、最无争议的“AI 造福全人类”范本。"
+      },
+      "en": {
+        "title": "DeepMind Open-Sources AlphaFold 2 & Launches Free Protein Database",
+        "take": "Six months after stunning biologists at CASP14, DeepMind and EMBL-EBI published AlphaFold 2's full code in Nature and freely released 3D structures covering 98.5% of human proteins.",
+        "points": [
+          "Compressed years of painstaking lab crystallography into instant searchable predictions—later expanding past 200M proteins",
+          "Adopted by over two million researchers worldwide working on malaria, cancer, and plastic-degrading enzymes",
+          "Cemented the 2024 Nobel Prize in Chemistry awarded to Demis Hassabis and John Jumper"
+        ],
+        "context": "Amid endless hype and feuds, the AlphaFold Database remains AI's clearest, undisputed gift to human science."
+      }
+    },
+    {
       "id": "lora-2021",
       "era": "classic",
       "line": "tech",
@@ -12436,6 +12592,45 @@
           "Powered the explosion of community adapters and local fine-tunes"
         ],
         "context": "LoRA made adapting large models practical for independent developers and small teams."
+      }
+    },
+    {
+      "id": "anthropic-founded-2021",
+      "era": "classic",
+      "line": "event",
+      "date": "2021-05",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/",
+      "subtag": "安全派分裂",
+      "metrics": [
+        "2021-05",
+        "Amodei siblings + 7",
+        "Constitutional AI"
+      ],
+      "relatedIds": [
+        "openai-capped-profit-microsoft-1b-2019",
+        "claude-3-family-2024",
+        "claude-opus-sonnet-5-6"
+      ],
+      "zh": {
+        "title": "Dario 与 Daniela Amodei 出走 OpenAI 创立 Anthropic · 安全派自立门户",
+        "take": "因在产品化节奏、治理透明度与前沿安全策略上的深刻分歧，前 OpenAI 研究副总裁 Dario Amodei 率领妹妹及多位 Scaling Laws/RLHF 核心成员出走，成立公益公司 Anthropic。",
+        "points": [
+          "创始团队正是撰写 GPT-2、GPT-3 与早期 Scaling Laws 论文的核心大脑之一",
+          "以公益企业（PBC）架构起家，后来提出宪法式 AI（Constitutional AI）与可解释性机制研究",
+          "三年后凭借 Claude 3.5 Sonnet、Claude Code 与 Claude 4/5 成为 OpenAI 最强劲的宿命对手"
+        ],
+        "context": "AI 史最著名的一次“分裂”：从 OpenAI 分家出去的那群科学家，反过来打造出了开发者最痴迷的编程模型家族。"
+      },
+      "en": {
+        "title": "Anthropic Founded by Ex-OpenAI Leaders · The Safety-First Rival",
+        "take": "Citing differences over safety pacing and governance after Microsoft's investment, Dario and Daniela Amodei led a core group of GPT-3 and Scaling Laws authors out of OpenAI to form Anthropic.",
+        "points": [
+          "Structured as a Public Benefit Corporation focused on interpretability, alignment, and frontier safety",
+          "Pioneered Constitutional AI (RLAIF) and mechanistic interpretability research",
+          "Grew into OpenAI's fiercest frontier rival via Claude 3.5 Sonnet, Claude Code, and the Claude 4/5 era"
+        ],
+        "context": "History's most consequential AI spinoff turned a safety schism into the developer world's favorite coding model lab."
       }
     },
     {
@@ -12478,6 +12673,45 @@
       }
     },
     {
+      "id": "swin-transformer-2021",
+      "era": "classic",
+      "line": "model",
+      "date": "2021-03",
+      "source": "ICCV 2021 Best Paper / MSRA",
+      "url": "https://arxiv.org/abs/2103.14030",
+      "subtag": "视觉新王者",
+      "metrics": [
+        "ICCV Best Paper",
+        "Shifted windows",
+        "Linear complexity"
+      ],
+      "relatedIds": [
+        "vit-2020",
+        "mask-rcnn-2017",
+        "sam-segment-anything-2023"
+      ],
+      "zh": {
+        "title": "Swin Transformer（微软亚研）· 移位窗口层级主干斩获 ICCV 最佳论文",
+        "take": "初代 ViT 虽惊艳但算高分辨率图像检测分割时二次方计算量爆炸；微软亚洲研究院（刘泽、林月、胡汉等）用“层级特征 + 移位窗口自注意力”一举把 Transformer 扶上视觉全能王座。",
+        "points": [
+          "仅在局部非重叠窗口内做注意力、隔层移位打通跨窗连接，计算复杂度随图像分辨率降为线性",
+          "恢复了检测、分割最需要的多尺度金字塔特征图，全面横扫 ImageNet、COCO 与 ADE20K",
+          "成为 2021–2023 年引用量最高的新一代通用视觉骨干网络之一"
+        ],
+        "context": "ViT 打开了视觉走向 Transformer 的大门，而 Swin 把门框拓宽到了高分辨率检测、分割与视频理解的每一条车道。"
+      },
+      "en": {
+        "title": "Swin Transformer (MSRA) · Hierarchical Shifted Windows Win ICCV Best Paper",
+        "take": "Fixing vanilla ViT's quadratic cost on dense images, Microsoft Research Asia introduced shifted local attention windows and multi-scale pyramids—sweeping ICCV 2021 Best Paper.",
+        "points": [
+          "Restricted self-attention to local windows shifted across alternating layers, achieving linear scaling with image size",
+          "Restored hierarchical multi-scale feature maps required for detection and semantic segmentation",
+          "Outperformed both CNNs and vanilla ViTs across COCO, ADE20K, and ImageNet benchmarks"
+        ],
+        "context": "If ViT opened the door for vision Transformers, Swin paved the highway for dense high-resolution perception."
+      }
+    },
+    {
       "id": "clip-contrastive-2021",
       "era": "classic",
       "line": "tech",
@@ -12514,6 +12748,123 @@
           "Served as the alignment backbone for DALL·E 2, Stable Diffusion, LLaVA, and modern VLAs"
         ],
         "context": "The single most influential bridge uniting computer vision and modern language models."
+      }
+    },
+    {
+      "id": "dalle-1-openai-2021",
+      "era": "classic",
+      "line": "model",
+      "date": "2021-01",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/dall-e/",
+      "subtag": "文生图破晓",
+      "metrics": [
+        "2021-01-05",
+        "12B GPT + dVAE",
+        "Avocado armchair"
+      ],
+      "relatedIds": [
+        "clip-contrastive-2021",
+        "latent-diffusion-2021",
+        "stable-diffusion-2022"
+      ],
+      "zh": {
+        "title": "DALL-E 1 发布 · “牛油果扶手椅”引爆全球文生图组合想象力",
+        "take": "与 CLIP 同日登场的 120 亿参数 DALL-E 1 把图片压缩成离散视觉 Token 喂给自回归 GPT，输入一句“形似牛油果的扶手椅”竟然真画出了逼真家具。",
+        "points": [
+          "证明大语言模型不仅能续写文字，还能以完全相同的机制组合跨模态概念、创作现实不存在的物体",
+          "同步使用同日发布的 CLIP 为候选图自动重排打分，开创“文生图 + CLIP 重排”经典范式",
+          "虽在清晰度与控图上很快被一年后的扩散模型（DALL-E 2 / Stable Diffusion）超越，却点燃了 AIGC 视觉热潮"
+        ],
+        "context": "牛油果椅子那张呆萌又惊艳的小图，让无数普通人第一次意识到：AI 不只会认猫认狗，它开始“画梦”了。"
+      },
+      "en": {
+        "title": "OpenAI Unveils DALL-E 1 · An Avocado Armchair Opens Text-to-Image",
+        "take": "Launched the same day as CLIP, 12B-parameter DALL-E tokenized images for an autoregressive GPT—shocking the world by rendering plausible 'armchairs in the shape of an avocado.'",
+        "points": [
+          "Proved autoregressive transformers could blend unseen visual concepts seamlessly from natural language",
+          "Paired directly with CLIP to automatically rank and select the best generated images",
+          "Quickly surpassed in fidelity by diffusion models in 2022, yet permanently launched the text-to-image era"
+        ],
+        "context": "One charming avocado armchair convinced millions that AI had crossed from recognizing pictures to dreaming them up."
+      }
+    },
+    {
+      "id": "switch-transformer-1-6t-2021",
+      "era": "classic",
+      "line": "model",
+      "date": "2021-01",
+      "source": "JMLR / Google Research",
+      "url": "https://arxiv.org/abs/2101.03961",
+      "subtag": "首破万亿",
+      "metrics": [
+        "1.6T params",
+        "Top-1 routing",
+        "7× pretrain speedup"
+      ],
+      "relatedIds": [
+        "sparse-moe-shazeer-2017",
+        "moe-2024",
+        "deepseek-v3-2024"
+      ],
+      "zh": {
+        "title": "Switch Transformer（Google）· 单专家极简路由首次将模型推上 1.6 万亿参数",
+        "take": "William Fedus、Barret Zoph 与 Noam Shazeer 大刀阔斧简化稀疏 MoE：每个 Token 只需交给唯一 1 个专家处理，在同样算力下把参数量拉到惊人的 1.6 万亿。",
+        "points": [
+          "打破过去“至少路由给 Top-2 专家才稳定”的迷信，证明 Top-1 路由通信更低、训练更快（快达 7 倍）",
+          "系统解决了 BF16 训练不稳、容量因子丢 Token 与辅助负载均衡等一系列工程暗礁",
+          "首次证明“万亿级参数规模”不再是科幻，而是数据中心可稳定复现的现实工程"
+        ],
+        "context": "从 2017 年 137B 稀疏 LSTM 到 2021 年 1.6T Switch Transformer，再到今天的 DeepSeek/Kimi 万亿级 MoE，一条清晰的算力效率金线贯穿始终。"
+      },
+      "en": {
+        "title": "Switch Transformer (Google) · Breaking the Trillion-Parameter Barrier",
+        "take": "William Fedus, Barret Zoph, and Noam Shazeer simplified MoE routing to a single expert per token—scaling cleanly to 1.6 trillion parameters while speeding up pre-training up to 7×.",
+        "points": [
+          "Overturned the belief that Top-2 routing was mandatory for stability, cutting inter-chip communication sharply",
+          "Engineered practical fixes for BF16 stability, expert capacity factors, and load-balancing losses",
+          "Proved trillion-parameter models were feasible engineering reality rather than science fiction"
+        ],
+        "context": "Switch Transformer laid the direct engineering runway for today's trillion-parameter frontier MoE models."
+      }
+    },
+    {
+      "id": "google-timnit-gebru-stochastic-parrots-2020",
+      "era": "classic",
+      "line": "event",
+      "date": "2020-12",
+      "source": "Google / FAccT 2021",
+      "url": "https://dl.acm.org/doi/10.1145/3442188.3445922",
+      "subtag": "伦理激辩",
+      "metrics": [
+        "2020-12",
+        "Stochastic Parrots",
+        "AI ethics clash"
+      ],
+      "relatedIds": [
+        "gpt-3-2020",
+        "gpt-2-too-dangerous-debate-2019",
+        "lab-containment-safetywashing-2026"
+      ],
+      "zh": {
+        "title": "Timnit Gebru 离职风波与《随机鹦鹉》· 引爆大厂 AI 伦理与规模之辩",
+        "take": "Google 伦理 AI 团队联合负责人 Timnit Gebru 因一篇质疑巨型语言模型碳排放、数据偏见与“只是随机鹦鹉”的论文遭强硬撤稿争端离职，引发数千学者联署震动全行业。",
+        "points": [
+          "《On the Dangers of Stochastic Parrots》尖锐质疑无止境扩大大模型是否真在理解语义，还是在统计拼贴偏见",
+          "随后另一位联合负责人 Margaret Mitchell 亦被解雇，成为科技巨头安全/伦理治理公关史上最大危机之一",
+          "“随机鹦鹉”一词从此成为反对派抨击 LLM 的头号标签，与“涌现/AGI”阵营展开持续至今的思想交锋"
+        ],
+        "context": "每当人们争论大模型到底算“真理解”还是“高级概率续写”，讨论总绕不开 2020 年底这篇极具穿透力的论文。"
+      },
+      "en": {
+        "title": "Timnit Gebru Exit & 'Stochastic Parrots' · Igniting the LLM Ethics Debate",
+        "take": "Google's abrupt exit of Ethical AI co-lead Timnit Gebru over her paper critiquing massive language models ignited a global firestorm over corporate governance, bias, and compute sustainability.",
+        "points": [
+          "Coined 'stochastic parrots' to warn that blindly scaling internet text amplifies bias, environmental cost, and illusions of understanding",
+          "Followed by co-lead Margaret Mitchell's firing, sparking protests and open letters signed by thousands of researchers",
+          "Gave LLM skeptics their most enduring slogan, framing philosophical debates still raging years later"
+        ],
+        "context": "Every argument over whether LLMs truly understand or merely stitch probabilities echoes this December 2020 flashpoint."
       }
     },
     {
@@ -12634,6 +12985,123 @@
       }
     },
     {
+      "id": "gpt-3-api-commercial-wave-2020",
+      "era": "classic",
+      "line": "model",
+      "date": "2020-06",
+      "source": "OpenAI API",
+      "url": "https://openai.com/blog/openai-api",
+      "subtag": "商用破冰",
+      "metrics": [
+        "2020-06-11",
+        "Playground",
+        "Prompt era begins"
+      ],
+      "relatedIds": [
+        "gpt-3-2020",
+        "openai-capped-profit-microsoft-1b-2019",
+        "chatgpt-launch-2022"
+      ],
+      "zh": {
+        "title": "OpenAI 上线 GPT-3 商用 API 与 Playground · “提示词工程”首次出圈",
+        "take": "不同于过去直接丢开源权重，OpenAI 首次把 1750 亿参数的 GPT-3 锁在云端 API 里卖 Token，瞬间催生了 Jasper、Copy.ai 与最早一批硅谷“Prompt 黑客”狂欢。",
+        "points": [
+          "确立了“按百万 Token 计费”的现代 AI SaaS 商业标准，奠定闭源前沿模型盈利路径",
+          "开发者首次发现靠纯自然语言哄模型就能写 HTML、翻译 SQL、模拟名人对话甚至写诗",
+          "由于仍只是“续写补全器”而非听懂指令的聊天助手，普通人门槛尚高——直到两年后 ChatGPT 降维打击"
+        ],
+        "context": "2020 年夏天的推特第一次被各种惊人的 GPT-3 截屏刷屏，真正懂行的人在那一周就嗅到了时代换轨的味道。"
+      },
+      "en": {
+        "title": "OpenAI Launches GPT-3 API · Dawn of Token Pricing & Prompt Engineering",
+        "take": "Rather than releasing raw weights, OpenAI put 175B-parameter GPT-3 behind a metered cloud API in June 2020—sparking the first wave of AI startups and Twitter prompt demos.",
+        "points": [
+          "Established the pay-per-token API business model now used across the entire frontier AI industry",
+          "Shocked developers who prompted raw text completions into generating React apps, SQL, and essays",
+          "Still felt raw and quirky as a raw text completer—setting up ChatGPT's massive usability leap two years later"
+        ],
+        "context": "In the summer of 2020, viral GPT-3 Playground screenshots offered the first unmistakable preview of the LLM wave."
+      }
+    },
+    {
+      "id": "nvidia-a100-ampere-2020",
+      "era": "classic",
+      "line": "tech",
+      "date": "2020-05",
+      "source": "NVIDIA GTC 2020",
+      "url": "https://www.nvidia.com/en-us/data-center/a100/",
+      "subtag": "算力硬通货",
+      "metrics": [
+        "2020-05-14",
+        "80GB HBM2e",
+        "BF16 / TF32 Tensor"
+      ],
+      "relatedIds": [
+        "nvidia-cuda-2006",
+        "nvidia-dgx-1-openai-2016",
+        "gpt-3-2020"
+      ],
+      "zh": {
+        "title": "NVIDIA 发布 A100（Ampere 架构）· 成为大模型爆发期的全球算力硬通货",
+        "take": "支持 TF32 与 BF16 混合精度、拥有高达 80GB HBM2e 显存与 2:4 稀疏加速的 A100 一经面世，直接扛起了 ChatGPT、Llama、Stable Diffusion 与早期千亿模型的全部算力重担。",
+        "points": [
+          "原生支持 BF16（脑浮点）让大模型预训练无需小心翼翼调 FP16 损失缩放，极大减少训崩事故",
+          "高达 2 TB/s 的显存带宽与 NVLink 3.0 让多机万卡训练吞吐跃升一个数量级",
+          "在 2022–2023 年引发全球疯狂囤卡潮，单卡算力租金一度成为比黄金还抢手的战略资源"
+        ],
+        "context": "如果说大模型是一场淘金热，A100 就是那把人手一把、一卡难求的传奇铲子。"
+      },
+      "en": {
+        "title": "NVIDIA A100 (Ampere) · The Compute Currency of the LLM Boom",
+        "take": "Launched in May 2020 with native BF16/TF32 Tensor Cores and up to 80GB of HBM2e memory, the A100 became the workhorse silicon powering ChatGPT, Llama, and Stable Diffusion.",
+        "points": [
+          "Native BF16 precision eliminated constant FP16 loss-scaling headaches, making giant training runs far more stable",
+          "Up to 2 TB/s memory bandwidth and faster NVLink enabled smooth multi-node model and tensor parallelism",
+          "Sparked an unprecedented global GPU hoarding boom once ChatGPT unleashed enterprise demand"
+        ],
+        "context": "In the generative AI gold rush, the A100 was the iconic shovel every lab fought to stockpile."
+      }
+    },
+    {
+      "id": "rag-lewis-meta-2020",
+      "era": "classic",
+      "line": "tech",
+      "date": "2020-05",
+      "source": "NeurIPS 2020 / Meta FAIR",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "subtag": "企业范式",
+      "metrics": [
+        "2020-05",
+        "Retrieval + Gen",
+        "Anti-hallucination"
+      ],
+      "relatedIds": [
+        "retro-deepmind-2021",
+        "mcp-2024",
+        "bert-2018"
+      ],
+      "zh": {
+        "title": "RAG 检索增强生成（Meta FAIR）· 成大模型企业落地第一黄金范式",
+        "take": "Patrick Lewis 等人把稠密向量检索器与生成式语言模型无缝拼接，让模型答问题前先“开卷翻书”查最新资料，既可溯源又不必动辄重训。",
+        "points": [
+          "将知识分为“参数记忆”（模型权重）与“非参数记忆”（可随时热更新的外部文档库）",
+          "在开放域问答上大幅减少胡说八道（幻觉），并能直接标出引用原文位置",
+          "2023 年后几乎成为 90% 企业内部知识库、客服与法务 AI 应用的默认起手式"
+        ],
+        "context": "论文一作 Patrick Lewis 后来也曾笑称，早知道“RAG”这个词会如此爆火，当初肯定起个更酷的名字。"
+      },
+      "en": {
+        "title": "RAG (Meta FAIR) · Turning Open-Book Retrieval into Enterprise AI's Default",
+        "take": "Patrick Lewis and colleagues coupled a dense neural retriever with a generative model so LLMs could cite updatable external knowledge instead of memorizing everything in weights.",
+        "points": [
+          "Split knowledge cleanly between parametric weights and hot-swappable non-parametric document indexes",
+          "Curbed factual hallucinations while making answers verifiable with source passages",
+          "Became the go-to blueprint for enterprise search, customer support, and legal AI deployments post-2023"
+        ],
+        "context": "Lead author Patrick Lewis later joked he would have picked a fancier acronym had he known RAG would take over industry."
+      }
+    },
+    {
       "id": "rmsnorm-swiglu-2020",
       "era": "classic",
       "line": "tech",
@@ -12746,6 +13214,45 @@
       }
     },
     {
+      "id": "muzero-deepmind-2019",
+      "era": "classic",
+      "line": "model",
+      "date": "2019-11",
+      "source": "Nature / DeepMind",
+      "url": "https://deepmind.google/discover/blog/muzero-mastering-go-chess-shogi-and-atari-without-rules/",
+      "subtag": "世界模型",
+      "metrics": [
+        "No rules given",
+        "Go + Chess + 57 Atari",
+        "Learned dynamics"
+      ],
+      "relatedIds": [
+        "alphazero-2017",
+        "alphastar-grandmaster-2019",
+        "genie-4-world-model-2026"
+      ],
+      "zh": {
+        "title": "MuZero（DeepMind）· 连游戏规则都不给，自己建“世界模型”通杀棋类与雅达利",
+        "take": "AlphaZero 至少还得先知道围棋和象棋规则，而 MuZero 仅看像素与得分，在内部学出一套隐式规划世界模型，照样横扫围棋、象棋、将棋与 57 款雅达利游戏。",
+        "points": [
+          "抛弃费力重建整个画面像素的执念，只学习预测对规划真正有用的三个量：奖励、价值与策略",
+          "在几乎所有基准上追平甚至超越提前已知规则的 AlphaZero 和最强无模型 RL 算法",
+          "后来成功部署于 YouTube 视频压缩等真实工业场景，节省巨额带宽"
+        ],
+        "context": "“不必事无巨细预测每个像素，只在潜空间学懂因果规律”——MuZero 给后来的 JEPA 与世界模型指明了极佳方向。"
+      },
+      "en": {
+        "title": "MuZero (DeepMind) · Mastering Games Without Being Told the Rules",
+        "take": "Going beyond AlphaZero, MuZero learned its own latent planning model purely from observations and rewards—matching or beating rule-knowing masters across Go, chess, shogi, and 57 Atari games.",
+        "points": [
+          "Skipped reconstructing full future pixels, predicting only what planning needs: reward, value, and policy",
+          "Achieved superhuman mastery without ever accessing an internal game simulator or explicit ruleset",
+          "Later deployed in production to optimize YouTube video compression at massive global scale"
+        ],
+        "context": "Learning compact latent dynamics instead of predicting every pixel remains a guiding star for modern world models."
+      }
+    },
+    {
       "id": "megatron-zero-2019",
       "era": "classic",
       "line": "tech",
@@ -12820,6 +13327,240 @@
           "Spawned instruction-tuned classics like Flan-T5 proving the power of unified text interfaces"
         ],
         "context": "Bridged BERT's encoder era toward the unified generative assistant interfaces we use today."
+      }
+    },
+    {
+      "id": "alphastar-grandmaster-2019",
+      "era": "classic",
+      "line": "event",
+      "date": "2019-10",
+      "source": "Nature / DeepMind",
+      "url": "https://deepmind.google/discover/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/",
+      "subtag": "RTS巅峰",
+      "metrics": [
+        "Top 0.2% Europe",
+        "Grandmaster",
+        "Multi-agent league"
+      ],
+      "relatedIds": [
+        "openai-five-dota2-2019",
+        "muzero-deepmind-2019",
+        "alphago-2016"
+      ],
+      "zh": {
+        "title": "DeepMind AlphaStar 登顶《星际争霸 II》宗师级 · 打进欧洲前 0.2%",
+        "take": "在公认最烧脑的即时战略游戏《星际争霸 II》里，AlphaStar 靠多智能体“联赛制”自我进化，以严格限制每分钟操作（APM）打上天梯最高段位宗师（Grandmaster）。",
+        "points": [
+          "采用“主智能体 + 针对性剥削者”联赛训练，防止 AI 陷入石头剪刀布式循环互克或死板单一套路",
+          "在人类无法分辨的匿名天梯对战中，三个种族全部打进欧洲前 0.2% 顶尖高手行列",
+          "发表于《Nature》，标志深度学习在复杂不完全信息实时博弈上正式跨过人类职业门槛"
+        ],
+        "context": "联赛制多智能体对抗后来启发了无数自博弈与红队攻防安全训练框架。"
+      },
+      "en": {
+        "title": "DeepMind's AlphaStar Reaches Grandmaster in StarCraft II",
+        "take": "Published in Nature, AlphaStar conquered StarCraft II's brutal real-time, partial-information arena—reaching Grandmaster rank across all three races (top 0.2% in Europe) under fair APM limits.",
+        "points": [
+          "Used a multi-agent league of main agents and exploiters to prevent cyclic strategies and brittle meta collapse",
+          "Played anonymously on Europe's live ladder, defeating elite humans across Protoss, Terran, and Zerg",
+          "Its league-based self-play directly inspired modern red-teaming and competitive RL frameworks"
+        ],
+        "context": "StarCraft II was long considered AI's grand real-time strategy Everest—AlphaStar planted its flag on top."
+      }
+    },
+    {
+      "id": "huggingface-transformers-ecosystem-2019",
+      "era": "classic",
+      "line": "event",
+      "date": "2019-10",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/docs/transformers/",
+      "subtag": "开源枢纽",
+      "metrics": [
+        "2019-10",
+        "Unified AutoModel",
+        "Model Hub birth"
+      ],
+      "relatedIds": [
+        "bert-2018",
+        "pytorch-launch-2016",
+        "nvidia-acquires-huggingface-2026"
+      ],
+      "zh": {
+        "title": "Hugging Face 推出 Transformers 库 · 从聊天机器人转型“AI 界 GitHub”",
+        "take": "原本做青少年聊天 App 差点倒闭的法国小团队顺手开源了一套封装 BERT/GPT-2 的工具库，竟意外统一了全球开源模型接口，长出百万级模型与数据集枢纽。",
+        "points": [
+          "凭一句简洁的 AutoModel.from_pretrained() 同时打通 PyTorch、TensorFlow 与数十种新老架构",
+          "将论文复现门槛从“读三天仓库改 Bug”降到“复制五行代码即跑”",
+          "构建起全球最大的开源权重 Hub、Datasets 与 Spaces，成为此后 Llama、Qwen、DeepSeek 的共同发射台"
+        ],
+        "context": "如果说 PyTorch 是深度学习的编译器，Hugging Face 就是整个开源 AI 文明的共享图书馆。"
+      },
+      "en": {
+        "title": "Hugging Face Ships Transformers · Becoming the 'GitHub of AI'",
+        "take": "Born as a side project from a struggling teen-chatbot startup, Hugging Face's unified Transformers library rapidly became the shared distribution hub for open-weight AI.",
+        "points": [
+          "Standardized loading dozens of architectures behind a single AutoModel.from_pretrained() interface",
+          "Shrank paper reproduction time from days of code wrangling to five lines of Python",
+          "Grew into the premier global repository hosting Llama, Qwen, DeepSeek, Mistral, and millions of community models"
+        ],
+        "context": "If PyTorch is deep learning's compiler, Hugging Face became the open civilization's public library."
+      }
+    },
+    {
+      "id": "roberta-xlnet-albert-2019",
+      "era": "classic",
+      "line": "model",
+      "date": "2019-07",
+      "source": "Meta / CMU / Google",
+      "url": "https://arxiv.org/abs/1907.11692",
+      "subtag": "预训练配方",
+      "metrics": [
+        "160GB corpus",
+        "Dynamic masking",
+        "DistilBERT 40% smaller"
+      ],
+      "relatedIds": [
+        "bert-2018",
+        "t5-2019",
+        "scaling-laws-2020"
+      ],
+      "zh": {
+        "title": "RoBERTa、XLNet 与 DistilBERT 混战 · 证明训练配方比魔改结构更关键",
+        "take": "2019 年下半年爆发著名的“BERT 魔改大战”：Meta 证明根本不用换花哨架构，只靠更多数据、更大批大小、取消 NSP 任务的 RoBERTa 就能暴打几乎所有魔改选手。",
+        "points": [
+          "RoBERTa（Meta）用 10 倍语料（160GB）与动态掩码反杀复杂置换语言模型 XLNet",
+          "Hugging Face 的 DistilBERT 用知识蒸馏把 BERT 压缩 40%、提速 60% 并保留 97% 性能",
+          "ALBERT（Google）通过词表分解与跨层参数共享把参数量大幅压缩"
+        ],
+        "context": "RoBERTa 给整个大模型时代上了一堂清醒的课：与其痴迷论文里的小技巧，不如老老实实打磨数据质量和规模配方。"
+      },
+      "en": {
+        "title": "RoBERTa, XLNet & DistilBERT · Recipe & Scale Beat Fancy Tweaks",
+        "take": "During 2019's fierce BERT-variant race, Meta's RoBERTa proved that simply training vanilla BERT longer on 10× more data with dynamic masking beat fancier architectural tricks like XLNet.",
+        "points": [
+          "RoBERTa dropped Next Sentence Prediction and scaled cleanly to 160GB of text, setting new GLUE marks",
+          "Hugging Face's DistilBERT compressed BERT by 40% via knowledge distillation while retaining 97% accuracy",
+          "ALBERT explored aggressive cross-layer parameter sharing for smaller memory footprints"
+        ],
+        "context": "RoBERTa taught the industry a lasting mantra: data quality and training recipes often beat clever architecture tweaks."
+      }
+    },
+    {
+      "id": "openai-five-dota2-2019",
+      "era": "classic",
+      "line": "event",
+      "date": "2019-04",
+      "source": "OpenAI / San Francisco",
+      "url": "https://openai.com/index/openai-five-defeats-dota-2-world-champions/",
+      "subtag": "长程博弈",
+      "metrics": [
+        "2019-04-13",
+        "2–0 vs OG",
+        "45,000 yrs play"
+      ],
+      "relatedIds": [
+        "ppo-2017",
+        "alphastar-grandmaster-2019",
+        "gpt-3-2020"
+      ],
+      "zh": {
+        "title": "OpenAI Five 击败 Dota 2 世界冠军 OG · 规模化 PPO 赢得史诗胜利",
+        "take": "不靠人类棋谱，OpenAI 用成千上万张 GPU 让五个协作神经网络靠 PPO 自我对弈相当于人类 4.5 万年的游戏时长，以 2:0 横扫现役 Dota 2 世界冠军 OG。",
+        "points": [
+          "Dota 2 拥有连续动作、不完全信息、长时域延迟奖励（45 分钟一局）与团队配合等超高难度",
+          "OpenAI 为此研发出分布式强化学习系统 Rapid，验证了 PPO 在极端规模下惊人的稳定性",
+          "正是这一批调优大规模集群和 PPO 的骨干工程师，随后把同样这套技术搬去对齐 ChatGPT 与 o1"
+        ],
+        "context": "很多人只记得 OpenAI 做语言模型，却忘了它早年在 Dota 2 里练就了全球最强的分布式 PPO 与超算工程肌肉。"
+      },
+      "en": {
+        "title": "OpenAI Five Defeats Dota 2 World Champions OG 2–0",
+        "take": "Self-playing the equivalent of 45,000 years of Dota 2 on thousands of GPUs, OpenAI Five swept reigning world champions OG—proving PPO scales cleanly to messy multi-agent teamwork.",
+        "points": [
+          "Handled continuous action spaces, hidden fog-of-war information, and 45-minute delayed credit assignment",
+          "Built OpenAI's Rapid distributed RL infrastructure from scratch to keep thousands of parallel games stable",
+          "Directly trained the systems and PPO instincts OpenAI later applied to ChatGPT RLHF and o1 reasoning"
+        ],
+        "context": "Before mastering text, OpenAI forged its distributed PPO muscle inside the chaos of Dota 2."
+      }
+    },
+    {
+      "id": "turing-award-dl-godfathers-2019",
+      "era": "classic",
+      "line": "event",
+      "date": "2019-03",
+      "source": "ACM Turing Award",
+      "url": "https://amturing.acm.org/award_winners/hinton_4791679.cfm",
+      "subtag": "学界封神",
+      "metrics": [
+        "2019-03-27",
+        "Hinton/LeCun/Bengio",
+        "$1M shared prize"
+      ],
+      "relatedIds": [
+        "cifar-ncap-deep-learning-conspiracy-2004",
+        "backpropagation-1986",
+        "alexnet-2012"
+      ],
+      "zh": {
+        "title": "Hinton、LeCun、Bengio 荣获 2018 图灵奖 · “深度学习三巨头”正式封神",
+        "take": "2019 年 3 月，ACM 将计算机界最高荣誉图灵奖授予三位在寒冬里孤军坚守几十年的联结主义先驱，为“深度学习革命”加盖官方历史印章。",
+        "points": [
+          "表彰三人“在概念和工程上的突破，使深度神经网络成为现代计算的关键组成部分”",
+          "从冷门被拒稿的异端派系一路逆袭成计算科学主流，三人堪称计算机史最励志的坚守范本",
+          "有趣的是五年后 Hinton 又捧回 2024 诺贝尔物理学奖，并转而成为最响亮的 AI 风险吹哨人"
+        ],
+        "context": "图灵奖是对三十年长跑的终极盖章——也恰恰印证了当年 Hinton 所说“只要再坚持一下，世界就会追上来”。"
+      },
+      "en": {
+        "title": "Hinton, LeCun & Bengio Win the 2018 Turing Award",
+        "take": "On March 27, 2019, ACM awarded computing's highest honor to the three 'Godfathers of Deep Learning' who kept neural networks alive through decades of academic exile.",
+        "points": [
+          "Recognized conceptual and engineering breakthroughs turning deep neural nets into a core pillar of computing",
+          "Validated a decades-long contrarian journey from rejected workshop papers to global industry standard",
+          "Five years later, Hinton also earned the 2024 Nobel Prize in Physics while raising urgent AI safety warnings"
+        ],
+        "context": "The Turing Award permanently stamped deep learning as the defining computing paradigm of our century."
+      }
+    },
+    {
+      "id": "openai-capped-profit-microsoft-1b-2019",
+      "era": "classic",
+      "line": "event",
+      "date": "2019-03",
+      "source": "OpenAI / Microsoft",
+      "url": "https://openai.com/our-structure/",
+      "subtag": "商业转身",
+      "metrics": [
+        "100× profit cap",
+        "$1B Azure deal",
+        "2019-03 / 2019-07"
+      ],
+      "relatedIds": [
+        "openai-founded-2015",
+        "elon-musk-leaves-openai-2018",
+        "gpt-3-2020"
+      ],
+      "zh": {
+        "title": "OpenAI 转型“利润封顶”实体并获微软 10 亿美元战略押注",
+        "take": "意识到算力账单呈指数级暴涨、单靠慈善捐款绝无可能训练通用大模型，OpenAI 于 2019 年宣布设立“100 倍利润封顶”商业子公司，数月后便拿下微软 10 亿美元独占云合作。",
+        "points": [
+          "独创“非营利董事会统管商业子公司”奇特架构，为后来 2023 年惊天宫斗埋下制度引线",
+          "微软 Satya Nadella 与 Kevin Scott 押注 Azure 为 OpenAI 建造专属万卡超级计算机",
+          "这次“钱 + 云 + 闭源模型”联姻直接奠定了 2022–2026 年大模型百亿级算力军备的模板"
+        ],
+        "context": "事后回头看，微软那笔 10 亿美元算力/现金赌注，堪称科技商业史上最惊人的战略神来之笔之一。"
+      },
+      "en": {
+        "title": "OpenAI Pivots to Capped-Profit & Lands Microsoft's $1B Bet",
+        "take": "Confronting exponential compute bills beyond philanthropic reach, OpenAI created a capped-profit subsidiary in March 2019 and sealed a landmark $1B Azure partnership with Microsoft months later.",
+        "points": [
+          "Placed a profit-capped LP (100× limit) beneath its nonprofit board—laying groundwork for the 2023 board crisis",
+          "Committed Microsoft to build dedicated Azure AI supercomputers solely for OpenAI's scaling runs",
+          "Forged the 'hyperscaler cloud + frontier lab' alliance model that now defines global AI competition"
+        ],
+        "context": "Satya Nadella's $1B gamble stands as one of the sharpest strategic bets in modern technology history."
       }
     },
     {
@@ -12901,6 +13642,45 @@
       }
     },
     {
+      "id": "stylegan-nvidia-2018",
+      "era": "classic",
+      "line": "model",
+      "date": "2018-12",
+      "source": "NVIDIA Research / CVPR 2019",
+      "url": "https://arxiv.org/abs/1812.04948",
+      "subtag": "GAN巅峰",
+      "metrics": [
+        "1024×1024 faces",
+        "Disentangled style",
+        "ThisPersonDoesNotExist"
+      ],
+      "relatedIds": [
+        "gan-2014",
+        "ddpm-diffusion-2020",
+        "flux-1-2024"
+      ],
+      "zh": {
+        "title": "StyleGAN（NVIDIA）· 人脸生成以假乱真，引爆 GAN 时代最高光",
+        "take": "Tero Karras 团队引入风格注入（AdaIN）与渐进式生长生成 1024×1024 超清假人脸，随后上线的“This Person Does Not Exist”让全球网民第一次直呼分不清真假。",
+        "points": [
+          "通过映射网络把噪声解耦为粗/中/细三级风格：分别控制脸型姿势、五官神态与发丝雀斑",
+          "生成肖像的毛孔、瞳孔反光与发丝细节几乎骗过绝大多数人类肉眼",
+          "与后续 StyleGAN2/3 共同构成 GAN 世代难以逾越的巅峰，直到两年后扩散模型全面接棒"
+        ],
+        "context": "哪怕在今天扩散与视频模型满天飞的年代，StyleGAN 在潜空间可解释编辑与超快推理上依然享有极高历史地位。"
+      },
+      "en": {
+        "title": "StyleGAN (NVIDIA) · Photorealistic Faces Mark the Peak of the GAN Era",
+        "take": "Tero Karras's NVIDIA team introduced style-based latent modulation to render crisp 1024×1024 portraits—launching the viral site ThisPersonDoesNotExist.com and crossing the uncanny valley.",
+        "points": [
+          "Separated global pose, facial structure, and fine texture into independently controllable style scales",
+          "Achieved photorealistic skin pores, reflections, and lighting that routinely fooled human observers",
+          "Crowned the GAN era alongside StyleGAN2 before diffusion models took over general image synthesis"
+        ],
+        "context": "StyleGAN delivered the public's first unforgettable shock of indistinguishable photorealistic AI faces."
+      }
+    },
+    {
       "id": "bert-2018",
       "era": "classic",
       "line": "model",
@@ -12976,6 +13756,162 @@
           "Overshadowed initially by BERT, yet laid the exact architectural lineage behind GPT-2, 3, 4, and beyond"
         ],
         "context": "A textbook case of sticking to a simple, scalable bet when the crowd chased another paradigm."
+      }
+    },
+    {
+      "id": "ulmfit-howard-ruder-2018",
+      "era": "classic",
+      "line": "tech",
+      "date": "2018-05",
+      "source": "ACL 2018 / fast.ai",
+      "url": "https://arxiv.org/abs/1801.06146",
+      "subtag": "迁移范式",
+      "metrics": [
+        "2018-05",
+        "NLP ImageNet moment",
+        "100 labels beat 10K"
+      ],
+      "relatedIds": [
+        "elmo-allenai-2018",
+        "gpt-1-2018",
+        "bert-2018"
+      ],
+      "zh": {
+        "title": "ULMFiT（Howard & Ruder）· 宣布 NLP 迎来自己的“ImageNet 时刻”",
+        "take": "fast.ai 创始人 Jeremy Howard 与 Sebastian Ruder 提出完整的“通用语言模型预训练 + 目标域适配 + 分层微调”配方，证明只用 100 条标签就能打赢过去 1 万条标签的模型。",
+        "points": [
+          "提出判别式微调（Discriminative Fine-tuning）、斜三角学习率与逐层解冻三大实用技巧",
+          "正式喊出“Transfer Learning in NLP”时代到来，打破过去每个文本任务都得从零训练的诅咒",
+          "这套先预训练再下游微调的流水线随即被 GPT-1 和 BERT 完美继承并放大百万倍"
+        ],
+        "context": "回顾历史，预训练语言模型之所以像魔法一样接管全行业，正源于 ULMFiT 点破的那句“先通读维基百科，再学具体小任务”。"
+      },
+      "en": {
+        "title": "ULMFiT (Howard & Ruder) · NLP's 'ImageNet Moment' Arrives",
+        "take": "Jeremy Howard and Sebastian Ruder delivered a practical recipe for pre-training a language model on general text and fine-tuning it with just 100 labeled examples—matching models trained on 10,000.",
+        "points": [
+          "Introduced discriminative fine-tuning, slanted triangular learning rates, and gradual layer unfreezing",
+          "Proved transfer learning could free NLP from training every task-specific classifier from scratch",
+          "Directly handed off the pretrain-then-finetune blueprint scaled sky-high by GPT-1 and BERT"
+        ],
+        "context": "ULMFiT broke open the universal idea: read the world first, specialize on a tiny budget second."
+      }
+    },
+    {
+      "id": "elmo-allenai-2018",
+      "era": "classic",
+      "line": "model",
+      "date": "2018-02",
+      "source": "NAACL 2018 Best Paper / AI2",
+      "url": "https://arxiv.org/abs/1802.05365",
+      "subtag": "上下文觉醒",
+      "metrics": [
+        "2018-02",
+        "Deep biLM",
+        "NAACL Best Paper"
+      ],
+      "relatedIds": [
+        "glove-stanford-2014",
+        "ulmfit-howard-ruder-2018",
+        "bert-2018"
+      ],
+      "zh": {
+        "title": "ELMo（AllenAI）· 动态上下文词向量正式终结静态 Word2Vec 时代",
+        "take": "同一词在不同语境含义完全不同（如“苹果”公司 vs 水果）：ELMo 用深层双向语言模型为每个词按上下文实时计算动态向量，一举横扫六大 NLP 基准。",
+        "points": [
+          "不再查静态字典，而是拼接多层双向 LSTM 的隐藏状态作为词表示",
+          "把问答、情感分析、命名实体识别和指代消解等 SOTA 纪录集体往前推进一大截",
+          "只当了半年王者就被 BERT 超越，但它率先捅破了“上下文预训练”这层窗户纸"
+        ],
+        "context": "2018 年堪称 NLP 的“寒武纪爆发”——ELMo、ULMFiT、GPT-1 与 BERT 在短短八个月里彻底重塑语言智能。"
+      },
+      "en": {
+        "title": "ELMo (AllenAI) · Contextual Embeddings End the Static Word2Vec Era",
+        "take": "Using deep bidirectional LSTMs to compute context-dependent representations per sentence, ELMo finally resolved polysemy and swept six major NLP benchmarks.",
+        "points": [
+          "Replaced fixed dictionary lookups with weighted combinations across deep bidirectional LM hidden layers",
+          "Jumped SOTA across question answering, coreference, entailment, and sentiment analysis simultaneously",
+          "Reigned briefly before BERT landed eight months later, proving contextual pre-training was the future"
+        ],
+        "context": "ELMo fired the opening shot of 2018—NLP's unforgettable Cambrian explosion."
+      }
+    },
+    {
+      "id": "elon-musk-leaves-openai-2018",
+      "era": "classic",
+      "line": "event",
+      "date": "2018-02",
+      "source": "OpenAI / Tesla / Court Filings",
+      "url": "https://openai.com/",
+      "subtag": "恩怨起点",
+      "metrics": [
+        "2018-02",
+        "Board exit",
+        "Seed of 2024 lawsuit"
+      ],
+      "relatedIds": [
+        "openai-founded-2015",
+        "openai-capped-profit-microsoft-1b-2019",
+        "grok-3-2025"
+      ],
+      "zh": {
+        "title": "马斯克退出 OpenAI 董事会 · 埋下日后 xAI 创立与世纪诉讼的种子",
+        "take": "在提议将 OpenAI 并入特斯拉并掌权被 Sam Altman 与联合创始人拒绝后，早期头号金主 Elon Musk 于 2018 年 2 月宣布以“避免与特斯拉自动驾驶利益冲突”离场。",
+        "points": [
+          "早期承诺资助 10 亿美元但实际已投入约数千万美元；离场后资金链紧绷迫使 OpenAI 转向利润封顶公司",
+          "双方在 AI 安全节奏、开源态度与控制权上的裂痕由此彻底公开化",
+          "直接促成了五年后马斯克创立 xAI 狂飙 Grok，并在 2024–2026 年连续起诉 OpenAI 违背初心"
+        ],
+        "context": "今天硅谷最戏剧性的巨头对决（OpenAI vs xAI），第一场导火索就埋在 2018 年初那场冷峻的董事会摊牌里。"
+      },
+      "en": {
+        "title": "Elon Musk Exits OpenAI Board · Root of the xAI Rivalry & Lawsuits",
+        "take": "After co-founders declined his proposal to take full control or fold OpenAI into Tesla, top early backer Elon Musk exited the board in February 2018—citing autonomous-driving conflicts.",
+        "points": [
+          "Musk's departure left a funding gap that accelerated OpenAI's pivot to a capped-profit entity and Microsoft partnership",
+          "Exposed deep philosophical rifts over leadership control, open-sourcing, and AGI safety pace",
+          "Set in motion both xAI's creation in 2023 and the high-profile breach-of-mission lawsuits against OpenAI"
+        ],
+        "context": "Silicon Valley's fiercest AI feud began in one fateful February 2018 boardroom split."
+      }
+    },
+    {
+      "id": "adamw-loshchilov-2017",
+      "era": "classic",
+      "line": "tech",
+      "date": "2017-11",
+      "source": "ICLR 2019 / arXiv",
+      "url": "https://arxiv.org/abs/1711.05101",
+      "subtag": "默认优化器",
+      "metrics": [
+        "2017-11",
+        "Decoupled weight decay",
+        "LLM standard"
+      ],
+      "relatedIds": [
+        "adam-optimizer-2014",
+        "muon-optimizer-2024",
+        "gpt-3-2020"
+      ],
+      "zh": {
+        "title": "AdamW 优化器 · 修复 L2 正则历史 Bug，统治现代 LLM 预训练",
+        "take": "Loshchilov 与 Hutter 揪出了全行业在 Adam 里混用了三年的经典漏洞：把权重衰减从自适应梯度里“解耦”出来，一举恢复泛化能力并稳坐大模型默认优化器宝座。",
+        "points": [
+          "指出传统 L2 正则在 Adam 缩放后会削弱大梯度参数本应承受的正则力度",
+          "只需改动两行代码（解耦 weight decay），在视觉与语言任务上显著缩小与带温动量 SGD 的泛化差距",
+          "从 BERT、GPT-2/3、Llama 到今天几乎所有万亿参数开源/闭源基座，优化器配置里清一色写着 AdamW"
+        ],
+        "context": "深度学习最迷人的工程瞬间之一：全世界跑了几万次实验没人注意，直到一篇简洁论文改对两行公式就改写标准。"
+      },
+      "en": {
+        "title": "AdamW (Loshchilov & Hutter) · Fixing Weight Decay for the LLM Era",
+        "take": "Ilya Loshchilov and Frank Hutter spotted that L2 regularization broke inside adaptive Adam updates—decoupling weight decay restored generalization and created the default LLM optimizer.",
+        "points": [
+          "Demonstrated standard L2 penalties get unfairly shrunk for parameters with large historical gradients in Adam",
+          "A clean two-line decoupling fix closed Adam's generalization gap with tuned momentum SGD",
+          "Became the near-universal default optimizer from BERT and GPT-3 through modern Llama and frontier training runs"
+        ],
+        "context": "Sometimes two corrected lines of math quietly rewrite the training recipe for an entire decade."
       }
     },
     {
@@ -13057,6 +13993,123 @@
       }
     },
     {
+      "id": "rlhf-christiano-2017",
+      "era": "classic",
+      "line": "tech",
+      "date": "2017-06",
+      "source": "NeurIPS 2017 / OpenAI & DeepMind",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "subtag": "对齐源头",
+      "metrics": [
+        "2017-06",
+        "Human preferences",
+        "Reward model + RL"
+      ],
+      "relatedIds": [
+        "ppo-2017",
+        "chatgpt-launch-2022",
+        "dpo-2023"
+      ],
+      "zh": {
+        "title": "Christiano 等提出人类偏好强化学习 · 现代 RLHF 对齐的真正奠基作",
+        "take": "面对“很难手写奖励函数”的难题，Paul Christiano 等人让人类只需比较两段 AI 表现哪个更好，训练出奖励模型再喂给 PPO——这套三步法五年后直接造就了 ChatGPT。",
+        "points": [
+          "在雅达利游戏和机械臂后空翻任务上，仅凭几百到几千次人类二选一对比就教会 AI 学会复杂目标",
+          "成功把无法用数学公式写出的主观偏好（安全、礼貌、有用）转化为可优化的梯度信号",
+          "2022 年 OpenAI 把它放大到 GPT-3 身上做出 InstructGPT 与 ChatGPT，从此引爆大模型全民时代"
+        ],
+        "context": "人类不会写“什么是好回答”的代码，但人类一眼看得出来哪句更靠谱——这就是 RLHF 撬动全球的极简秘密。"
+      },
+      "en": {
+        "title": "RLHF Paper (Christiano et al.) · Learning From Human Preferences",
+        "take": "OpenAI and DeepMind researchers showed an AI could learn complex goals without hand-coded rewards by training a reward model on simple human A/B comparisons and optimizing it with RL.",
+        "points": [
+          "Taught simulated robots to do backflips from under a thousand simple pairwise human preference clicks",
+          "Turned unspecifiable subjective qualities—helpful, honest, safe—into differentiable reward signals",
+          "Scaled five years later into InstructGPT and ChatGPT, launching the consumer generative AI era"
+        ],
+        "context": "Humans cannot code what makes a great answer, yet we recognize it instantly—the disarming insight behind RLHF."
+      }
+    },
+    {
+      "id": "mask-rcnn-2017",
+      "era": "classic",
+      "line": "model",
+      "date": "2017-03",
+      "source": "ICCV 2017 Best Paper / FAIR",
+      "url": "https://arxiv.org/abs/1703.06870",
+      "subtag": "最佳论文",
+      "metrics": [
+        "2017-03",
+        "RoIAlign",
+        "Instance segmentation"
+      ],
+      "relatedIds": [
+        "faster-rcnn-yolo-2015",
+        "resnet-2015",
+        "sam-segment-anything-2023"
+      ],
+      "zh": {
+        "title": "Mask R-CNN（何恺明团队）· 像素级实例分割斩获 ICCV 最佳论文",
+        "take": "何恺明、Georgia Gkioxari、Piotr Dollár 与 Ross Girshick 仅在 Faster R-CNN 旁并行加了一条小小的 Mask 分支并用 RoIAlign 消除取整误差，便同时通杀检测、分割与姿态估计。",
+        "points": [
+          "RoIAlign 双线性插值彻底解决特征图对齐量化偏差，把像素级掩码精度拉高一个量级",
+          "简洁优雅到惊人：训练速度几乎不减，且在 COCO 检测、分割与人体关键点三榜全部夺冠",
+          "成为自动驾驶、医疗影像与机器人抓取连续五年的绝对默认视觉基础设施"
+        ],
+        "context": "何恺明继 ResNet 之后再献教科书级神作——“在正确位置修一个细节，胜过堆十层花哨模块”。"
+      },
+      "en": {
+        "title": "Mask R-CNN (He et al.) · ICCV Best Paper Unifying Detection & Segmentation",
+        "take": "By adding a tiny parallel mask branch and fixing coordinate rounding with RoIAlign, Kaiming He's FAIR team conquered detection, instance segmentation, and pose estimation in one framework.",
+        "points": [
+          "RoIAlign bilinear interpolation eliminated quantization misalignment, sharply boosting pixel-level mask quality",
+          "Swept COCO object detection, segmentation, and human keypoint benchmarks with minimal extra overhead",
+          "Served as the go-to industrial vision stack for robotics, autonomous driving, and medical imaging"
+        ],
+        "context": "Following ResNet, Kaiming He delivered another masterclass: fixing one principled detail beats piling on hacks."
+      }
+    },
+    {
+      "id": "sparse-moe-shazeer-2017",
+      "era": "classic",
+      "line": "tech",
+      "date": "2017-01",
+      "source": "ICLR 2017 / Google Brain",
+      "url": "https://arxiv.org/abs/1701.06538",
+      "subtag": "稀疏专家",
+      "metrics": [
+        "2017-01",
+        "137B params",
+        "Outrageously Large"
+      ],
+      "relatedIds": [
+        "moe-2024",
+        "switch-transformer-1-6t-2021",
+        "deepseek-v3-2024"
+      ],
+      "zh": {
+        "title": "Shazeer 提出稀疏门控 MoE · 把神经网络参数量首次轰上 1370 亿",
+        "take": "就在全行业还以亿级参数为荣的 2017 年，Noam Shazeer 等人发表《极其庞大的神经网络》：用可学习路由器每次只唤醒少数专家，把 LSTM 规模猛拉 1000 倍。",
+        "points": [
+          "提出带噪声的 Top-K 门控网络与负载均衡损失，让不同 Token 仅激活极小比例的前馈专家",
+          "在同样计算预算下显著击败稠密模型，一举刷新机器翻译与语言建模榜单",
+          "这一设计沉寂几年后经 Switch Transformer、Mixtral、DeepSeek-V3/V4 与 GPT/Gemini 全面发扬光大"
+        ],
+        "context": "Shazeer 堪称现代大模型建筑师里的扫地僧——同一年他不仅是稀疏 MoE 一作，也是 Transformer 论文的核心大脑之一。"
+      },
+      "en": {
+        "title": "Sparsely-Gated MoE (Shazeer et al.) · First 137B-Parameter Neural Network",
+        "take": "In January 2017, Noam Shazeer and colleagues introduced Outrageously Large Neural Networks—routing each token to a tiny subset of experts to scale capacity 1,000× without blowing up FLOPs.",
+        "points": [
+          "Combined noisy Top-K gating with load-balancing losses to keep thousands of experts productively utilized",
+          "Beat dense baselines on translation and language modeling at matching inference compute",
+          "Laid the exact blueprint resurrected by Switch Transformer, Mixtral, DeepSeek-V3, and modern frontier MoEs"
+        ],
+        "context": "Shazeer authored both sparse MoE and core Transformer innovations inside the same astonishing 2017 calendar year."
+      }
+    },
+    {
       "id": "transformer-2017",
       "era": "classic",
       "line": "tech",
@@ -13088,6 +14141,205 @@
           "Open detail view to run the live local Mini-GPT attention lab"
         ],
         "context": "One remarkably simple building block eventually unified language, vision, audio, and robotics."
+      }
+    },
+    {
+      "id": "neural-architecture-search-2016",
+      "era": "classic",
+      "line": "tech",
+      "date": "2016-11",
+      "source": "ICLR 2017 / Google Brain",
+      "url": "https://arxiv.org/abs/1611.01578",
+      "subtag": "AutoML",
+      "metrics": [
+        "2016-11",
+        "RL controller",
+        "800 GPUs × 28d"
+      ],
+      "relatedIds": [
+        "ppo-2017",
+        "google-brain-founded-2011",
+        "transformer-2017"
+      ],
+      "zh": {
+        "title": "NAS 神经架构搜索（Google Brain）· 用强化学习让 AI 自己设计神经网络",
+        "take": "Barret Zoph 与 Quoc Le 把网络结构当成一串超参数动作序列，用强化学习控制器自动搜索出比人类专家手调更强的视觉与循环网络单元。",
+        "points": [
+          "随后推出的 NASNet 与 EfficientNet 刷新了移动端精度/算力帕累托前沿",
+          "虽然初代搜索耗费 800 张 GPU 跑 28 天引发环保与算力吐槽，但开启了 AutoML 与权重共享热潮",
+          "作者 Barret Zoph 后来转战 OpenAI 主导后训练，并在 2025 年参与创立 Thinking Machines Lab"
+        ],
+        "context": "“用计算搜索代替人类拍脑袋调结构”的思路，此后不断在数据配比、超参迁移与自动代码优化里重现。"
+      },
+      "en": {
+        "title": "Neural Architecture Search (Google Brain) · Using RL to Design Neural Nets",
+        "take": "Barret Zoph and Quoc Le treated network blueprints as action sequences, training an RL controller that discovered vision and RNN cells rivaling expert human designs.",
+        "points": [
+          "Sparked a wave of AutoML breakthroughs culminating in EfficientNet's mobile efficiency frontier",
+          "Initial 800-GPU search drew debate over compute cost, inspiring fast weight-sharing methods like DARTS",
+          "Co-author Barret Zoph later became a key OpenAI post-training leader and Thinking Machines Lab co-founder"
+        ],
+        "context": "Trading raw compute to automate design choices keeps resurfacing across hyperparameter tuning and automated coding."
+      }
+    },
+    {
+      "id": "pytorch-launch-2016",
+      "era": "classic",
+      "line": "event",
+      "date": "2016-10",
+      "source": "Meta FAIR",
+      "url": "https://pytorch.org/",
+      "subtag": "科研霸主",
+      "metrics": [
+        "2016-10",
+        "Eager dynamic graph",
+        "Python-native"
+      ],
+      "relatedIds": [
+        "facebook-fair-lecun-2013",
+        "tensorflow-open-source-2015",
+        "flash-attention-2022"
+      ],
+      "zh": {
+        "title": "PyTorch 诞生（FAIR）· 动态计算图最终逆袭统一全球 AI 科研界",
+        "take": "基于古老 Lua 语言 Torch 重构而来的 PyTorch 带着“Define-by-Run”动态图登场——写神经网络终于像写普通 Python 一样能打断点调试，三年内把顶会论文占比拉超 80%。",
+        "points": [
+          "由 Soumith Chintala、Adam Paszke、Sam Gross 等人在 FAIR 打造，极度贴合科研人员的直觉与迭代节奏",
+          "无需事先编译死板静态计算图，支持原生 Python if/for 控制流与 pdb 单步调试",
+          "在 TensorFlow 占据绝对先发优势的情况下凭极佳开发者体验实现惊天逆转，成今天大模型训练绝对标准"
+        ],
+        "context": "PyTorch 证明了一件工程界的朴素真理：在范式剧变期，让研究者每天少骂十句娘的工具终将赢得未来。"
+      },
+      "en": {
+        "title": "PyTorch Launches at FAIR · Dynamic Graphs Conquer AI Research",
+        "take": "Rebuilt from Lua Torch with define-by-run dynamic graphs, PyTorch made debugging neural nets feel like ordinary Python—winning over 80% of top AI conference papers within years.",
+        "points": [
+          "Created by Soumith Chintala, Adam Paszke, Sam Gross, and team at Meta FAIR",
+          "Allowed native Python control flow and standard debuggers instead of compiling rigid static graphs",
+          "Overturned TensorFlow's massive early lead purely through superior ergonomics, becoming the LLM standard"
+        ],
+        "context": "During rapid paradigm shifts, the tool that minimizes researcher friction inevitably inherits the ecosystem."
+      }
+    },
+    {
+      "id": "wavenet-deepmind-2016",
+      "era": "classic",
+      "line": "model",
+      "date": "2016-09",
+      "source": "DeepMind",
+      "url": "https://deepmind.google/discover/blog/wavenet-a-generative-model-for-raw-audio/",
+      "subtag": "语音生成",
+      "metrics": [
+        "2016-09",
+        "16,000 samples/s",
+        "MOS gap cut 50%"
+      ],
+      "relatedIds": [
+        "alex-graves-speech-rnn-2013",
+        "gpt-4o-2024",
+        "full-duplex-2026"
+      ],
+      "zh": {
+        "title": "WaveNet（DeepMind）· 直接逐点预测原始声波，让机器声音首次以假乱真",
+        "take": "抛弃拼接录好的声音碎片，DeepMind 用空洞因果卷积每秒生成 16,000 个原始音频采样点，一口气把合成语音与真人的听感差距砍掉一半。",
+        "points": [
+          "借鉴自回归 PixelCNN 思路，通过指数扩张空洞卷积用很少层数就覆盖超长音频感受野",
+          "不仅能念出自然起伏的带呼吸声人声，还能完全无引导地直接“即兴弹奏”钢琴旋律",
+          "虽然初代推理极慢，随后通过并行蒸馏迅速落地 Google Assistant，成为现代神经 TTS 与原生语音起点"
+        ],
+        "context": "从 2016 年逐点画声波的 WaveNet 到今天边听边说的 GPT-Live 与 Gemini Duplex，机器声音跨越了整整十年的恐怖谷。"
+      },
+      "en": {
+        "title": "WaveNet (DeepMind) · Raw Audio Waveform Generation Cuts Gap to Humans by 50%",
+        "take": "DeepMind abandoned stitched audio snippets and trained dilated causal convolutions to generate raw sound waveforms 16,000 samples per second—slashing the gap to human speech in half.",
+        "points": [
+          "Exponentially dilated causal convolutions captured long-range acoustic context cleanly without RNNs",
+          "Produced lifelike breathing and prosody—and even improvised realistic piano music with zero notes given",
+          "Later distilled into Parallel WaveNet for real-time Google Assistant voices, inaugurating neural TTS"
+        ],
+        "context": "Modern full-duplex voice models owe their natural, human-sounding cadence to WaveNet's raw-waveform breakthrough."
+      }
+    },
+    {
+      "id": "gnmt-google-translate-2016",
+      "era": "classic",
+      "line": "model",
+      "date": "2016-09",
+      "source": "Google Research",
+      "url": "https://arxiv.org/abs/1609.08144",
+      "subtag": "十亿用户",
+      "metrics": [
+        "2016-09",
+        "8-layer LSTM",
+        "Error cut 55–85%"
+      ],
+      "relatedIds": [
+        "seq2seq-attention-2014",
+        "transformer-2017",
+        "google-tpu-v1-2016"
+      ],
+      "zh": {
+        "title": "Google 神经机器翻译（GNMT）· 一夜重塑全球十亿人的翻译体验",
+        "take": "Google 将端到端 8 层 LSTM + 注意力系统上线 Google Translate，一夜之间让中英等高难语言对的机翻流畅度发生史诗级跃升，错误率暴降 55%–85%。",
+        "points": [
+          "结合 WordPiece 子词切分与残差 LSTM，解决了传统短语统计翻译支离破碎的硬伤",
+          "最令人震惊的是“零样本翻译”现象：哪怕没见过日→韩语料，系统也能经由内部中间语义表征直接翻译",
+          "在 Google 内部被称为“伟大的 AI 觉醒”，迫使整个翻译团队一年后把 LSTM 换成更快的 Transformer"
+        ],
+        "context": "这是神经网络第一次在十亿级日活消费产品上彻底替换掉几十年积累的传统统计工程系统。"
+      },
+      "en": {
+        "title": "Google Neural Machine Translation (GNMT) · Deep Learning Reaches a Billion Users",
+        "take": "Replacing phrase-based statistical translation overnight, Google's 8-layer attention LSTM slashed translation errors by 55–85% across major language pairs.",
+        "points": [
+          "Combined WordPiece subword tokens with residual LSTMs to handle rare words and long sentences fluidly",
+          "Demonstrated zero-shot translation between unseen language pairs via a shared internal interlingua",
+          "Served as the direct production proving ground that prompted Google to invent the Transformer months later"
+        ],
+        "context": "GNMT was the first time deep learning ripped out a legacy statistical system serving a billion everyday users."
+      }
+    },
+    {
+      "id": "nvidia-dgx-1-openai-2016",
+      "era": "classic",
+      "line": "event",
+      "date": "2016-08",
+      "source": "OpenAI / NVIDIA",
+      "url": "https://openai.com/",
+      "subtag": "历史合影",
+      "metrics": [
+        "2016-08",
+        "8× Tesla P100",
+        "170 TFLOPS FP16"
+      ],
+      "relatedIds": [
+        "openai-founded-2015",
+        "nvidia-cuda-2006",
+        "nvidia-a100-ampere-2020"
+      ],
+      "zh": {
+        "title": "黄仁勋亲手把全球第一台 DGX-1 送到 OpenAI · 价值数万亿的历史交接",
+        "take": "2016 年 8 月，黄仁勋亲自把一台价值 12.9 万美元、塞进 8 张 P100 的黑色机箱抱进旧金山 OpenAI 办公室，并在机身签下：“To Elon and the OpenAI team! To the future of computing and humanity.”",
+        "points": [
+          "首台 DGX-1 集成了 NVLink 高速互联与半精度 FP16 算力，把过去一整个机柜的训练能力塞进桌面箱子",
+          "OpenAI 团队正是靠这批早期 DGX-1 跑通了无监督情感神经元、GPT-1 以及 Dota 2 强化学习原型",
+          "黄仁勋后来回忆这一天时称：全世界没人要的第一台 AI 超算，刚好被一家当时没人看好的非营利小实验室收下了"
+        ],
+        "context": "这台签满姓名的 DGX-1 后来成为硅谷最具象征意义的图腾——它亲眼见证了 NVIDIA 市值从百亿迈向数万亿的起跳。"
+      },
+      "en": {
+        "title": "Jensen Huang Hand-Delivers the First DGX-1 to OpenAI",
+        "take": "In August 2016, Jensen Huang personally carried NVIDIA's very first $129K DGX-1 supercomputer into OpenAI's San Francisco office, signing it 'To the future of computing and humanity.'",
+        "points": [
+          "Packed eight Tesla P100 GPUs and NVLink into one chassis delivering 170 TFLOPS of FP16 deep learning power",
+          "Powered OpenAI's early unsupervised language, sentiment-neuron, and Dota 2 experiments",
+          "Huang later recalled nobody else wanted to buy the first unit—until a tiny nonprofit lab volunteered"
+        ],
+        "context": "That signed black box became silicon valley's ultimate artifact, marking the spark between OpenAI and NVIDIA's trillion-dollar rise."
+      },
+      "quote": {
+        "text": "To Elon and the OpenAI team! To the future of computing and humanity.",
+        "by": "Jensen Huang, DGX-1 inscription, Aug 2016"
       }
     },
     {
@@ -13126,6 +14378,84 @@
           "Modern LLMs favor Pre-Norm placement and leaner RMSNorm for speed and deep stability"
         ],
         "context": "Acts as the voltage regulator keeping activations well-behaved across dozens or hundreds of layers."
+      }
+    },
+    {
+      "id": "google-tpu-v1-2016",
+      "era": "classic",
+      "line": "tech",
+      "date": "2016-05",
+      "source": "Google I/O 2016",
+      "url": "https://cloud.google.com/tpu",
+      "subtag": "专用芯片",
+      "metrics": [
+        "2016-05",
+        "92 TOPS INT8",
+        "Systolic array"
+      ],
+      "relatedIds": [
+        "nvidia-cuda-2006",
+        "alphago-2016",
+        "nvidia-a100-ampere-2020"
+      ],
+      "zh": {
+        "title": "Google 公开首代自研 AI 芯片 TPU v1 · 开启专用 ASIC 算力纪元",
+        "take": "面对语音识别需求可能迫使数据中心翻倍的危机，Google 仅用 15 个月就秘密造出了专攻矩阵乘法的脉动阵列芯片 TPU v1，能耗比狂甩同时代 GPU 15–30 倍。",
+        "points": [
+          "舍弃图形渲染与复杂缓存控制，把晶体管密度极限押注在 8 位整型矩阵乘加（MXU）单元上",
+          "此前已悄悄在 AlphaGo 击败李世石的对决以及 Google 搜索/翻译里服役超过一年",
+          "直接逼出 NVIDIA 在 Volta/Ampere 架构里全面加入 Tensor Core，并开启全球大厂自研 AI ASIC 浪潮"
+        ],
+        "context": "今天支撑 Gemini 3/4 与超万卡 Pod 训练的 TPU 帝国，正是从 2016 年这次“算力危急时刻的自救”一路长大的。"
+      },
+      "en": {
+        "title": "Google Unveils TPU v1 · Dawn of Custom AI Silicon",
+        "take": "Facing soaring speech-inference costs, Google built a custom systolic-array ASIC in just 15 months—delivering 15–30× higher performance-per-watt than contemporary GPUs and CPUs.",
+        "points": [
+          "Stripped away general-purpose caches and graphics logic to pack pure INT8 matrix-multiply engines onto silicon",
+          "Had already quietly powered AlphaGo's victory over Lee Sedol and production Google Search queries",
+          "Prodded NVIDIA to add Tensor Cores and launched the industry-wide race for custom AI accelerators"
+        ],
+        "context": "Every Gemini cluster today grows out of Google's audacious 2016 escape from looming compute bottlenecks."
+      }
+    },
+    {
+      "id": "alphago-move-37-shock-2016",
+      "era": "classic",
+      "line": "event",
+      "date": "2016-03",
+      "source": "DeepMind / Seoul",
+      "url": "https://deepmind.google/research/breakthroughs/alphago/",
+      "subtag": "全民震撼",
+      "metrics": [
+        "2016-03-10",
+        "Move 37 (1/10,000)",
+        "200M+ viewers"
+      ],
+      "relatedIds": [
+        "alphago-2016",
+        "alphazero-2017",
+        "deep-blue-kasparov-1997"
+      ],
+      "zh": {
+        "title": "AlphaGo 第 37 手“神之一手”· 2 亿亚洲观众亲眼见证机器的“创造力”",
+        "take": "首尔对决第二局第 37 手，AlphaGo 下出一记人类千年棋谱里概率仅万分之一的“五路肩冲”，令解说席当场沉默、李世石离席十五分钟——那一刻全世界相信 AI 真的变了。",
+        "points": [
+          "赛后 AlphaGo 自身评估人类下出第 37 手的概率仅 1/10,000，却在百余手后精准锁死全盘胜局",
+          "第四局李世石也回敬人类荣光“第 78 手”挖入逼出 AlphaGo 唯一失误，留下人机博弈史诗双壁",
+          "这场直播引爆中日韩政府与资本狂热，直接催生随后五年的中国 AI 创投大爆炸"
+        ],
+        "context": "如果说深蓝证明了机器算得快，第 37 手证明了深度学习能找到人类文明从未踏足的新策略空间。"
+      },
+      "en": {
+        "title": "AlphaGo's Move 37 · The Moment 200 Million Viewers Saw Machine Creativity",
+        "take": "In Game 2 against Lee Sedol, AlphaGo played a stunning fifth-line shoulder hit—estimated at 1-in-10,000 odds for a human—leaving commentators stunned and reshaping global AI urgency.",
+        "points": [
+          "AlphaGo calculated human probability for Move 37 at just 0.01%, yet it anchored a decisive endgame win",
+          "Lee Sedol fired back with his brilliant Move 78 in Game 4—the lone human victory against peak AlphaGo",
+          "Broadcast to over 200M viewers across Asia, sparking massive national AI strategies and venture funding"
+        ],
+        "context": "Deep Blue showed machines calculate faster; Move 37 proved they can discover strategies humans never imagined."
       }
     },
     {
@@ -13278,6 +14608,123 @@
       }
     },
     {
+      "id": "tensorflow-open-source-2015",
+      "era": "classic",
+      "line": "event",
+      "date": "2015-11",
+      "source": "Google",
+      "url": "https://www.tensorflow.org/",
+      "subtag": "框架大战",
+      "metrics": [
+        "2015-11-09",
+        "Apache 2.0",
+        "100K+ GitHub stars"
+      ],
+      "relatedIds": [
+        "google-brain-founded-2011",
+        "keras-chollet-2015",
+        "pytorch-launch-2016"
+      ],
+      "zh": {
+        "title": "Google 开源 TensorFlow · 工业级深度学习框架大战正式打响",
+        "take": "2015 年 11 月 Google 慷慨开源第二代深度学习引擎 TensorFlow，凭借跨 CPU/GPU/手机端部署与豪华文档迅速横扫全球企业生产环境。",
+        "points": [
+          "取代内部第一代 DistBelief，以静态数据流图设计支持大规模分布式训练与 TPU 硬件加速",
+          "上线短短半年便成为 GitHub 历史上增速最快的机器学习项目之一，碾压早期 Theano 和 Caffe",
+          "但静态图调试繁琐的痛点，为一年后动态图 PyTorch 的强势逆袭埋下了完美伏笔"
+        ],
+        "context": "TensorFlow 把工业界彻底带进了标准化的深度学习工程时代，也逼出了竞争对手更优雅的 PyTorch。"
+      },
+      "en": {
+        "title": "Google Open-Sources TensorFlow · The Framework Wars Begin",
+        "take": "In November 2015, Google open-sourced its second-generation engine TensorFlow under Apache 2.0—rapidly dominating enterprise deployment, mobile inference, and early tutorials.",
+        "points": [
+          "Replaced DistBelief with a portable dataflow-graph engine spanning CPUs, GPUs, phones, and later TPUs",
+          "Became one of GitHub's fastest-growing repositories, overtaking Caffe, Torch, and Theano",
+          "Its cumbersome static-graph debugging left a wide opening for PyTorch's dynamic eager execution a year later"
+        ],
+        "context": "TensorFlow industrialized deep learning deployment—and its friction directly inspired the rise of PyTorch."
+      }
+    },
+    {
+      "id": "neural-style-transfer-2015",
+      "era": "classic",
+      "line": "tech",
+      "date": "2015-08",
+      "source": "University of Tübingen / arXiv",
+      "url": "https://arxiv.org/abs/1508.06576",
+      "subtag": "大众破圈",
+      "metrics": [
+        "2015-08",
+        "Gram matrix style",
+        "Prisma app hit"
+      ],
+      "relatedIds": [
+        "vggnet-googlenet-2014",
+        "gan-2014",
+        "stable-diffusion-2022"
+      ],
+      "zh": {
+        "title": "神经风格迁移（Gatys 等）· 第一个火遍朋友圈的神经网络艺术应用",
+        "take": "德国图宾根大学团队发现：用预训练 VGG 的高层特征锁定“内容”、用 Gram 矩阵锁定“笔触纹理”，就能把任何手机自拍重绘成梵高《星夜》。",
+        "points": [
+          "首次揭示深层卷积网络能够把语义内容与视觉风格在特征空间中自然解耦",
+          "无需重新训练网络权重，直接对输入像素做梯度下降即可合成惊艳画作",
+          "催生爆款应用 Prisma 横扫全球 App Store 榜首，成为大众第一次亲手玩到的“AI 绘画”"
+        ],
+        "context": "在 Stable Diffusion 和 Midjourney 爆火的七年前，神经风格迁移率先点燃了全人类用神经网络做艺术创作的想象力。"
+      },
+      "en": {
+        "title": "Neural Style Transfer (Gatys et al.) · First Viral Consumer AI Art Wave",
+        "take": "Researchers at Tübingen discovered VGG feature maps separate semantic content from brushstroke texture via Gram matrices—turning any selfie into a Van Gogh.",
+        "points": [
+          "Optimized pixels directly by balancing high-level content loss against multi-layer Gram-matrix style loss",
+          "Required no extra dataset or retraining—just a frozen ImageNet VGG backbone",
+          "Powered hit mobile app Prisma, giving millions of people their first taste of neural creative tools"
+        ],
+        "context": "Seven years before Stable Diffusion, style transfer sparked the public's imagination for AI-assisted art."
+      }
+    },
+    {
+      "id": "faster-rcnn-yolo-2015",
+      "era": "classic",
+      "line": "model",
+      "date": "2015-06",
+      "source": "NeurIPS 2015 / CVPR 2016",
+      "url": "https://arxiv.org/abs/1506.02640",
+      "subtag": "实时检测",
+      "metrics": [
+        "45 FPS real-time",
+        "RPN vs 1-stage",
+        "Autonomous vision"
+      ],
+      "relatedIds": [
+        "resnet-2015",
+        "mask-rcnn-2017",
+        "sam-segment-anything-2023"
+      ],
+      "zh": {
+        "title": "Faster R-CNN 与 YOLO · 目标检测告别龟速，跨入 45 FPS 实时时代",
+        "take": "2015 年 6 月同月撞车两篇封神论文：微软亚研院的 Faster R-CNN 把候选框并入网络做到精度第一，Joseph Redmon 的 YOLO 则一刀切把检测变成单次前向 45 FPS。",
+        "points": [
+          "Faster R-CNN（任少卿、何恺明、Ross Girshick、孙剑）用 RPN 共享卷积特征，成自动驾驶与工业质检精度标杆",
+          "YOLO（You Only Look Once）直接把图像分网格回归边框和类别，以 45–155 FPS 引爆视频监控与无人机实时检测",
+          "开启“两阶段高精度 vs 单阶段超实时”长达十年的目标检测双雄演进史"
+        ],
+        "context": "直到今天工厂产线、无人机和边缘摄像头里跑得最欢的视觉模型，名字依然大多叫 YOLO。"
+      },
+      "en": {
+        "title": "Faster R-CNN & YOLO (June 2015) · Real-Time Object Detection Arrives",
+        "take": "Two landmark June 2015 papers transformed object detection: Microsoft's Faster R-CNN unified accurate region proposals, while Joseph Redmon's YOLO hit 45 FPS in a single pass.",
+        "points": [
+          "Faster R-CNN integrated a learned Region Proposal Network (RPN) sharing convolutional features end-to-end",
+          "YOLO reframed detection as single-shot grid regression, hitting 45–155 FPS for live video and robotics",
+          "Established the enduring two-stage accuracy vs. single-stage speed split in applied vision"
+        ],
+        "context": "Nearly a decade later, YOLO variants still dominate factory cameras, drones, and edge vision worldwide."
+      }
+    },
+    {
       "id": "unet-2015",
       "era": "classic",
       "line": "tech",
@@ -13314,6 +14761,45 @@
           "Became the default denoiser for DDPM and early Stable Diffusion before DiT emerged"
         ],
         "context": "One of computer vision's most versatile architectural inventions."
+      }
+    },
+    {
+      "id": "keras-chollet-2015",
+      "era": "classic",
+      "line": "tech",
+      "date": "2015-03",
+      "source": "GitHub / François Chollet",
+      "url": "https://keras.io/",
+      "subtag": "开发降维",
+      "metrics": [
+        "2015-03",
+        "Pythonic API",
+        "model.fit()"
+      ],
+      "relatedIds": [
+        "tensorflow-open-source-2015",
+        "pytorch-launch-2016",
+        "gpqa-saturated-arc-agi-2-solved-2026"
+      ],
+      "zh": {
+        "title": "Keras 发布（François Chollet）· 三行代码搭出深度学习网络",
+        "take": "就在研究框架还满屏充斥着晦涩 C++/符号计算图时，Google 工程师 François Chollet 开源了 Keras，把搭模型变成像搭乐高一样直白的 Python 代码。",
+        "points": [
+          "以 Sequential / Functional API 和经典的 compile + fit 一举把深度学习入门门槛降下十倍",
+          "早期无缝兼容 Theano 与 TensorFlow，后来成为 TensorFlow 2 的官方高层标准接口",
+          "Chollet 后来也因设计 ARC-AGI 通用智能推理基准而闻名全球 AI 评测界"
+        ],
+        "context": "Keras 教会了整整一代非科班开发者写出第一个能跑起来的神经网络，深刻加速了深度学习的工业普及。"
+      },
+      "en": {
+        "title": "Keras Released (François Chollet) · Deep Learning for Humans",
+        "take": "François Chollet open-sourced Keras in 2015, turning painful low-level graph wiring into clean, readable Python blocks with the iconic model.fit() workflow.",
+        "points": [
+          "Slashed the learning curve for prototyping CNNs, RNNs, and autoencoders across science and industry",
+          "Abstracted cleanly over Theano, TensorFlow, and later JAX/PyTorch multi-backend execution",
+          "Its creator later authored ARC-AGI, one of the defining reasoning benchmarks of the frontier LLM era"
+        ],
+        "context": "Keras taught an entire generation of engineers how to train their very first neural network."
       }
     },
     {
@@ -13393,6 +14879,45 @@
       }
     },
     {
+      "id": "baidu-svail-deepspeech-2014",
+      "era": "classic",
+      "line": "event",
+      "date": "2014-12",
+      "source": "Baidu Research (SVAIL)",
+      "url": "https://arxiv.org/abs/1412.5567",
+      "subtag": "中美竞逐",
+      "metrics": [
+        "2014",
+        "100K hrs audio",
+        "Multi-GPU RNN"
+      ],
+      "relatedIds": [
+        "alex-graves-speech-rnn-2013",
+        "google-brain-founded-2011",
+        "raina-ng-gpu-deep-learning-2009"
+      ],
+      "zh": {
+        "title": "吴恩达加盟百度创立 SVAIL 并发布 Deep Speech · 中国巨头重注深度学习",
+        "take": "2014 年吴恩达离开 Google 加盟百度担任首席科学家，在硅谷组建 AI 实验室（SVAIL），年底即用大规模多 GPU 端到端 RNN 推出嘈杂环境下超强语音模型 Deep Speech。",
+        "points": [
+          "率先用数据合成混噪与多 GPU 模型/数据并行把语音训练语料推向数万至十万小时",
+          "直接砍掉复杂的人工声学词典与音素规则，用单一端到端神经网络在嘈杂噪声测试击败多家传统巨头",
+          "标志着百度、腾讯、阿里等中国科技巨头正式加入全球顶尖深度学习研究与人才争夺战"
+        ],
+        "context": "Deep Speech 也是历史上最早用大规模经验验证“只要数据量和算力继续扩，错误率就乖乖下降”的工业系统之一。"
+      },
+      "en": {
+        "title": "Andrew Ng Joins Baidu SVAIL & Ships Deep Speech · Global AI Race Heats Up",
+        "take": "After departing Google for Baidu in 2014, Andrew Ng launched the Silicon Valley AI Lab and shipped Deep Speech—an end-to-end multi-GPU RNN beating legacy systems in noisy audio.",
+        "points": [
+          "Scaled speech training to tens of thousands of hours using synthetic noise augmentation and multi-GPU clusters",
+          "Stripped away hand-built phoneme dictionaries in favor of a unified end-to-end neural recognizer",
+          "Signaled the entry of Chinese tech giants into the global deep learning research and talent race"
+        ],
+        "context": "Deep Speech delivered one of the earliest industrial proofs that scaling data and GPUs systematically melts error rates."
+      }
+    },
+    {
       "id": "seq2seq-attention-2014",
       "era": "classic",
       "line": "tech",
@@ -13428,6 +14953,84 @@
           "Stripped of recurrence three years later, its dynamic weighting core became Transformer self-attention"
         ],
         "context": "You can draw a straight line from Bahdanau Attention to every modern frontier LLM."
+      }
+    },
+    {
+      "id": "vggnet-googlenet-2014",
+      "era": "classic",
+      "line": "model",
+      "date": "2014-09",
+      "source": "ILSVRC 2014 / Oxford & Google",
+      "url": "https://arxiv.org/abs/1409.1556",
+      "subtag": "视觉教科书",
+      "metrics": [
+        "16–22 layers",
+        "3×3 stack & 1×1",
+        "7.3% / 6.7% Top-5"
+      ],
+      "relatedIds": [
+        "alexnet-2012",
+        "resnet-2015",
+        "batchnorm-2015"
+      ],
+      "zh": {
+        "title": "VGGNet 与 GoogLeNet（Inception）· 小卷积堆叠与多尺度分支成视觉教科书",
+        "take": "2014 年 ImageNet 大赛迎来“深度设计美学”巅峰：牛津 VGG 用纯 3×3 小卷积堆到 19 层，Google 用 Inception 多尺度并联+1×1 降维杀到 22 层。",
+        "points": [
+          "VGG 证明连续两个 3×3 卷积等效 5×5 感受野但参数更少、非线性更强，简洁极客风成科研最爱主干",
+          "GoogLeNet（Inception v1）引入 1×1 瓶颈卷积与多尺度分支并废除巨型全连接层，参数量只有 AlexNet 的 1/12",
+          "两者分别代表“工整堆叠”与“算力极致效率”两条流派，也双双撞上了 >20 层后的退化墙，呼唤一年后的 ResNet"
+        ],
+        "context": "今天几乎所有视觉主干都还在用 3×3 卷积堆叠和 1×1 通道混合——VGG 与 Inception 写进了每一本深度学习教材。"
+      },
+      "en": {
+        "title": "VGGNet & GoogLeNet (ILSVRC 2014) · Textbooks of Modern CNN Design",
+        "take": "The 2014 ImageNet contest birthed two enduring design philosophies: Oxford's uniform 3×3 VGG stack (19 layers) and Google's multi-branch Inception network (22 layers).",
+        "points": [
+          "VGG showed stacked 3×3 kernels capture large receptive fields with fewer parameters and extra nonlinearity",
+          "GoogLeNet pioneered 1×1 bottlenecks and multi-scale branches, slashing parameter count to 1/12 of AlexNet",
+          "Both slammed into the >20-layer degradation wall—setting the stage for ResNet's skip connection a year later"
+        ],
+        "context": "Modern CNNs still rely on 3×3 spatial stacks and 1×1 channel mixing straight out of these two 2014 classics."
+      }
+    },
+    {
+      "id": "glove-stanford-2014",
+      "era": "classic",
+      "line": "tech",
+      "date": "2014-08",
+      "source": "EMNLP 2014 / Stanford NLP",
+      "url": "https://nlp.stanford.edu/projects/glove/",
+      "subtag": "词向量双雄",
+      "metrics": [
+        "2014",
+        "Global co-occurrence",
+        "42B/840B tokens"
+      ],
+      "relatedIds": [
+        "word2vec-2013",
+        "bengio-neural-lm-2003",
+        "elmo-allenai-2018"
+      ],
+      "zh": {
+        "title": "GloVe 全局词向量（斯坦福）· 融合全局统计与局部上下文的经典双雄",
+        "take": "Pennington、Socher 与 Manning 把传统词共现矩阵分解与 Word2Vec 的局部窗口优势结合起来，发布预训练 GloVe 向量，统治 NLP 特征输入层整整四年。",
+        "points": [
+          "直接优化词共现概率比的对数平方误差，让“国王 - 男人 + 女人 ≈ 王后”的几何关系更稳定",
+          "提供从 50 维到 300 维、基于 Wikipedia 与 Common Crawl 8400 亿词训练的即插即用词表",
+          "与 Word2Vec 并称“静态词向量双雄”，直到 2018 年被随语境动态变化的 ELMo 和 BERT 取代"
+        ],
+        "context": "对许多经历过 2015–2018 年 NLP 的工程师来说，下载 glove.6B.100d.txt 是人生第一个神经网络实验的共同青春记忆。"
+      },
+      "en": {
+        "title": "GloVe (Stanford) · Uniting Global Statistics with Dense Word Vectors",
+        "take": "Pennington, Socher, and Manning bridged global co-occurrence matrix factorization with local context windows—shipping pretrained vectors that anchored NLP pipelines for four years.",
+        "points": [
+          "Factorized log co-occurrence ratios directly so semantic analogies stayed sharp and consistent",
+          "Released off-the-shelf 50d–300d vectors trained on up to 840B tokens from Common Crawl",
+          "Reigned alongside Word2Vec until contextual embeddings from ELMo and BERT took over in 2018"
+        ],
+        "context": "For an entire cohort of NLP engineers, downloading pretrained GloVe vectors was step one of every project."
       }
     },
     {
@@ -13467,6 +15070,45 @@
           "Spawned DCGAN, CycleGAN, and StyleGAN before diffusion models took over after 2020"
         ],
         "context": "Defined the first mainstream wave of generative visual AI across academia and pop culture."
+      }
+    },
+    {
+      "id": "gru-cho-2014",
+      "era": "classic",
+      "line": "tech",
+      "date": "2014-06",
+      "source": "EMNLP 2014 / Université de Montréal",
+      "url": "https://arxiv.org/abs/1406.1078",
+      "subtag": "精简门控",
+      "metrics": [
+        "2014",
+        "2 gates vs 3",
+        "Fewer params"
+      ],
+      "relatedIds": [
+        "lstm-1997",
+        "seq2seq-attention-2014",
+        "elman-rnn-1990"
+      ],
+      "zh": {
+        "title": "GRU 门控循环单元（Kyunghyun Cho）· 精简版 LSTM 横扫早期翻译",
+        "take": "在提出经典 Seq2Seq 编码-解码的同一篇论文里，Cho 等人把 LSTM 的三个门与独立记忆胞合并为两个门，参数更少、收敛更快、效果毫不逊色。",
+        "points": [
+          "仅保留重置门（reset gate）和更新门（update gate），直接把隐藏状态与记忆状态合一",
+          "在小中型语料、语音和嵌入式设备上往往比标准 LSTM 训练更快且不易过拟合",
+          "成为 2014–2017 年机器翻译与语音模型最受欢迎的循环骨干之一"
+        ],
+        "context": "在 Transformer 接管之前，GRU 与 LSTM 就像是序列模型的双胞胎引擎，支撑起最早一批商用神经翻译产品。"
+      },
+      "en": {
+        "title": "GRU (Cho et al.) · Streamlined Gated Recurrence for Neural Translation",
+        "take": "Introduced alongside the encoder-decoder architecture, the Gated Recurrent Unit fused LSTM's three gates and cell state into just two lean gates with competitive accuracy.",
+        "points": [
+          "Merged cell and hidden states behind simple update and reset gates, trimming parameter counts",
+          "Matched or beat LSTMs on many mid-sized NLP, audio, and edge tasks with faster convergence",
+          "Served as a workhorse backbone for sequence-to-sequence models prior to the Transformer era"
+        ],
+        "context": "Before Transformers claimed sequences, GRU and LSTM powered the first wave of practical neural translation."
       }
     },
     {
@@ -13587,6 +15229,84 @@
       }
     },
     {
+      "id": "facebook-fair-lecun-2013",
+      "era": "classic",
+      "line": "event",
+      "date": "2013-12",
+      "source": "Meta / FAIR",
+      "url": "https://ai.meta.com/research/",
+      "subtag": "开放研究",
+      "metrics": [
+        "2013-12",
+        "Yann LeCun",
+        "Open-science culture"
+      ],
+      "relatedIds": [
+        "dnnresearch-tahoe-auction-2012",
+        "pytorch-launch-2016",
+        "llama-1-2023"
+      ],
+      "zh": {
+        "title": "Facebook 创立 FAIR 并请 LeCun 挂帅 · 奠定大厂开源研究传统",
+        "take": "抢人战白热化之际，Mark Zuckerberg 亲自飞赴纽约请来 CNN 之父 Yann LeCun 执掌新成立的 FAIR（Facebook AI Research），承诺允许自由发表论文与开源。",
+        "points": [
+          "在硅谷大厂普遍捂紧核心技术的年代，FAIR 高举“开放科学”大旗，广揽顶尖学者",
+          "此后接连产出 PyTorch、ResNet 作者加盟后的视觉家族、FAISS、FastText 与后来的 Llama 开源神话",
+          "LeCun 坚持世界模型与非自回归路线，成为 LLM 时代最具争议也最清醒的反对派声音之一"
+        ],
+        "context": "没有 2013 年 FAIR 确立的开源基因，就不会有后来统治科研界的 PyTorch 与引爆开源生态的 Llama。"
+      },
+      "en": {
+        "title": "Facebook Launches FAIR Under Yann LeCun · Founding Open-Science AI Lab",
+        "take": "Mark Zuckerberg recruited CNN pioneer Yann LeCun to launch Facebook AI Research (FAIR), promising open publication and code sharing to rival Google and DeepMind.",
+        "points": [
+          "Made open science its recruiting magnet, attracting top researchers across New York, Menlo Park, and Paris",
+          "Went on to ship PyTorch, FAISS, Mask R-CNN, FastText, and eventually the Llama open-weights movement",
+          "Gave LeCun a prominent global platform to champion open weights and energy-based world models"
+        ],
+        "context": "FAIR's founding openness explains why Meta later built both PyTorch and the defining open-weight LLM ecosystem."
+      }
+    },
+    {
+      "id": "alex-graves-speech-rnn-2013",
+      "era": "classic",
+      "line": "model",
+      "date": "2013-03",
+      "source": "ICASSP 2013 / University of Toronto",
+      "url": "https://arxiv.org/abs/1303.5778",
+      "subtag": "语音拐点",
+      "metrics": [
+        "2013",
+        "17.7% PER on TIMIT",
+        "Deep Bi-LSTM + CTC"
+      ],
+      "relatedIds": [
+        "lstm-1997",
+        "baidu-svail-deepspeech-2014",
+        "wavenet-deepmind-2016"
+      ],
+      "zh": {
+        "title": "Deep RNN + CTC 刷新语音识别纪录 · 深度学习全面接管 ASR",
+        "take": "Alex Graves、Abdel-rahman Mohamed 与 Hinton 用多层双向 LSTM 结合 CTC 损失端到端识别音素，在 TIMIT 基准创下 17.7% 错误率新低。",
+        "points": [
+          "无需繁琐的逐帧强制对齐标签，CTC 让网络直接把连续声学波形输出成可变长文字序列",
+          "一举终结隐马尔可夫模型（HMM）+ 高斯混合模型（GMM）在语音领域近三十年的统治",
+          "随后两年内 Apple Siri、Google Voice、百度语音与科大讯飞全部切换至深度神经网络管线"
+        ],
+        "context": "AlexNet 攻陷视觉之后，语音是第二个被深度学习彻底改朝换代的感知高地。"
+      },
+      "en": {
+        "title": "Deep Bi-LSTM + CTC · Deep Learning Takes Over Speech Recognition",
+        "take": "Alex Graves, Abdel-rahman Mohamed, and Geoffrey Hinton achieved a record 17.7% phoneme error rate on TIMIT using deep bidirectional LSTMs trained end-to-end with CTC loss.",
+        "points": [
+          "Eliminated brittle frame-level alignment, mapping variable-length audio straight to character or phoneme sequences",
+          "Toppled the nearly 30-year dominance of HMM-GMM pipelines in automatic speech recognition",
+          "Directly paved the way for Siri, Google Voice, Baidu Deep Speech, and modern Whisper-class ASR"
+        ],
+        "context": "Right after vision fell to AlexNet, speech recognition became deep learning's second conquered kingdom."
+      }
+    },
+    {
       "id": "word2vec-2013",
       "era": "classic",
       "line": "tech",
@@ -13626,6 +15346,123 @@
       }
     },
     {
+      "id": "dnnresearch-tahoe-auction-2012",
+      "era": "classic",
+      "line": "event",
+      "date": "2012-12",
+      "source": "Wired / University of Toronto",
+      "url": "https://en.wikipedia.org/wiki/DNNresearch",
+      "subtag": "天价抢人",
+      "metrics": [
+        "$44M auction",
+        "3 researchers",
+        "Google beats Baidu"
+      ],
+      "relatedIds": [
+        "alexnet-2012",
+        "google-brain-cat-paper-2012",
+        "facebook-fair-lecun-2013"
+      ],
+      "zh": {
+        "title": "塔霍湖 4400 万美元秘密拍卖 · Google 击败百度抢下 Hinton 师徒三人",
+        "take": "AlexNet 刚引爆学界两个月，Hinton 就带着两名学生（Krizhevsky、Sutskever）在塔霍湖酒店房里举办了一场改变科技史的“纯人才暗拍”。",
+        "points": [
+          "公司 DNNresearch 没有产品、没有营收、只有三个人与一篇改变世界的论文",
+          "Google、百度、微软和 DeepMind 激烈竞价；百度一路喊到 4400 万美元，Google 最终胜出",
+          "Ilya Sutskever 由此加入 Google Brain，三年后又出走联合创立 OpenAI"
+        ],
+        "context": "这场拍卖确立了 AI 时代最野蛮的人才定价逻辑：顶尖研究者本身就是战略核武器，从此千万美元年薪不再罕见。"
+      },
+      "en": {
+        "title": "The $44M Lake Tahoe Auction · Google Beats Baidu for Hinton's Trio",
+        "take": "Two months after AlexNet shook ImageNet, Geoffrey Hinton and students Alex Krizhevsky and Ilya Sutskever auctioned their three-person, zero-product company DNNresearch in a hotel room.",
+        "points": [
+          "Google, Baidu, Microsoft, and DeepMind battled in a dramatic silent bidding war peaking at $44M",
+          "Hinton took a lower Google offer over higher competing bids to keep research open and aligned",
+          "Sutskever joined Google Brain before co-founding OpenAI three years later to scale the next revolution"
+        ],
+        "context": "DNNresearch invented the modern AI acqui-hire—pricing individual researchers as priceless strategic assets."
+      }
+    },
+    {
+      "id": "dropout-hinton-2012",
+      "era": "classic",
+      "line": "tech",
+      "date": "2012-07",
+      "source": "arXiv / University of Toronto",
+      "url": "https://arxiv.org/abs/1207.0580",
+      "subtag": "正则化",
+      "metrics": [
+        "2012",
+        "p = 0.5 random mask",
+        "Anti-overfitting"
+      ],
+      "relatedIds": [
+        "alexnet-2012",
+        "batchnorm-2015",
+        "relu-activation-2010"
+      ],
+      "zh": {
+        "title": "Dropout 随机失活（Hinton 等）· 训练时随机关掉一半神经元防作弊",
+        "take": "为了让 6000 万参数的 AlexNet 不在训练集上死记硬背，Hinton 师徒发明了 Dropout：每次前向传播随机屏蔽一半神经元，逼每个人学会独立干活。",
+        "points": [
+          "灵感来自 Hinton 去银行办事观察到的现象：频繁轮岗能防止员工串通舞弊",
+          "等价于用极低成本同时隐式训练指数级数量的子网络，并在推理时做模型平均集成",
+          "在 BatchNorm 出现之前是全行业防止深层网络过拟合的第一神技"
+        ],
+        "context": "即使在现代 Transformer 时代，Attention Dropout 与 Residual Dropout 仍是稳定微调和小样本训练的重要安全阀。"
+      },
+      "en": {
+        "title": "Dropout (Hinton et al.) · Randomly Turning Off Neurons to Prevent Overfitting",
+        "take": "Inspired by bank teller rotations preventing collusion, Hinton's team randomly dropped half the neurons during each training step—stopping giant nets from memorizing training data.",
+        "points": [
+          "Broke fragile co-adaptations between neurons so each unit had to learn robust, standalone features",
+          "Effectively trained and averaged an exponential ensemble of subnetworks at almost zero extra cost",
+          "Crucially enabled 60M-parameter AlexNet to generalize cleanly on ImageNet"
+        ],
+        "context": "Before BatchNorm and massive web corpora, Dropout was deep learning's indispensable anti-overfitting tool."
+      }
+    },
+    {
+      "id": "google-brain-cat-paper-2012",
+      "era": "classic",
+      "line": "event",
+      "date": "2012-06",
+      "source": "ICML 2012 / New York Times",
+      "url": "https://en.wikipedia.org/wiki/Google_Brain",
+      "subtag": "破圈时刻",
+      "metrics": [
+        "16,000 CPUs",
+        "1B connections",
+        "YouTube cats"
+      ],
+      "relatedIds": [
+        "google-brain-founded-2011",
+        "alexnet-2012",
+        "dnnresearch-tahoe-auction-2012"
+      ],
+      "zh": {
+        "title": "Google Brain “猫脸论文” · 1.6 万颗 CPU 没贴标签自己认出猫",
+        "take": "在 AlexNet 夺冠三个月前，《纽约时报》头版报道 Google Brain 把 1000 万帧无标签 YouTube 视频喂进十亿参数网络，神经元居然自发长出了“认猫细胞”。",
+        "points": [
+          "动用 1000 台机器、1.6 万颗 CPU 核心连跑 3 天，无监督训练 10 亿连接自编码网络",
+          "完全不告知什么是“猫”，高层某神经元在看到猫脸图片时竟产生极强特异性响应",
+          "让“无监督大规模深度学习”第一次登上主流大众媒体封面，点燃全球科技巨头 FOMO"
+        ],
+        "context": "对比几年后只需几张 GPU 就能做的事，1.6 万颗 CPU 堪称笨重——但它证明了“足够大的网络能自己看懂世界概念”。"
+      },
+      "en": {
+        "title": "Google Brain's 'Cat Paper' · 16,000 CPUs Discover Cats Unsupervised",
+        "take": "Three months before AlexNet, the New York Times stunned the public with Google Brain's billion-connection network that learned to recognize cat faces from raw YouTube videos with zero labels.",
+        "points": [
+          "Trained for three days across 16,000 CPU cores on 10 million randomly sampled YouTube frames",
+          "Without a single label, high-level neurons spontaneously specialized in cat faces, human faces, and bodies",
+          "Catapulted 'deep learning' onto front pages worldwide and kicked off Big Tech's AI arms race"
+        ],
+        "context": "Clunky in hindsight next to GPUs, the Cat Paper planted the cultural belief that big nets discover concepts on their own."
+      }
+    },
+    {
       "id": "alexnet-2012",
       "era": "classic",
       "line": "tech",
@@ -13656,6 +15493,474 @@
           "Open detail view to try the interactive edge-filter convolution demo"
         ],
         "context": "AlexNet fused compute, big datasets, and neural networks into the compounding engine we still ride today."
+      }
+    },
+    {
+      "id": "google-brain-founded-2011",
+      "era": "classic",
+      "line": "event",
+      "date": "2011-06",
+      "source": "Google X",
+      "url": "https://en.wikipedia.org/wiki/Google_Brain",
+      "subtag": "巨头实验室",
+      "metrics": [
+        "2011",
+        "Jeff Dean & Andrew Ng",
+        "DistBelief -> TF"
+      ],
+      "relatedIds": [
+        "google-brain-cat-paper-2012",
+        "tensorflow-open-source-2015",
+        "transformer-2017"
+      ],
+      "zh": {
+        "title": "Google Brain 在 Google X 内部成立 · 开启大厂分布式深度学习军备",
+        "take": "Google 首席架构师 Jeff Dean 与斯坦福教授吴恩达在神秘实验室 Google X 悄悄组建深度学习项目——后来孵化出 TensorFlow、TPU、Word2Vec 与 Transformer。",
+        "points": [
+          "最初只是 Jeff Dean 每周抽空和吴恩达、Greg Corrado 一起搭建分布式训练框架 DistBelief",
+          "凭借 Google 无可匹敌的搜索、语音和 YouTube 算力池，率先把神经网络规模推上十亿参数",
+          "随后十年成为全球 AI 人才黄埔军校，几乎所有现代 AI 大厂创始团队里都有前 Google Brain 成员"
+        ],
+        "context": "把“基础设施之神”Jeff Dean 拉进神经网络，是 AI 从学术小众正式升级为全球工程超级产业的隐秘拐点。"
+      },
+      "en": {
+        "title": "Google Brain Founded · Bringing Hyperscale Systems to Deep Learning",
+        "take": "Jeff Dean, Greg Corrado, and Andrew Ng quietly launched Google Brain inside Google X—creating the incubator that birthed TensorFlow, TPU, Word2Vec, and the Transformer.",
+        "points": [
+          "Started as a part-time systems project building DistBelief across thousands of Google CPU cores",
+          "Immediately pushed deep networks into production speech, search, and ads at unprecedented scale",
+          "Served as AI's premier alumni network, seeding founders and leaders across nearly every modern frontier lab"
+        ],
+        "context": "Pulling systems legend Jeff Dean into neural nets marked deep learning's leap from academic curiosity to hyperscale engineering."
+      }
+    },
+    {
+      "id": "dan-ciresan-danny-gpu-cnn-2011",
+      "era": "classic",
+      "line": "model",
+      "date": "2011-05",
+      "source": "IDSIA / Schmidhuber Lab",
+      "url": "https://en.wikipedia.org/wiki/DanNet",
+      "subtag": "GPU视觉先驱",
+      "metrics": [
+        "2011",
+        "99.46% GTSRB",
+        "4× superhuman wins"
+      ],
+      "relatedIds": [
+        "imagenet-feifei-li-2009",
+        "raina-ng-gpu-deep-learning-2009",
+        "alexnet-2012"
+      ],
+      "zh": {
+        "title": "DanNet（Cireșan / Schmidhuber 组）· 首个用 GPU 深度 CNN 屠榜视觉竞赛",
+        "take": "就在 AlexNet 轰动全球一年前，瑞士 IDSIA 实验室的 Dan Cireșan 团队已用快速 GPU 实现多层 CNN+MaxPooling，连续赢下 4 项国际视觉与医学图像比赛。",
+        "points": [
+          "在德国交通标志识别大赛（GTSRB）达到 99.46% 准确率，首次在正式视觉基准上超越人类水平（98.84%）",
+          "用 CUDA 编写极速卷积核并结合数据增强、多模型集成，验证了“深度 + GPU + 大数据”必胜配方",
+          "因比赛规模小于 ImageNet 未获得同等破圈声量，后常被 AI 史学家称为“AlexNet 的无名先驱”"
+        ],
+        "context": "重大技术范式的引爆从来不是一个人突然发明，而是多组先锋在临界点前夜共同踩响扳机。"
+      },
+      "en": {
+        "title": "DanNet (Cireșan / Schmidhuber) · First GPU Deep CNN to Beat Humans on Vision",
+        "take": "A full year before AlexNet, IDSIA's Dan Cireșan team unleashed fast GPU-trained CNNs with max-pooling to sweep four international vision and medical imaging contests.",
+        "points": [
+          "Hit 99.46% accuracy on the German Traffic Sign benchmark, surpassing human performance (98.84%) in competition",
+          "Used hand-tuned CUDA kernels, aggressive data augmentation, and multi-column CNN ensembles",
+          "Less famous only because datasets were smaller than ImageNet—widely credited as AlexNet's key precursor"
+        ],
+        "context": "Paradigm shifts rarely happen in a vacuum; DanNet fired the warning shot a year before ImageNet shook the world."
+      }
+    },
+    {
+      "id": "ibm-watson-jeopardy-2011",
+      "era": "classic",
+      "line": "event",
+      "date": "2011-02",
+      "source": "IBM / Jeopardy!",
+      "url": "https://en.wikipedia.org/wiki/IBM_Watson",
+      "subtag": "旧时代谢幕",
+      "metrics": [
+        "2011-02",
+        "$77K vs $24K",
+        "NLP pipeline"
+      ],
+      "relatedIds": [
+        "deep-blue-kasparov-1997",
+        "alexnet-2012",
+        "chatgpt-launch-2022"
+      ],
+      "zh": {
+        "title": "IBM Watson 击败《危险边缘》冠军 · 传统工程化 NLP 时代的谢幕巅峰",
+        "take": "2011 年 2 月，IBM 超级计算机 Watson 在电视问答节目《危险边缘》上战胜两大人类传奇冠军，成为深度学习爆发前传统检索 + 统计管线的最后辉煌。",
+        "points": [
+          "依托 90 台 Power7 服务器与数百个并行定制 NLP 解析器、知识库和规则排序器",
+          "能够理解双关、讽刺与隐喻式提问并毫秒级按键抢答，震惊全球媒体",
+          "随后商业化（尤其医疗 Watson Health）因无法跨领域泛化而折戟，恰反衬出后来端到端大模型的威力"
+        ],
+        "context": "Watson 是前大模型时代的珠穆朗玛峰——也用自己的商业困境证明：靠几百个手工模块拼接的问答系统走不到 AGI。"
+      },
+      "en": {
+        "title": "IBM Watson Wins Jeopardy! · Last Peak of Classical NLP Pipelines",
+        "take": "In February 2011, IBM's Watson defeated two all-time Jeopardy! champions on live TV—marking the dazzling climax of modular retrieval-and-rules NLP before deep learning swept it away.",
+        "points": [
+          "Ran on 90 Power7 servers combining hundreds of parallel parsers, knowledge graphs, and scoring heuristics",
+          "Handled puns, indirect clues, and buzzer timing well enough to trounce Ken Jennings and Brad Rutter",
+          "Later struggled badly in commercial healthcare because brittle pipelines could not generalize like foundation models"
+        ],
+        "context": "Watson proved classical NLP could dazzle on stage—and its commercial stumble showed why end-to-end learning had to replace it."
+      }
+    },
+    {
+      "id": "deepmind-founded-2010",
+      "era": "classic",
+      "line": "event",
+      "date": "2010-09",
+      "source": "London / DeepMind",
+      "url": "https://deepmind.google/",
+      "subtag": "巨头诞生",
+      "metrics": [
+        "2010-09",
+        "Hassabis/Suleyman/Legg",
+        "Solve intelligence"
+      ],
+      "relatedIds": [
+        "google-acquires-deepmind-2014",
+        "dqn-atari-2013",
+        "alphago-2016"
+      ],
+      "zh": {
+        "title": "DeepMind 在伦敦创立 · 写下“先解决智能，再用它解决一切”",
+        "take": "神经科学博士 Demis Hassabis、AGI 理论学者 Shane Legg 与 Mustafa Suleyman 联手创立 DeepMind，立志把深度强化学习推向通用人工智能。",
+        "points": [
+          "初期靠 Peter Thiel 与 Elon Musk 等早期投资人输血——有趣的是，Musk 当时投资主要是想“盯着别造出失控 AI”",
+          "刻意绕开短期广告变现，专攻用像素玩电子游戏、围棋与蛋白质折叠等硬核基准",
+          "四年后被 Google 约 5 亿美元收购，成为后续 AlphaGo 与 AlphaFold 诞生的顶级科学殿堂"
+        ],
+        "context": "如果说 OpenAI 代表了“暴力扩大大语言模型”的硅谷文化，DeepMind 则代表了“神经科学 + 强化学习 + 科学发现”的伦敦学派。"
+      },
+      "en": {
+        "title": "DeepMind Founded in London · 'Solve Intelligence, Then Everything Else'",
+        "take": "Demis Hassabis, Shane Legg, and Mustafa Suleyman founded DeepMind in London with a singular mission: build general-purpose learning agents capable of cracking science.",
+        "points": [
+          "Early backers included Peter Thiel and Elon Musk, who invested largely to keep an eye on frontier AI safety",
+          "Focused on pure game-playing and scientific benchmarks instead of short-term ad or SaaS revenue",
+          "Acquired by Google four years later, going on to deliver DQN, AlphaGo, AlphaZero, and AlphaFold"
+        ],
+        "context": "If OpenAI epitomized Silicon Valley LLM scaling, DeepMind forged the neuroscience-meets-RL scientific tradition."
+      }
+    },
+    {
+      "id": "relu-activation-2010",
+      "era": "classic",
+      "line": "tech",
+      "date": "2010-06",
+      "source": "ICML 2010 / University of Toronto",
+      "url": "https://en.wikipedia.org/wiki/Rectified_linear_unit",
+      "subtag": "激活函数",
+      "metrics": [
+        "2010",
+        "max(0, x)",
+        "Fixes saturation"
+      ],
+      "relatedIds": [
+        "hinton-deep-belief-net-2006",
+        "alexnet-2012",
+        "rmsnorm-swiglu-2020"
+      ],
+      "zh": {
+        "title": "ReLU 激活函数（Nair & Hinton）· 一行 max(0, x) 破解深层梯度消失",
+        "take": "抛弃昂贵且两端饱和的 Sigmoid / Tanh，仅用一句“负数清零、正数放行”的极简非线性函数，就让深层网络训练提速数倍且能直接端到端收敛。",
+        "points": [
+          "在正半轴导数恒为 1，彻底避免多层链式求导时梯度指数级衰减到接近零",
+          "计算开销几乎为零且天然带来稀疏激活（大量神经元输出 0）",
+          "配合 2011 年 Glorot/Bengio 进一步论证，成为 AlexNet 及此后十年深度学习的绝对默认激活"
+        ],
+        "context": "有时候改变整个学科的最强技巧并不需要一页微积分——ReLU 就是那句简单到像玩笑的 max(0, x)。"
+      },
+      "en": {
+        "title": "ReLU Activation (Nair & Hinton) · One Line of Math That Unblocked Depth",
+        "take": "Replacing saturating Sigmoid and Tanh curves with a simple max(0, x) hinge eliminated vanishing gradients in the positive half and accelerated deep network training dramatically.",
+        "points": [
+          "Maintained a constant unit gradient for positive inputs, keeping signals alive through many layers",
+          "Incurred negligible compute overhead while naturally inducing sparse neural activations",
+          "Became the default activation powering AlexNet and nearly every deep architecture of the 2010s"
+        ],
+        "context": "Some of deep learning's biggest leaps hide in shockingly simple math—ReLU is literally max(0, x)."
+      }
+    },
+    {
+      "id": "imagenet-feifei-li-2009",
+      "era": "classic",
+      "line": "event",
+      "date": "2009-06",
+      "source": "CVPR 2009 / Stanford",
+      "url": "https://www.image-net.org/",
+      "subtag": "数据基石",
+      "metrics": [
+        "14M images",
+        "21K categories",
+        "ILSVRC 1000-class"
+      ],
+      "relatedIds": [
+        "alexnet-2012",
+        "dan-ciresan-danny-gpu-cnn-2011",
+        "resnet-2015"
+      ],
+      "zh": {
+        "title": "李飞飞团队发布 ImageNet · 1400 万张标注图像点燃 AI 大数据纪元",
+        "take": "在同行普遍认为“更好的算法比数据更重要”的年代，李飞飞团队顶着嘲讽用众包标注出 1400 万张图片，打造了计算机视觉的“北极星榜单” ILSVRC。",
+        "points": [
+          "按 WordNet 语义层级组织超过 2 万个类别、1400 多万张真实互联网照片",
+          "2010 年起举办年度 ILSVRC 挑战赛（1000 类、120 万训练集），成为全球视觉算法的公开擂台",
+          "2012 年 AlexNet 正是在 ImageNet 上把 Top-5 错误率暴降超 10 个百分点，彻底震惊全球"
+        ],
+        "context": "ImageNet 证明了一件影响至今的铁律：数据规模一旦跨越临界点，先前看起来不灵的简单模型会突然涌现质变。"
+      },
+      "en": {
+        "title": "Fei-Fei Li Launches ImageNet · 14 Million Labels Ignite the Data Era",
+        "take": "Defying a field obsessed with clever hand-crafted algorithms, Fei-Fei Li's team crowdsourced 14 million labeled images and launched the ILSVRC benchmark that changed AI forever.",
+        "points": [
+          "Organized over 14M real-world photos across 20K+ WordNet synsets using Amazon Mechanical Turk",
+          "Created the annual ILSVRC 1,000-class competition as computer vision's definitive proving ground",
+          "Provided the massive fuel required for AlexNet's 2012 breakthrough, slashing Top-5 error by over 10 points"
+        ],
+        "context": "ImageNet cemented a lasting law of AI: crossing a data-scale threshold flips stubborn simple models into breakthroughs."
+      }
+    },
+    {
+      "id": "raina-ng-gpu-deep-learning-2009",
+      "era": "classic",
+      "line": "tech",
+      "date": "2009-06",
+      "source": "ICML 2009 / Stanford",
+      "url": "https://dl.acm.org/doi/10.1145/1553374.1553486",
+      "subtag": "GPU首证",
+      "metrics": [
+        "2009",
+        "70× speedup",
+        "100M params on GPU"
+      ],
+      "relatedIds": [
+        "nvidia-cuda-2006",
+        "dan-ciresan-danny-gpu-cnn-2011",
+        "alexnet-2012"
+      ],
+      "zh": {
+        "title": "吴恩达团队 ICML 2009 · 首次证明 GPU 训练深度网络比 CPU 快 70 倍",
+        "take": "Raina、Madhavan 与 Andrew Ng 在 ICML 上直接用单块 GTX 280 把上亿参数深度网络训练速度拉高 70 倍，让学术界第一次看见“算力换规模”的魔力。",
+        "points": [
+          "将大规模 DBN / 稀疏编码矩阵运算迁移至 NVIDIA CUDA 显卡，单日完成过去需要数周的实验",
+          "论文明确喊出“规模扩张是深度学习成功的关键”，精准预言了此后十年的军备竞赛",
+          "直接启发了一众斯坦福与多伦多实验室疯狂扫货游戏显卡搭建深度学习机架"
+        ],
+        "context": "从 2009 年一块 400 美元的游戏卡，到今天动辄十万张 H100/B200 组成的吉瓦级集群，算力狂奔就从这份报告发枪。"
+      },
+      "en": {
+        "title": "Raina & Ng (ICML 2009) · Proof That GPUs Speed Up Deep Learning 70×",
+        "take": "Using a single NVIDIA GTX 280, Stanford researchers demonstrated up to 70× faster training of 100M-parameter deep networks—turning consumer GPUs into AI rocket fuel.",
+        "points": [
+          "Ported large-scale DBN and sparse coding kernels to CUDA, shrinking weeks of training into hours",
+          "Explicitly argued that hardware-driven scale would unlock breakthroughs in unsupervised learning",
+          "Spurred university labs worldwide to build DIY gaming-GPU rigs for neural network research"
+        ],
+        "context": "The line from one $400 GTX 280 to today's gigawatt GPU superclusters starts right here."
+      }
+    },
+    {
+      "id": "denoising-autoencoder-2007",
+      "era": "classic",
+      "line": "tech",
+      "date": "2007-07",
+      "source": "ICML 2008 / Université de Montréal",
+      "url": "https://en.wikipedia.org/wiki/Autoencoder#Denoising_autoencoder",
+      "subtag": "去噪先声",
+      "metrics": [
+        "2007–2008",
+        "Mask & reconstruct",
+        "Bengio lab"
+      ],
+      "relatedIds": [
+        "hinton-deep-belief-net-2006",
+        "bert-2018",
+        "ddpm-diffusion-2020"
+      ],
+      "zh": {
+        "title": "去噪自编码器（DAE）· 十年后引爆 BERT 掩码与扩散去噪的共同先声",
+        "take": "Pascal Vincent 与 Bengio 团队提出一个极简却深刻的训练目标：故意往输入里加噪声或遮掉一部分，逼迫网络学会还原干净原貌。",
+        "points": [
+          "相比普通自编码器容易学会偷懒的“恒等复制”，加噪重建迫使隐藏层学到更鲁棒的语义流形",
+          "极大简化了 2006 年繁琐的 RBM 概率采样，只需标准反向传播即可训练",
+          "这个“破损 → 还原”范式在十年后直接演变成 BERT 掩码语言模型与 DDPM 扩散生成模型"
+        ],
+        "context": "深度学习历史上很多看起来全新的大招，追根溯源都是“故意把数据弄坏再逼它修好”这个质朴直觉的放大。"
+      },
+      "en": {
+        "title": "Denoising Autoencoders · Early Blueprint for BERT & Diffusion Models",
+        "take": "Pascal Vincent and Yoshua Bengio introduced a disarmingly simple idea: corrupt the input with noise or masking and force the network to reconstruct the clean original.",
+        "points": [
+          "Prevented trivial identity copying, forcing hidden representations to capture robust data manifolds",
+          "Replaced tricky RBM sampling with straightforward backpropagation training",
+          "Pioneered the exact 'corrupt-then-restore' paradigm later scaled into BERT masking and diffusion models"
+        ],
+        "context": "Both masked language modeling and image diffusion inherit this elegant 2007 intuition."
+      }
+    },
+    {
+      "id": "nvidia-cuda-2006",
+      "era": "classic",
+      "line": "tech",
+      "date": "2006-11",
+      "source": "NVIDIA",
+      "url": "https://en.wikipedia.org/wiki/CUDA",
+      "subtag": "算力底座",
+      "metrics": [
+        "2006-11",
+        "GPGPU",
+        "Parallel matrix math"
+      ],
+      "relatedIds": [
+        "raina-ng-gpu-deep-learning-2009",
+        "alexnet-2012",
+        "nvidia-a100-ampere-2020"
+      ],
+      "zh": {
+        "title": "NVIDIA 发布 CUDA · 把游戏显卡变成改写人类历史的通用 AI 发动机",
+        "take": "顶着华尔街多年质疑与股价暴跌，黄仁勋坚持在每颗消费级显卡里免费塞进通用并行计算平台 CUDA——六年后的 AlexNet 彻底引爆了这颗埋得最深的核弹。",
+        "points": [
+          "让科研人员直接用类 C 语言编写大规模并行矩阵运算，无需再把数学伪装成 OpenGL 像素着色器",
+          "把 GPU 单卡数千核心的并行吞吐能力释放给卷积与矩阵乘法，算力性价比甩开 CPU 十几倍",
+          "构建起此后二十年最深不可测的软硬件生态护城河（cuDNN、NCCL、TensorRT）"
+        ],
+        "context": "如果没有 2006 年黄仁勋豪赌 CUDA，深度学习可能还要在慢吞吞的 CPU 集群里多等十年。"
+      },
+      "en": {
+        "title": "NVIDIA Launches CUDA · Turning Gaming GPUs into the Engine of AI",
+        "take": "Despite years of Wall Street skepticism, Jensen Huang shipped CUDA inside every GPU—turning graphics cards into general-purpose parallel supercomputers six years before AlexNet.",
+        "points": [
+          "Let researchers program parallel matrix math in C-like code instead of hacking graphics shaders",
+          "Unlocked thousands of cores for convolutions and GEMMs at orders of magnitude better throughput-per-dollar than CPUs",
+          "Laid the foundation for NVIDIA's decades-long software moat spanning cuDNN, NCCL, and TensorRT"
+        ],
+        "context": "Without Huang's stubborn 2006 bet on CUDA, modern deep learning might have waited another decade on CPU clusters."
+      }
+    },
+    {
+      "id": "hinton-deep-belief-net-2006",
+      "era": "classic",
+      "line": "tech",
+      "date": "2006-07",
+      "source": "Neural Computation / Science",
+      "url": "https://en.wikipedia.org/wiki/Deep_belief_network",
+      "subtag": "术语定名",
+      "metrics": [
+        "2006",
+        "Greedy layer-wise",
+        "Deep Learning coined"
+      ],
+      "relatedIds": [
+        "cifar-ncap-deep-learning-conspiracy-2004",
+        "boltzmann-machine-1985",
+        "denoising-autoencoder-2007"
+      ],
+      "zh": {
+        "title": "Hinton 深度置信网络（DBN）· “深度学习”正式重回科学舞台",
+        "take": "Hinton 团队在《Neural Computation》和《Science》连发重磅论文：用逐层无监督 RBM 预训练破除多层网络难训魔咒，让“Deep Learning”一词从此响彻全球。",
+        "points": [
+          "提出逐层贪婪预训练初始化权值，再用反向传播微调，大幅降低深层网络卡进劣质局部极小值的风险",
+          "在 MNIST 手写数字上击败当时所有主流方法，重新点燃学界对多层表征学习的兴趣",
+          "虽然几年后 ReLU、BatchNorm 与大数据证明无需 RBM 预训练也能端到端直训，它仍是历史转折哨声"
+        ],
+        "context": "2006 年的突破不仅是一套算法，更是一场成功的“品牌复活”——它为接下来 GPU 与 ImageNet 的爆发吸引了第一批关键人才。"
+      },
+      "en": {
+        "title": "Hinton's Deep Belief Networks · Igniting the 'Deep Learning' Revival",
+        "take": "Hinton, Osindero, and Teh revived deep neural nets using greedy layer-wise RBM pre-training, proving many-layer networks could be trained reliably and popularizing the term 'Deep Learning'.",
+        "points": [
+          "Pre-trained stacked RBMs layer-by-layer unsupervised before fine-tuning globally with backpropagation",
+          "Outperformed prevailing baselines on MNIST and put deep architectures back inside top journals including Science",
+          "Later superseded by end-to-end training with ReLU, dropout, and big data—yet crucially broke the winter ice"
+        ],
+        "context": "More than an algorithm, DBNs gave the field momentum and talent right before GPUs and ImageNet arrived."
+      }
+    },
+    {
+      "id": "cifar-ncap-deep-learning-conspiracy-2004",
+      "era": "classic",
+      "line": "event",
+      "date": "2004-01",
+      "source": "CIFAR",
+      "url": "https://cifar.ca/",
+      "subtag": "寒冬火种",
+      "metrics": [
+        "2004",
+        "Hinton/LeCun/Bengio",
+        "~$400K/yr grant"
+      ],
+      "relatedIds": [
+        "second-ai-winter-lisp-crash-1987",
+        "hinton-deep-belief-net-2006",
+        "turing-award-dl-godfathers-2019"
+      ],
+      "zh": {
+        "title": "CIFAR 资助“神经网络地下联盟”· 极低预算保留深度学习最后火种",
+        "take": "当全球顶会拒收神经网络论文、几乎没人相信多层网络能work时，加拿大高等研究院（CIFAR）用每年几十万美元的冷门基金把 Hinton、LeCun 和 Bengio 聚到了一起。",
+        "points": [
+          "项目全称 Neural Computation and Adaptive Perception（NCAP），内部笑称“深度学习阴谋团”",
+          "汇聚了后来定义整个时代的学者与学生——包括 Sutskever、Krizhevsky、Goodfellow、Larochelle",
+          "2006 年刻意把“神经网络”重新包装成更响亮的“Deep Learning”，正式启动学术突围战"
+        ],
+        "context": "AI 史上投资回报率最高的一笔科研资助：不到几百万美元的雪中送炭，撬动了二十年后数万亿美元的科技革命。"
+      },
+      "en": {
+        "title": "CIFAR Funds the 'Deep Learning Conspiracy' · Keeping the Flame Alive",
+        "take": "When top conferences rejected neural net papers, the Canadian Institute for Advanced Research funded Hinton, LeCun, and Bengio with modest grants that saved the entire field.",
+        "points": [
+          "Officially titled Neural Computation and Adaptive Perception (NCAP), playfully dubbed the 'Deep Learning Conspiracy'",
+          "Trained the founding generation including Ilya Sutskever, Alex Krizhevsky, Ian Goodfellow, and Hugo Larochelle",
+          "Rebranded unfashionable 'neural networks' as 'deep learning' in 2006 to break past entrenched academic bias"
+        ],
+        "context": "Arguably the highest-ROI research grant in computing history—a few million dollars that sparked a multi-trillion-dollar wave."
+      }
+    },
+    {
+      "id": "bengio-neural-lm-2003",
+      "era": "classic",
+      "line": "tech",
+      "date": "2003-02",
+      "source": "JMLR",
+      "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+      "subtag": "词嵌入起点",
+      "metrics": [
+        "2003",
+        "Distributed embeddings",
+        "Next-token MLP"
+      ],
+      "relatedIds": [
+        "word2vec-2013",
+        "transformer-2017",
+        "gpt-1-2018"
+      ],
+      "zh": {
+        "title": "Bengio 神经概率语言模型 · 现代词嵌入与“预测下一个词”的真正起点",
+        "take": "Yoshua Bengio 团队首次用低维连续词向量配合前馈神经网络预测下一个词，彻底克服了传统 n-gram 统计模型遭遇的“维数灾难”。",
+        "points": [
+          "核心思想：把离散词表映射成可学习的稠密向量，语义相近的词自动共享统计强度",
+          "直接用神经网络输出整个词表上的下一词概率分布（Softmax），奠定自回归语言建模标准公式",
+          "因当时算力受限训得极慢、未立刻撼动 n-gram，却在十年后孵化出 Word2Vec、RNN LM 与 GPT"
+        ],
+        "context": "今天的每个大模型第一层都还是一个 Embedding 查找表，最后一层还是词表 Softmax——框架早在 2003 年就被 Bengio 一纸定音。"
+      },
+      "en": {
+        "title": "Bengio's Neural Probabilistic Language Model · Birth of Embeddings & Neural LMs",
+        "take": "Yoshua Bengio's team defeated the curse of dimensionality by mapping discrete words into learned dense vectors and predicting the next token with a neural network.",
+        "points": [
+          "Mapped words to continuous feature vectors so semantically similar tokens share statistical power",
+          "Trained next-word probability estimation end-to-end with Softmax—still the exact LLM objective today",
+          "Slow to train in 2003, yet directly fathered Word2Vec, RNN language models, and the GPT lineage"
+        ],
+        "context": "Every frontier LLM still opens with an embedding table and closes with a vocabulary Softmax, exactly as Bengio framed in 2003."
       }
     },
     {
@@ -13694,6 +15999,45 @@
           "Scaled up with GPUs and ImageNet 14 years later to become AlexNet"
         ],
         "context": "Proved the CNN recipe worked in production long before hardware caught up."
+      }
+    },
+    {
+      "id": "deep-blue-kasparov-1997",
+      "era": "classic",
+      "line": "event",
+      "date": "1997-05",
+      "source": "IBM Research",
+      "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+      "subtag": "符号巅峰",
+      "metrics": [
+        "1997-05-11",
+        "3.5–2.5",
+        "200M positions/s"
+      ],
+      "relatedIds": [
+        "dartmouth-conference-1956",
+        "ibm-watson-jeopardy-2011",
+        "alphago-2016"
+      ],
+      "zh": {
+        "title": "IBM 深蓝击败卡斯帕罗夫 · 暴力搜索与符号 AI 的历史最高光",
+        "take": "1997 年 5 月 11 日，每秒评估 2 亿步棋的专用超算“深蓝”以 3.5:2.5 击败国际象棋世界冠军卡斯帕罗夫，成为全球大众关于 AI 的第一幅集体记忆。",
+        "points": [
+          "搭载 480 颗定制国际象棋 VLSI 芯片与特级大师手工编写的开局库/残局库",
+          "并非神经网络学习，而是极致工程化的 Alpha-Beta 剪枝树搜索典范",
+          "直到 19 年后 AlphaGo 击败李世石，公众才见识到“从自我对弈中学会直觉”的深度学习世代有多不同"
+        ],
+        "context": "深蓝证明机器可以靠算力碾压规则明确的游戏；但它靠人类写死评估函数，也划出了传统搜索方法的能力天花板。"
+      },
+      "en": {
+        "title": "IBM Deep Blue Defeats Garry Kasparov · Peak of Brute-Force Search AI",
+        "take": "On May 11, 1997, IBM's custom chess supercomputer beat world champion Garry Kasparov 3.5–2.5 by evaluating 200 million positions per second—defining AI in the public imagination.",
+        "points": [
+          "Relied on 480 custom VLSI chess chips and grandmaster-tuned opening and evaluation tables",
+          "Represented peak engineering of Alpha-Beta pruning rather than learned neural representations",
+          "Set a stark contrast with AlphaGo 19 years later, which learned intuition via self-play reinforcement learning"
+        ],
+        "context": "Deep Blue proved brute-force search could master crisp rule games—while highlighting why learning from data had to come next."
       }
     },
     {
@@ -13736,6 +16080,162 @@
       }
     },
     {
+      "id": "svm-vapnik-1995",
+      "era": "classic",
+      "line": "tech",
+      "date": "1995-09",
+      "source": "Machine Learning Journal",
+      "url": "https://en.wikipedia.org/wiki/Support_vector_machine",
+      "subtag": "经典霸主",
+      "metrics": [
+        "1995",
+        "Maximum margin",
+        "Kernel trick"
+      ],
+      "relatedIds": [
+        "second-ai-winter-lisp-crash-1987",
+        "hinton-deep-belief-net-2006",
+        "alexnet-2012"
+      ],
+      "zh": {
+        "title": "支持向量机（SVM）与核技巧 · 统治机器学习长达十五年的数学王者",
+        "take": "Vapnik 与 Cortes 提出最大间隔分类与核技巧，把非线性问题优雅映射到高维凸优化——在算力匮乏年代把神经网络按在地上摩擦了十几年。",
+        "points": [
+          "拥有唯一全局最优解与坚实的 VC 维泛化理论保证，完全不会像早期神经网络那样陷入玄学调参",
+          "凭借 RBF 核在小样本分类、垃圾邮件过滤和早期视觉任务上全面横扫学界与工业界",
+          "直至 ImageNet 大规模数据与 GPU 并行时代来临，才在 2012 年将王座交还给深度网络"
+        ],
+        "context": "不懂 SVM 在九十年代有多强，就无法理解 Hinton 师徒在 2006–2012 年坚持押注深度学习是多么逆流而上。"
+      },
+      "en": {
+        "title": "Support Vector Machines (SVM) · The 15-Year Convex King of ML",
+        "take": "Corinna Cortes and Vladimir Vapnik delivered maximum-margin classifiers and the kernel trick—providing clean global optima that dominated neural nets for over a decade.",
+        "points": [
+          "Guaranteed globally optimal convex solutions backed by rigorous VC-dimension theory",
+          "Crushed early neural networks on small-to-medium datasets in spam filtering, OCR, and bioinformatics",
+          "Held the crown until ImageNet-scale data and GPU parallelism tipped the balance back to deep learning in 2012"
+        ],
+        "context": "Seeing how dominant SVMs were in the 1990s highlights how contrarian Hinton, LeCun, and Bengio truly were."
+      }
+    },
+    {
+      "id": "elman-rnn-1990",
+      "era": "classic",
+      "line": "tech",
+      "date": "1990-03",
+      "source": "Cognitive Science",
+      "url": "https://en.wikipedia.org/wiki/Recurrent_neural_network",
+      "subtag": "循环网络",
+      "metrics": [
+        "1990",
+        "Hidden state loop",
+        "Sequence modeling"
+      ],
+      "relatedIds": [
+        "backpropagation-1986",
+        "lstm-1997",
+        "gru-cho-2014"
+      ],
+      "zh": {
+        "title": "Elman 循环神经网络（RNN）· 让神经网络第一次拥有时间与记忆",
+        "take": "Jeffrey Elman 在隐藏层加了一条指向自己的“上下文回环”，使网络能够按时间步逐词读取序列并携带历史记忆。",
+        "points": [
+          "通过时间展开（BPTT）共享同一套参数处理任意长度的句子与时间序列",
+          "在认知科学实验里无监督学会了把名词、动词等词类自发聚类在隐藏空间中",
+          "但随着序列拉长迅速遭遇梯度消失与梯度爆炸，直接促成 1997 年 LSTM 的诞生"
+        ],
+        "context": "从 1990 年的简单 RNN 到 1997 年的 LSTM 再到今天的 SSM/线性注意力，人类一直在寻找“既省算力又能记住长文”的序列记忆机制。"
+      },
+      "en": {
+        "title": "Elman RNN · Giving Neural Networks Sequential Memory Over Time",
+        "take": "Jeffrey Elman added a feedback context loop from the hidden layer back into itself, enabling neural networks to process variable-length sequences step by step.",
+        "points": [
+          "Shared weights across time steps via backpropagation through time (BPTT)",
+          "Learned unsupervised word clusters—separating nouns and verbs—in hidden representation space",
+          "Suffered severe vanishing/exploding gradients on long sequences, motivating LSTM in 1997"
+        ],
+        "context": "The quest for efficient sequence memory runs directly from Elman's loop through LSTM to modern state-space models."
+      }
+    },
+    {
+      "id": "lenet-1-zip-code-1989",
+      "era": "classic",
+      "line": "model",
+      "date": "1989-12",
+      "source": "Bell Labs / Neural Computation",
+      "url": "https://en.wikipedia.org/wiki/LeNet",
+      "subtag": "首个实用CNN",
+      "metrics": [
+        "1989",
+        "USPS zip codes",
+        "End-to-end backprop CNN"
+      ],
+      "relatedIds": [
+        "neocognitron-fukushima-1980",
+        "backpropagation-1986",
+        "lenet-cnn-1998"
+      ],
+      "zh": {
+        "title": "LeNet-1（贝尔实验室）· 首次用反向传播端到端训练卷积网络识别邮编",
+        "take": "Yann LeCun 把福岛的卷积思想与反向传播真正焊接在一起，在贝尔实验室用一台工作站训练三天，成功识别真实手写美国邮政编码。",
+        "points": [
+          "端到端直接从 16×16 原始像素学习卷积核，彻底绕开繁琐的手工字符特征工程",
+          "在真实信封手写邮编测试集上把错误率压到当时令人震惊的约 5%（后经 LeNet-5 降至 1% 以下）",
+          "开创了“卷积权值共享 + 池化 + 反向传播”的工业化视觉范式"
+        ],
+        "context": "这是神经网络第一次在现实商业场景（银行支票、邮政分拣）里真正上岗干活，证明它不只是黑板上的玩具。"
+      },
+      "en": {
+        "title": "LeNet-1 (Bell Labs) · First Backprop-Trained CNN Reading Real Mail",
+        "take": "Yann LeCun fused Fukushima's convolution hierarchy with backpropagation at Bell Labs, training a network end-to-end on real handwritten US postal zip codes.",
+        "points": [
+          "Learned spatial convolution kernels directly from raw 16×16 pixels without hand-engineered features",
+          "Achieved ~5% error on messy real-world postal digits, later cut below 1% by LeNet-5",
+          "Proved shared-weight convolutional networks could deploy in practical postal and check-reading systems"
+        ],
+        "context": "LeNet-1 marked the moment neural networks left the chalkboard and started earning a living in production."
+      }
+    },
+    {
+      "id": "second-ai-winter-lisp-crash-1987",
+      "era": "classic",
+      "line": "event",
+      "date": "1987-01",
+      "source": "IEEE / MIT AI Lab",
+      "url": "https://en.wikipedia.org/wiki/AI_winter",
+      "subtag": "第二次寒冬",
+      "metrics": [
+        "1987",
+        "Lisp machine crash",
+        "Expert systems burst"
+      ],
+      "relatedIds": [
+        "minsky-papert-perceptrons-ai-winter-1969",
+        "cifar-ncap-deep-learning-conspiracy-2004",
+        "svm-vapnik-1995"
+      ],
+      "zh": {
+        "title": "专家系统泡沫破裂与 Lisp 机崩盘 · 第二次 AI 寒冬来袭",
+        "take": "靠人类工程师手写几千条 if-else 规则的“专家系统”因维护成本爆炸全面溃败，专用 Lisp 硬件市场一夜坍塌，AI 一词再次沦为融资忌讳。",
+        "points": [
+          "Symbolics 等专用 Lisp 硬件厂商在廉价桌面工作站冲击与软件维护失控下迅速衰落",
+          "DARPA 在 1988 年大幅削减战略计算计划预算，企业不再敢在财报和论文里写“AI”字眼",
+          "倒逼整个领域转向统计机器学习、概率图模型与数据驱动路线，为深度学习留出历史空位"
+        ],
+        "context": "“人工写规则永远追不上真实世界的长尾”——第二次寒冬的惨痛教训，解释了为什么后来业界如此信奉 Scaling Laws。"
+      },
+      "en": {
+        "title": "Expert Systems Bust & Lisp Machine Crash · The Second AI Winter",
+        "take": "Hand-coded rule systems buckled under brittle maintenance costs as the Lisp machine hardware market collapsed, turning 'AI' into a toxic fundraising word for over a decade.",
+        "points": [
+          "Dedicated Lisp workstations lost rapidly to cheaper general-purpose PCs while rule bases turned unmaintainable",
+          "DARPA slashed Strategic Computing Initiative funding in 1988, cooling corporate labs worldwide",
+          "Forced researchers to pivot toward statistical machine learning—laying fertile ground for data-driven scaling"
+        ],
+        "context": "The painful collapse of hand-crafted rules explains why modern labs trust data and compute scaling over brittle heuristics."
+      }
+    },
+    {
       "id": "backpropagation-1986",
       "era": "classic",
       "line": "tech",
@@ -13772,6 +16272,162 @@
           "Still powers PyTorch autograd and trillion-parameter training clusters unchanged in principle"
         ],
         "context": "Compute and data supplied the fuel; backpropagation has been the engine for forty years."
+      }
+    },
+    {
+      "id": "boltzmann-machine-1985",
+      "era": "classic",
+      "line": "tech",
+      "date": "1985-01",
+      "source": "Cognitive Science",
+      "url": "https://en.wikipedia.org/wiki/Boltzmann_machine",
+      "subtag": "概率生成",
+      "metrics": [
+        "1985",
+        "Stochastic energy model",
+        "Hinton & Sejnowski"
+      ],
+      "relatedIds": [
+        "hopfield-network-1982",
+        "hinton-deep-belief-net-2006",
+        "backpropagation-1986"
+      ],
+      "zh": {
+        "title": "玻尔兹曼机 · 引入随机温度与概率分布，成为生成式模型老祖",
+        "take": "Hinton 与 Sejnowski 把 Hopfield 网络升级为概率版“玻尔兹曼机”，首次让神经网络能学习数据背后的概率分布，而不仅是死记硬背。",
+        "points": [
+          "借助统计力学的玻尔兹曼分布赋予神经元随机跳变能力，可跳出能量局部极小值",
+          "提出“醒-睡”正负相更新思路（对比数据分布与模型幻想分布）",
+          "通用玻尔兹曼机计算太慢，但受限玻尔兹曼机（RBM）在 2006 年直接点燃了深度学习复兴"
+        ],
+        "context": "今天的扩散模型、自回归概率建模与 energy-based models，血脉里都流淌着 1985 年把“记忆”推广成“概率分布”的基因。"
+      },
+      "en": {
+        "title": "Boltzmann Machine · Bringing Probability Distributions to Neural Nets",
+        "take": "Geoffrey Hinton and Terry Sejnowski generalized Hopfield networks into stochastic energy-based models—teaching neural nets to model probability distributions rather than fixed memories.",
+        "points": [
+          "Used Boltzmann thermal sampling so neurons could escape poor local energy minima",
+          "Introduced wake-sleep style positive/negative phase learning comparing real data against model samples",
+          "Though slow in full form, its Restricted Boltzmann Machine (RBM) cousin sparked the 2006 deep learning revival"
+        ],
+        "context": "From RBMs to modern diffusion and energy-based models, generative AI traces its statistical roots straight here."
+      }
+    },
+    {
+      "id": "hopfield-network-1982",
+      "era": "classic",
+      "line": "tech",
+      "date": "1982-04",
+      "source": "PNAS",
+      "url": "https://en.wikipedia.org/wiki/Hopfield_network",
+      "subtag": "诺奖奠基",
+      "metrics": [
+        "1982",
+        "Energy landscape",
+        "2024 Physics Nobel"
+      ],
+      "relatedIds": [
+        "mcculloch-pitts-neuron-1943",
+        "boltzmann-machine-1985",
+        "backpropagation-1986"
+      ],
+      "zh": {
+        "title": "Hopfield 联想记忆网络 · 用统计物理能量谷底存储记忆（诺奖奠基）",
+        "take": "物理学家 John Hopfield 把磁铁自旋玻璃的能量概念引入神经网络：让网络状态沿能量曲面滚落到最低点，就能从残缺线索中“联想”还原完整记忆。",
+        "points": [
+          "提出基于对称连接的循环网络与 Lyapunov 能量函数，保证迭代演化必然收敛到稳定记忆态",
+          "将信息存储变成物理动力学过程，打通了统计物理与人工神经网络之间的桥梁",
+          "这一跨越学科的洞察与玻尔兹曼机一道，为 Hopfield 和 Hinton 赢得 2024 年诺贝尔物理学奖"
+        ],
+        "context": "Hopfield 网络后来也被证明与现代 Transformer 的注意力机制存在深刻数学等价关系，是深度学习最古典也最性感的物理遗产。"
+      },
+      "en": {
+        "title": "Hopfield Network · Associative Memory via Physics Energy Landscapes",
+        "take": "Physicist John Hopfield imported spin-glass energy minimization into neural nets, letting networks settle into energy minima to reconstruct complete memories from partial cues.",
+        "points": [
+          "Symmetric recurrent weights and a Lyapunov energy function guaranteed convergence to stored attractors",
+          "Reframed pattern retrieval as statistical physics, igniting a massive cross-disciplinary wave in the 1980s",
+          "Honored alongside Hinton's Boltzmann machine with the 2024 Nobel Prize in Physics"
+        ],
+        "context": "Decades later, modern continuous Hopfield networks turned out to be mathematically linked to Transformer attention."
+      }
+    },
+    {
+      "id": "neocognitron-fukushima-1980",
+      "era": "classic",
+      "line": "tech",
+      "date": "1980-04",
+      "source": "Biological Cybernetics",
+      "url": "https://en.wikipedia.org/wiki/Neocognitron",
+      "subtag": "CNN 祖先",
+      "metrics": [
+        "1980",
+        "Local receptive fields",
+        "Shift invariance"
+      ],
+      "relatedIds": [
+        "lenet-1-zip-code-1989",
+        "lenet-cnn-1998",
+        "alexnet-2012"
+      ],
+      "zh": {
+        "title": "福岛邦彦神经认知机（Neocognitron）· 现代卷积神经网络直系祖先",
+        "take": "受猫视觉皮层简单细胞与复杂细胞启发，日本学者福岛邦彦率先设计出“局部感受野 + 特征抽取 + 空间下采样”的层级视觉架构。",
+        "points": [
+          "交替堆叠 S 细胞层（对应现代卷积特征检测）与 C 细胞层（对应现代池化平移不变性）",
+          "首次实现即使手写字符发生位置偏移或轻微形变，网络依然能准确识别",
+          "当时采用无监督竞争学习规则而非反向传播；9 年后 LeCun 将其与反向传播结合成 LeNet"
+        ],
+        "context": "计算机视觉从“手工写边缘算子”走向“端到端分层提取特征”的骨架，早在 1980 年就已在东京 NHK 实验室画出了第一张草图。"
+      },
+      "en": {
+        "title": "Fukushima's Neocognitron · Direct Ancestor of Modern CNNs",
+        "take": "Inspired by Hubel and Wiesel's visual cortex hierarchy, Kunihiko Fukushima built the first layered vision net combining local receptive fields, weight sharing, and spatial pooling.",
+        "points": [
+          "Alternated S-cells (convolution-like feature detectors) and C-cells (pooling for shift invariance)",
+          "Recognized handwritten digits reliably even when shifted or slightly distorted",
+          "Used unsupervised local learning; Yann LeCun later fused this architecture with backpropagation in LeNet"
+        ],
+        "context": "The blueprint for hierarchical computer vision was drafted in a Tokyo lab nearly three decades before AlexNet."
+      }
+    },
+    {
+      "id": "minsky-papert-perceptrons-ai-winter-1969",
+      "era": "classic",
+      "line": "event",
+      "date": "1969-01",
+      "source": "MIT Press",
+      "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+      "subtag": "第一次寒冬",
+      "metrics": [
+        "1969",
+        "XOR limitation",
+        "First AI winter"
+      ],
+      "relatedIds": [
+        "perceptron-1958",
+        "backpropagation-1986",
+        "second-ai-winter-lisp-crash-1987"
+      ],
+      "zh": {
+        "title": "Minsky & Papert 出版《感知机》· 指出 XOR 局限，神经网络坠入寒冬",
+        "take": "一本数学严谨却被过度解读的专著证明单层感知机无法解决异或（XOR）等线性不可分问题，直接导致 DARPA 与学界断供神经网络经费十余年。",
+        "points": [
+          "严格证明单层感知机无法表示 XOR，且指出当时没有有效方法训练多层非线性网络",
+          "书本身讨论的是单层模型，但业界普遍误判为“神经网络整条路线是死胡同”",
+          "紧随其后的英国 Lighthill 报告（1973）大幅削减资助，首次 AI 寒冬全面降临"
+        ],
+        "context": "这场长达十几年的冷遇把联结主义逼进地下，但也反过来迫使 Hinton、Rumelhart 等学者潜心打磨出反向传播这把破冰锤。"
+      },
+      "en": {
+        "title": "Minsky & Papert's 'Perceptrons' · The XOR Critique & First Neural Winter",
+        "take": "A rigorous monograph proved single-layer perceptrons cannot solve XOR—and its sweeping fallout starved neural network funding for more than a decade.",
+        "points": [
+          "Mathematically proved single-layer perceptrons fail on non-linearly separable problems like XOR",
+          "Although aimed at single-layer models, the critique was widely taken as a death sentence for all neural nets",
+          "Combined with the 1973 Lighthill Report, research budgets dried up across the US and UK"
+        ],
+        "context": "The exile pushed connectionists underground—setting the stage for Rumelhart, Hinton, and Williams to break the ice with backpropagation."
       }
     },
     {
@@ -13813,6 +16469,88 @@
       }
     },
     {
+      "id": "dartmouth-conference-1956",
+      "era": "classic",
+      "line": "event",
+      "date": "1956-08",
+      "source": "Dartmouth College",
+      "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop",
+      "subtag": "学科诞生",
+      "metrics": [
+        "1956",
+        "AI coined",
+        "10 pioneers"
+      ],
+      "relatedIds": [
+        "turing-test-paper-1950",
+        "perceptron-1958",
+        "minsky-papert-perceptrons-ai-winter-1969"
+      ],
+      "zh": {
+        "title": "达特茅斯会议 · “Artificial Intelligence”一词正式诞生",
+        "take": "John McCarthy、Marvin Minsky、Claude Shannon 等学者齐聚新罕布什尔州度过一个夏天，正式定名“人工智能”，开启了符号主义与联结主义七十年的分合长跑。",
+        "points": [
+          "提案大胆宣称：只要精选一群科学家干一个夏天，就能在语言、抽象和自我改进上取得重大突破",
+          "聚集了信息论之父香农、符号派奠基人 Newell/Simon 以及后来的深度学习先驱思想源头",
+          "奠定了 AI 早期几十年的乐观基调，也埋下了“低估现实复杂度”导致寒冬的伏笔"
+        ],
+        "context": "从 1956 年的夏季工作坊到今天万亿美元级算力基础设施，AI 学科经历了两轮寒冬和数次范式反转，才由深度学习一锤定音。"
+      },
+      "en": {
+        "title": "Dartmouth Workshop · Birthplace of 'Artificial Intelligence'",
+        "take": "John McCarthy, Marvin Minsky, Claude Shannon, and peers met for a summer workshop that officially coined 'Artificial Intelligence'—launching seven decades of boom and winter.",
+        "points": [
+          "Boldly conjectured that a focused summer team could crack language, abstraction, and self-improvement",
+          "Brought together information theory founder Shannon and symbolic AI pioneers Newell and Simon",
+          "Set an ambitious tone for the field while underestimating how hard perception and common sense really are"
+        ],
+        "context": "The road from this small New Hampshire seminar to trillion-dollar compute clusters ran through two brutal winters before deep learning took the crown."
+      }
+    },
+    {
+      "id": "turing-test-paper-1950",
+      "era": "classic",
+      "line": "event",
+      "date": "1950-10",
+      "source": "Mind Journal",
+      "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+      "subtag": "思想里程碑",
+      "metrics": [
+        "1950",
+        "Imitation Game",
+        "Machine learning vision"
+      ],
+      "relatedIds": [
+        "mcculloch-pitts-neuron-1943",
+        "dartmouth-conference-1956",
+        "chatgpt-launch-2022"
+      ],
+      "zh": {
+        "title": "图灵《计算机器与智能》· 提出“图灵测试”与“像孩子一样教机器”",
+        "take": "艾伦·图灵把“机器能否思考”改写为可操作的行为模仿游戏，还惊人地预言：与其手写规则，不如造一台像儿童大脑一样可通过赏罚学习的机器。",
+        "points": [
+          "提出著名的模仿游戏（后称图灵测试）：以纯文本对话能否分辨人机作为智能判据",
+          "系统反驳了“洛夫莱斯夫人异议”（机器只能执行编程指令、没有创造力）等 9 大质疑",
+          "文章末尾提出“儿童机器”设想——通过奖惩与经验自动修改参数，简直是强化学习与预训练的先知"
+        ],
+        "context": "七十余年后，人们不再争论大模型是否通过了初代图灵测试，转而用编程、科研与真实世界推理基准衡量更深层的智能。"
+      },
+      "en": {
+        "title": "Turing's 'Computing Machinery and Intelligence' · The Imitation Game",
+        "take": "Alan Turing reframed 'Can machines think?' as an operational conversation test—and eerily proposed building a child-machine that learns via rewards rather than hand-coded rules.",
+        "points": [
+          "Introduced the Imitation Game (Turing Test) using blind text conversation as a benchmark",
+          "Systematically refuted nine classic objections, including Lady Lovelace's claim that machines cannot originate ideas",
+          "Envisioned educating a 'child machine' via reward and punishment—anticipating reinforcement learning and modern pre-training"
+        ],
+        "context": "Seven decades later, frontier models sailed past casual Turing tests, pushing evaluation toward coding, science, and real-world reasoning."
+      },
+      "quote": {
+        "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+        "by": "Alan Turing, 1950"
+      }
+    },
+    {
       "id": "information-theory-1948",
       "era": "classic",
       "line": "tech",
@@ -13849,6 +16587,45 @@
           "Perplexity directly translates to how many bits of surprise a model feels per token"
         ],
         "context": "Seven decades later, both classical compression (JPEG) and modern foundation models still orbit Shannon's math."
+      }
+    },
+    {
+      "id": "mcculloch-pitts-neuron-1943",
+      "era": "classic",
+      "line": "tech",
+      "date": "1943-12",
+      "source": "Bulletin of Mathematical Biophysics",
+      "url": "https://en.wikipedia.org/wiki/Artificial_neuron",
+      "subtag": "神经元源头",
+      "metrics": [
+        "1943",
+        "Threshold logic",
+        "First neural math"
+      ],
+      "relatedIds": [
+        "perceptron-1958",
+        "turing-test-paper-1950",
+        "hopfield-network-1982"
+      ],
+      "zh": {
+        "title": "McCulloch-Pitts 人工神经元 · 用数学逻辑刻画大脑的第一个节点",
+        "take": "神经生理学家 McCulloch 与年仅 20 岁的数学天才 Pitts 把神经脉冲抽象成带阈值的布尔计算单元，第一次证明神经网络能计算任意逻辑命题。",
+        "points": [
+          "将生物神经元抽象为加权输入、阈值触发与 0/1 输出的数学函数",
+          "证明由足够多简化神经元组成的网络原则上可以模拟图灵机逻辑操作",
+          "权重当时需手工设定、尚未具备自动学习能力，直接催生 15 年后的感知机"
+        ],
+        "context": "今天百亿、万亿参数的大模型本质上仍是由无数个“加权求和 + 非线性激活”的人工神经元堆叠而成，这条公式的源头就在 1943 年。"
+      },
+      "en": {
+        "title": "McCulloch-Pitts Neuron · First Mathematical Model of a Neural Unit",
+        "take": "Neurophysiologist Warren McCulloch and 20-year-old logician Walter Pitts abstracted nerve spikes into threshold logic gates, proving networks could compute any logical proposition.",
+        "points": [
+          "Modeled biological neurons as weighted binary inputs firing above a threshold",
+          "Showed compositions of simple threshold units could implement universal logic",
+          "Lacked a learning rule—weights were hand-wired—directly setting up Rosenblatt's Perceptron 15 years later"
+        ],
+        "context": "Every modern LLM still boils down to stacked weighted sums plus nonlinear activations, tracing straight back to this 1943 paper."
       }
     }
   ]

@@ -18,8 +18,29 @@ export type Milestone = {
   en?: LocalizedCopy;
 };
 const rows: [number, string, number, string, string?][] = [
+  [
+    1943,
+    "McCulloch-Pitts",
+    0,
+    "首个用数学阈值逻辑抽象生物神经元的计算模型。",
+    "https://en.wikipedia.org/wiki/Artificial_neuron",
+  ],
   [1948, "信息论", 4, "香农用熵描述信息量，为分析压缩极限提供了数学工具。"],
   [1958, "感知机", 0, "从样本中调整权重，学习一个线性分类边界。"],
+  [
+    1980,
+    "Neocognitron",
+    2,
+    "福岛邦彦提出的层级视觉网络，确立局部感受野与平移不变性。",
+    "https://en.wikipedia.org/wiki/Neocognitron",
+  ],
+  [
+    1982,
+    "Hopfield",
+    0,
+    "用统计物理能量函数实现联想记忆，为联结主义复兴点亮火种。",
+    "https://en.wikipedia.org/wiki/Hopfield_network",
+  ],
   [1986, "反向传播", 0, "把输出误差逐层传回，让隐藏层的权重也能从样本中学习。"],
   [
     1992,
@@ -29,8 +50,57 @@ const rows: [number, string, number, string, string?][] = [
     "https://jpeg.org/jpeg/",
   ],
   [1997, "LSTM", 1, "用门控机制选择要记住和忘记的信息，缓解长序列训练的困难。"],
+  [
+    1998,
+    "LeNet-5",
+    2,
+    "将卷积、池化与反向传播工程化落地手写数字识别。",
+    "https://en.wikipedia.org/wiki/LeNet",
+  ],
+  [
+    2003,
+    "Neural LM",
+    1,
+    "Bengio 用连续词向量与前馈网络预测下一个词，奠定现代语言模型原型。",
+    "https://www.jmlr.org/papers/v3/bengio03a.html",
+  ],
+  [
+    2006,
+    "DBN",
+    0,
+    "Hinton 逐层预训练深度置信网络，正式重燃深度学习热潮。",
+    "https://en.wikipedia.org/wiki/Deep_belief_network",
+  ],
+  [
+    2009,
+    "ImageNet",
+    2,
+    "1400 万张标注图像构建起视觉北极星基准，孕育深度学习大爆发。",
+    "https://www.image-net.org/",
+  ],
+  [
+    2010,
+    "ReLU",
+    0,
+    "一行 max(0, x) 非线性破解梯度消失，大幅提速深层网络训练。",
+    "https://en.wikipedia.org/wiki/Rectified_linear_unit",
+  ],
   [2012, "AlexNet", 2, "用 GPU 训练深层卷积网络，让从数据中学习视觉特征成为可行路线。"],
   [2013, "Word2Vec", 1, "从上下文学习词向量，让词义之间的关系可以用距离来比较。"],
+  [
+    2013,
+    "DQN",
+    0,
+    "将深度网络与 Q-Learning 结合直接看像素打穿雅达利游戏。",
+    "https://deepmind.google/",
+  ],
+  [
+    2013,
+    "VAE",
+    2,
+    "用重参数化技巧打通概率潜空间与反向传播生成。",
+    "https://en.wikipedia.org/wiki/Variational_autoencoder",
+  ],
   [2014, "Adam", 0, "结合梯度的一阶和二阶矩，为各个参数调整更新步长。"],
   [2014, "GAN", 2, "生成器和判别器相互竞争，让网络从样本中学会生成图像。"],
   [
@@ -49,6 +119,13 @@ const rows: [number, string, number, string, string?][] = [
   ],
   [2015, "ResNet", 2, "让网络学习输入与目标的差值，降低训练更深模型的难度。"],
   [2016, "AlphaGo", 0, "将策略网络、价值网络与树搜索结合，用学习来缩小搜索范围。"],
+  [
+    2016,
+    "WaveNet",
+    5,
+    "空洞因果卷积逐点合成原始声波，将人机语音听感差距砍半。",
+    "https://deepmind.google/discover/blog/wavenet-a-generative-model-for-raw-audio/",
+  ],
   [2017, "Transformer", 1, "自注意力让序列中的词直接交换信息，训练时可以并行计算多个位置。"],
   [
     2017,
@@ -58,7 +135,21 @@ const rows: [number, string, number, string, string?][] = [
     "https://arxiv.org/abs/1707.06347",
   ],
   [2018, "BERT", 1, "通过预测被遮住的词，同时利用左右两侧的上下文。"],
+  [
+    2018,
+    "StyleGAN",
+    2,
+    "解耦风格注入实现 1024×1024 逼真人脸生成，加冕 GAN 时代巅峰。",
+    "https://arxiv.org/abs/1812.04948",
+  ],
   [2019, "GPT-2", 1, "扩大语言模型规模，探索用同一个生成目标完成多种文本任务。"],
+  [
+    2019,
+    "MuZero",
+    0,
+    "不给规则也能自建潜空间世界模型，通杀围棋与雅达利。",
+    "https://deepmind.google/discover/blog/muzero-mastering-go-chess-shogi-and-atari-without-rules/",
+  ],
   [2020, "GPT-3", 1, "在提示中给出示例，让模型无需更新权重就能尝试新任务。"],
   [2020, "Scaling Laws", 0, "用经验曲线描述模型规模、数据量和计算量与损失之间的关系。"],
   [
@@ -88,6 +179,13 @@ const rows: [number, string, number, string, string?][] = [
     5,
     "将图片和文本映射到同一空间，让自然语言可以充当分类标签。",
     "https://arxiv.org/abs/2103.00020",
+  ],
+  [
+    2021,
+    "DALL-E",
+    2,
+    "结合离散视觉 Token 与 GPT，用一句“牛油果扶手椅”引爆文生图时代。",
+    "https://openai.com/index/dall-e/",
   ],
   [2021, "LoRA", 0, "冻结原始权重，只训练低秩矩阵，减少适配新任务所需的参数。"],
   [
