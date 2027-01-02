@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getCompanionImages, resolveMediaUrl, type CompanionImage } from "./companion-media";
 import { Pixel, Stack, type useExperiment } from "./design/lab";
 import { LineSprite } from "./landscape";
 import {
@@ -97,10 +98,13 @@ export function Post({
   const [handle, setHandle] = useState<string>(() => loadXHandle());
   const [copiedMode, setCopiedMode] = useState<"wechat" | "x" | null>(null);
   const [error, fail] = useState(false);
+  const [previewImg, setPreviewImg] = useState<CompanionImage | null>(null);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     setLang(initialLang);
+    setPreviewImg(null);
   }, [initialLang, entry.id]);
 
   useEffect(() => {
@@ -112,6 +116,7 @@ export function Post({
   const isCover = activeRatio === "2.35:1";
   const isWide = activeRatio === "16:9" || isCover;
   const isTall = activeRatio === "9:16";
+  const companions = !viewer && !experiment ? getCompanionImages(entry.id) : [];
 
   const { index, text, answer, baseline, row, angle, layer, head, off } = lab;
   const copy = getCopy(entry, lang);
@@ -221,6 +226,38 @@ export function Post({
       await navigator.share({ files: [png] });
     } catch (e) {
       if ((e as Error).name !== "AbortError") fail(true);
+    }
+  }
+
+  async function downloadCompanion(item: CompanionImage) {
+    const resolved = resolveMediaUrl(item.src);
+    setDownloadingId(item.id);
+    try {
+      const res = await fetch(resolved);
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = item.filename;
+      link.href = objUrl;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+    } catch {
+      const link = document.createElement("a");
+      link.download = item.filename;
+      link.href = resolved;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.click();
+    } finally {
+      setTimeout(() => setDownloadingId(null), 500);
+    }
+  }
+
+  async function downloadAllCompanions() {
+    for (const item of companions) {
+      await downloadCompanion(item);
+      await new Promise((r) => setTimeout(r, 260));
     }
   }
 
@@ -886,6 +923,110 @@ export function Post({
           )}
           {error && <p>操作失败，请重试或下载 PNG。</p>}
         </div>
+      )}
+
+      {companions.length > 0 && (
+        <section className="companionPanel" aria-label={lang === "en" ? "Related backup images" : "相关备选配图"}>
+          <div className="companionHead">
+            <div className="companionTitleGroup">
+              <b>
+                {lang === "en"
+                  ? `Related Backup Images · ${companions.length}`
+                  : `相关备选配图 · ${companions.length} 张`}
+              </b>
+              <span>
+                {lang === "en"
+                  ? "16:9 watermark-free · ready for WeChat & X posts"
+                  : "16:9 原创无水印 · 适配公众号正文与 X 配图"}
+              </span>
+            </div>
+            <button type="button" className="companionAllBtn" onClick={downloadAllCompanions}>
+              {lang === "en" ? "Download All ↓" : "一键下载全部 ↓"}
+            </button>
+          </div>
+
+          {previewImg && (
+            <div className="companionLightbox">
+              <img
+                src={resolveMediaUrl(previewImg.src)}
+                alt={lang === "en" ? previewImg.captionEn : previewImg.captionZh}
+              />
+              <div className="companionLightboxBar">
+                <div className="companionLightboxCopy">
+                  <b>{lang === "en" ? previewImg.kindEn : previewImg.kindZh}</b>
+                  <span>{lang === "en" ? previewImg.captionEn : previewImg.captionZh}</span>
+                  {previewImg.credit && <small className="companionCredit">{previewImg.credit}</small>}
+                </div>
+                <div className="companionActions">
+                  <button
+                    type="button"
+                    className="ink"
+                    onClick={() => downloadCompanion(previewImg)}
+                  >
+                    {lang === "en" ? "Download JPG ↓" : "下载此图 ↓"}
+                  </button>
+                  <button type="button" onClick={() => setPreviewImg(null)}>
+                    {lang === "en" ? "Close ×" : "收起预览 ×"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className={"companionGrid" + (companions.length >= 3 ? " tri" : "")}>
+            {companions.map((item) => {
+              const isOpen = previewImg?.id === item.id;
+              return (
+                <article key={item.id} className={"companionCard" + (isOpen ? " active" : "")}>
+                  <button
+                    type="button"
+                    className="companionThumbBtn"
+                    onClick={() => setPreviewImg(isOpen ? null : item)}
+                    title={lang === "en" ? "Click to enlarge preview" : "点击放大预览"}
+                  >
+                    <img
+                      src={resolveMediaUrl(item.src)}
+                      alt={lang === "en" ? item.captionEn : item.captionZh}
+                      loading="lazy"
+                    />
+                    <span className="companionZoomHint">
+                      {isOpen
+                        ? lang === "en"
+                          ? "Previewing"
+                          : "预览中"
+                        : lang === "en"
+                          ? "Zoom"
+                          : "点击放大"}
+                    </span>
+                  </button>
+                  <div className="companionMeta">
+                    <div className="companionMetaTop">
+                      <span className="companionKind">
+                        {lang === "en" ? item.kindEn : item.kindZh}
+                      </span>
+                      <button
+                        type="button"
+                        className="companionDlBtn"
+                        disabled={downloadingId === item.id}
+                        onClick={() => downloadCompanion(item)}
+                      >
+                        {downloadingId === item.id
+                          ? lang === "en"
+                            ? "Saving…"
+                            : "下载中…"
+                          : lang === "en"
+                            ? "JPG ↓"
+                            : "下载 JPG ↓"}
+                      </button>
+                    </div>
+                    <p>{lang === "en" ? item.captionEn : item.captionZh}</p>
+                    {item.credit && <small className="companionCredit">{item.credit}</small>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
       )}
     </div>
   );

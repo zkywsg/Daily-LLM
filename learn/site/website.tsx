@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getCompanionImages } from "./companion-media";
 import { Experiment, Pixel, useExperiment } from "./design/lab";
 import { events, releases, tracks, type Milestone } from "./events";
 import { LineSprite } from "./landscape";
@@ -1225,7 +1226,13 @@ export default function Website({
                     : "展开详情 ▾"}
             </button>
             <button type="button" className="shotBtn" onClick={() => openShot(entry, false)}>
-              {lang === "en" ? "Card ↗" : "出图 ↗"}
+              {(() => {
+                const altCount = getCompanionImages(entry.id).length;
+                if (altCount > 0) {
+                  return lang === "en" ? `Card +${altCount} ↗` : `出图 · ${altCount}配图 ↗`;
+                }
+                return lang === "en" ? "Card ↗" : "出图 ↗";
+              })()}
             </button>
           </div>
 
