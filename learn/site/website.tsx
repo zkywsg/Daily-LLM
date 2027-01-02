@@ -548,6 +548,7 @@ export default function Website({
   const [pendingScrollId, setPendingScrollId] = useState<string | null>(null);
   const [mapItem, setMapItem] = useState<Milestone>(() => releases[releases.length - 1]);
   const [mapFocusTick, setMapFocusTick] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [shot, setShot] = useState<{
     entry: TimelineEntry;
@@ -577,7 +578,19 @@ export default function Website({
       setPendingScrollId(null);
     });
     return () => cancelAnimationFrame(raf);
-  }, [pendingScrollId, filter, yearFilter, query, expandedIds]);
+  }, [pendingScrollId, filter, yearFilter, query, expandedIds, drawerOpen]);
+
+  useEffect(() => {
+    const doc = rootRef.current?.ownerDocument;
+    if (!doc) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && drawerOpen && !shot) {
+        setDrawerOpen(false);
+      }
+    };
+    doc.addEventListener("keydown", onKey);
+    return () => doc.removeEventListener("keydown", onKey);
+  }, [drawerOpen, shot]);
 
   useEffect(() => {
     return () => {
@@ -595,6 +608,7 @@ export default function Website({
       setFilter("all");
       setYearFilter("all");
       setQuery("");
+      setDrawerOpen(false);
       onViewChange?.("全部时间线");
       return;
     }
@@ -618,6 +632,7 @@ export default function Website({
         setQuery("自注意力");
         setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
         setLastActiveId(target.id);
+        setDrawerOpen(true);
         syncMapToEntry(target.id);
         onViewChange?.("Transformer · 迷你 GPT");
       }
@@ -631,6 +646,7 @@ export default function Website({
         setQuery("AlexNet");
         setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
         setLastActiveId(target.id);
+        setDrawerOpen(true);
         syncMapToEntry(target.id);
         onViewChange?.("AlexNet · 卷积演示");
       }
@@ -648,6 +664,7 @@ export default function Website({
 
   function selectFilter(next: Filter) {
     setFilter(next);
+    setDrawerOpen(true);
     onViewChange?.(viewLabelFor(next));
   }
 
@@ -658,6 +675,7 @@ export default function Website({
     setExpandedIds({});
     setShowAdd(false);
     setHighlightId(null);
+    setDrawerOpen(false);
     onViewChange?.("全部时间线");
     rootRef.current?.ownerDocument.defaultView?.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -696,6 +714,7 @@ export default function Website({
     }
     setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
     setLastActiveId(target.id);
+    setDrawerOpen(true);
     if (syncMap) syncMapToEntry(target.id);
     setPendingScrollId(target.id);
     setHighlightId(target.id);
@@ -1108,17 +1127,29 @@ export default function Website({
 
       <main className="feedStream">
         <div className="subFilters">
-          <div className="yearBar" role="group" aria-label="按年份筛选">
-            {YEAR_OPTIONS.map((y) => (
+          <div className="subFilterTop">
+            <div className="yearBar" role="group" aria-label="按年份筛选">
+              {YEAR_OPTIONS.map((y) => (
+                <button
+                  key={y.id}
+                  type="button"
+                  aria-pressed={yearFilter === y.id}
+                  onClick={() => setYearFilter(y.id)}
+                >
+                  {lang === "en" ? y.labelEn : y.label}
+                </button>
+              ))}
+            </div>
+            {!mobile && (
               <button
-                key={y.id}
                 type="button"
-                aria-pressed={yearFilter === y.id}
-                onClick={() => setYearFilter(y.id)}
+                className="drawerCloseBtn"
+                aria-label={lang === "en" ? "Close side panel" : "收起侧窗"}
+                onClick={() => setDrawerOpen(false)}
               >
-                {lang === "en" ? y.labelEn : y.label}
+                ×
               </button>
-            ))}
+            )}
           </div>
           <label className="searchBox">
             <input
@@ -1294,7 +1325,10 @@ export default function Website({
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (e.target.value.trim()) setDrawerOpen(true);
+              }}
               placeholder={
                 lang === "en" ? "Search models, tech, events..." : "搜索模型、技术或事件…"
               }
@@ -1323,9 +1357,27 @@ export default function Website({
             className={showAdd ? "addBtn active" : "addBtn"}
             aria-label={showAdd ? "收起录入" : "快速录入一条"}
             aria-expanded={showAdd}
-            onClick={() => setShowAdd((v) => !v)}
+            onClick={() => {
+              const next = !showAdd;
+              setShowAdd(next);
+              if (next) setDrawerOpen(true);
+            }}
           >
             {showAdd ? "×" : "＋"}
+          </button>
+          <button
+            type="button"
+            className={drawerOpen ? "drawerToggle active" : "drawerToggle"}
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen((v) => !v)}
+          >
+            {drawerOpen
+              ? lang === "en"
+                ? "Close ×"
+                : "收起 ×"
+              : lang === "en"
+                ? `Feed ${counts.all}`
+                : `时间线 ${counts.all}`}
           </button>
         </div>
       </div>
@@ -1377,7 +1429,7 @@ export default function Website({
       ) : (
         <>
           {deskHeader}
-          <div className="deskLayout">
+          <div className="deskStage" data-open={drawerOpen ? "true" : "false"}>
             <aside className="mapPane" aria-label="AI 演进地图">
               <EvolutionMap
                 item={mapItem}
@@ -1388,7 +1440,9 @@ export default function Website({
                 focusTick={mapFocusTick}
               />
             </aside>
-            {streamShell}
+            <div className="drawerPane" aria-hidden={!drawerOpen}>
+              <div className="drawerInner">{streamShell}</div>
+            </div>
           </div>
         </>
       )}

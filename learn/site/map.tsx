@@ -168,7 +168,7 @@ function bound(v: View) {
 }
 const start = (span: number) => bound({ center: end - span / 2, span, y: 0 });
 
-const STAGE_HEIGHT = 456;
+const STAGE_HEIGHT = 480;
 
 export function EvolutionMap({
   item,
@@ -205,13 +205,13 @@ export function EvolutionMap({
   const left = view.center - view.span / 2;
   const dx = length / view.span;
   const x = (e: Milestone) => gutter + pad + (slot(e) - left) * dx;
-  const y = (e: Milestone) => 78 + lanes.indexOf(e.track) * (64 + extra(view.span) / 5) - view.y;
+  const y = (e: Milestone) => 78 + lanes.indexOf(e.track) * (68 + extra(view.span) / 5) - view.y;
   const links = edges.filter(([a, b]) => a === item.name || b === item.name);
   const near = new Set(links.flatMap(([a, b]) => [a, b]));
   near.add(item.name);
   const visible = (e: Milestone) => (lane !== -1 ? lane === e.track : !focus || near.has(e.name));
 
-  function locate(e: Milestone, zoom = false) {
+  function locate(e: Milestone, zoom = false, openFeed = true) {
     pick(e);
     filter(-1);
     highlight(!zoom && edges.some(([a, b]) => a === e.name || b === e.name));
@@ -220,7 +220,7 @@ export function EvolutionMap({
       const span = zoom ? (mobile ? 4 : 8) : v.span;
       return bound({ span, center: slot(e), y: (lanes.indexOf(e.track) * extra(span)) / 5 });
     });
-    if (hasFeedEntry?.(e)) onOpenInFeed?.(e);
+    if (openFeed && hasFeedEntry?.(e)) onOpenInFeed?.(e);
   }
 
   function preset(span: number) {
@@ -328,7 +328,7 @@ export function EvolutionMap({
   const labelPos = (e: Milestone) =>
     clamp(x(e), gutter + labelWidth(e) / 2 + 2, width - labelWidth(e) / 2 - 3);
   const inFrame = (e: Milestone) =>
-    x(e) > gutter + 6 && x(e) < width - 6 && y(e) > 36 && y(e) < 408;
+    x(e) > gutter + 6 && x(e) < width - 6 && y(e) > 36 && y(e) < STAGE_HEIGHT - 12;
 
   for (const e of [
     hover,
@@ -338,7 +338,7 @@ export function EvolutionMap({
     ...main.map(byName),
     ...events,
   ]) {
-    if (!e || !inFrame(e) || !visible(e) || y(e) > 394) continue;
+    if (!e || !inFrame(e) || !visible(e) || y(e) > STAGE_HEIGHT - 24) continue;
     if (
       [...labels].some(
         (b) =>
@@ -390,7 +390,7 @@ export function EvolutionMap({
           >
             ＋
           </button>
-          <button type="button" className="ink" onClick={() => locate(latest, true)}>
+          <button type="button" className="ink" onClick={() => locate(latest, true, false)}>
             近期 ↗
           </button>
         </div>
@@ -403,7 +403,7 @@ export function EvolutionMap({
         <select
           aria-label="定位近期模型"
           value=""
-          onChange={(e) => locate(byName(e.target.value), true)}
+          onChange={(e) => locate(byName(e.target.value), true, true)}
         >
           <option value="" disabled>
             定位模型
@@ -418,7 +418,7 @@ export function EvolutionMap({
           type="button"
           onClick={() => {
             filter(-1);
-            if (!focus && !inFrame(item)) locate(item);
+            if (!focus && !inFrame(item)) locate(item, false, false);
             highlight(!focus);
           }}
           aria-pressed={focus}
@@ -469,7 +469,7 @@ export function EvolutionMap({
           {ticks.map((e) => (
             <path
               key={e.name}
-              d={"M" + x(e) + " 34V448"}
+              d={"M" + x(e) + " 34V472"}
               stroke="var(--ink)"
               strokeOpacity=".12"
               strokeDasharray="3 6"
@@ -636,7 +636,7 @@ export function EvolutionMap({
           onChange={(e) => set({ ...view, center: +e.target.value })}
         />
         <span>2027</span>
-        <span>滚轮缩放 · 拖动平移</span>
+        <span>点击节点展开详情 · 滚轮缩放 · 拖动平移</span>
       </div>
 
       <div className="mapInfo">
@@ -662,7 +662,7 @@ export function EvolutionMap({
           </button>
           {canOpenInFeed && (
             <button type="button" className="ink" onClick={() => onOpenInFeed?.(item)}>
-              右侧展开 →
+              展开详情 →
             </button>
           )}
         </div>
