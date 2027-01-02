@@ -23,7 +23,7 @@ writeFileSync(join(out,'index.html'),`<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23faf8ef'/%3E%3Cpath fill='%2328322f' d='M4 4h8v6H4zM20 4h8v6h-8zM6 14h7v6H6zM19 14h7v6h-7zM13 22h6v4h-6z'/%3E%3C/svg%3E">
 <title>Daily LLM · 人工智能演进图鉴</title>
-<meta name="description" content="探索人工智能技术时间线、科技大事记和可交互的迷你 GPT。">
+<meta name="description" content="1948–2027 人工智能三线演进图鉴：357 条中英双语动态、93 节点交互演进地图、浏览器本地迷你 GPT 实验与 4:5/16:9/9:16 X 图卡生成。">
 <link rel="stylesheet" href="./${asset('.css')}">
 <script defer src="./${model}"></script>
 <script defer src="./${asset('.js')}"></script>

@@ -1,58 +1,91 @@
-[![Daily LLM · An interactive atlas of AI](.github/assets/atlas.svg)](https://zkywsg.github.io/Daily-LLM/)
-
 <div align="center">
+
+[![Daily LLM · Live Interactive AI Web Atlas](.github/assets/atlas.svg)](https://zkywsg.github.io/Daily-LLM/)
 
 [简体中文](README.md) · **English**
 
-[**Explore the timeline**](https://zkywsg.github.io/Daily-LLM/#map) · [**Open the tiny GPT**](https://zkywsg.github.io/Daily-LLM/#model) · [**Read the digest**](https://zkywsg.github.io/Daily-LLM/#digest)
+<br>
+
+[![Live Web App · Click to open zkywsg.github.io/Daily-LLM](.github/assets/open-webapp-en.svg)](https://zkywsg.github.io/Daily-LLM/)
+
+**Nothing to install—just click and explore in your browser** · Desktop & Mobile · Built-in **`中 / EN`** toggle
+
+[🗺️ Evolution Map](https://zkywsg.github.io/Daily-LLM/#map) · [🔥 Industry Events](https://zkywsg.github.io/Daily-LLM/#event) · [🧪 Mini-GPT Lab](https://zkywsg.github.io/Daily-LLM/#model) · [🖼️ X Card Studio](https://zkywsg.github.io/Daily-LLM/#share)
+
+<br>
+
+[![Click to open the live web app: desktop evolution map synced with vertical timeline stream](.github/assets/preview-desktop.png)](https://zkywsg.github.io/Daily-LLM/)
+
+<sub>👆 **Click any screenshot to open the live web app** (desktop map + vertical stream in two-way sync · **357** bilingual entries, 1948–2027)</sub>
 
 </div>
 
-# Daily LLM · An interactive atlas of AI
+---
 
-**How did a model built for language find its way into vision and robotics?** Select Transformer in 2017 and follow the branches to ViT and RT-1. Then open the model diagram to see what happens when you switch off one attention head.
+## Inside the Web App
 
-[![Selecting Transformer, zooming in, rotating the model and turning off one attention head](.github/assets/demo.gif)](https://zkywsg.github.io/Daily-LLM/#map)
+<table width="100%">
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027"><img src=".github/assets/preview-mobile.png" alt="Mobile vertical timeline" width="100%"></a>
+<br><strong>📱 Mobile Vertical Feed</strong>
+<br><sub>Clean single-column stream. Metrics, quotes & linked threads expand in place—zero page jumps.</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#event"><strong>Open event feed ↗</strong></a>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#model"><img src=".github/assets/preview-minigpt.png" alt="In-browser Mini-GPT experiment" width="100%"></a>
+<br><strong>🧪 In-Browser Mini GPT</strong>
+<br><sub>27,520 params running locally with no API key. Open Transformer to ablate any attention head.</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#model"><strong>Launch the lab ↗</strong></a>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#share"><img src=".github/assets/preview-xcard.png" alt="Bilingual X card exporter" width="100%"></a>
+<br><strong>🖼️ Bilingual X Card Studio</strong>
+<br><sub>Export 4:5, 16:9, or 9:16 PNGs with a custom <code>@handle</code> and one-click tweet copy.</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#share"><strong>Open card studio ↗</strong></a>
+</td>
+</tr>
+</table>
 
-The site and lessons are in Simplified Chinese. The links and button labels below will get you through the experiment.
+> The website includes a built-in **`中 / EN`** switcher in the top bar. The deep-dive course lessons under `learn/` are written in Simplified Chinese.
 
 ## What changes when you silence H3?
 
-Open the [browser experiment](https://zkywsg.github.io/Daily-LLM/#model). Keep the prompt **熊猫住在** (“Pandas live in…”). Select **第 2 层** (layer 2), then **H3**. Click **关闭 H3 的输出** to zero out that head’s contribution.
+Click into the [**Mini-GPT lab**](https://zkywsg.github.io/Daily-LLM/#model) (it filters straight to and expands `Transformer`). Keep **熊猫住在** (“Pandas live in…”), pick **第 2 层** (layer 2) → **H3**, and click **关闭 H3 的输出** to zero out that head.
 
 | Run | Most likely next character | Probability |
 | --- | --- | ---: |
 | All eight heads enabled | 高 (high) | 99.9% |
 | Layer 2, head 3 disabled | 高 (high) | 92.7% |
 
-The top prediction stays the same, but its probability drops by **7.2 percentage points**. Try **小猫** (“kitten”). Does the same head have as much influence?
+The top prediction stays the same, yet its probability drops **7.2 percentage points**. Try **小猫** (“kitten”) next—does H3 matter as much?
 
-This two-layer GPT has 27,520 parameters. It was trained in NumPy on Chinese sentences generated from simple rules. Inference runs locally in your browser without an API key. The results describe this model and prompt only. [Training code](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [Browser inference](learn/3-llm/_shared/minigpt.js)
+This 2-layer GPT (27,520 parameters) was trained in NumPy on rule-generated Chinese sentences and runs locally in your browser. [Training code](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [Browser inference](learn/3-llm/_shared/minigpt.js)
 
-## Explore the collection
+## Three Tracks & 357 Entries (1948–2027)
 
-| Destination | What to try |
-| --- | --- |
-| [Timeline](https://zkywsg.github.io/Daily-LLM/#map) | Explore 32 selected milestones from 1948 to 2026 across six tracks. Scroll to zoom, drag to pan and select a track to isolate it. |
-| [Archive](https://zkywsg.github.io/Daily-LLM/#archive) | Filter events by period and field. Counts reflect this collection. Dashed connections on the map indicate comparisons. |
-| [Digest](https://zkywsg.github.io/Daily-LLM/#digest) | Browse handpicked announcements and industry news with links to the original sources. This is the default view on phones. |
-| [Share cards](https://zkywsg.github.io/Daily-LLM/#share) | Export a milestone or experiment as a 4:5 or 9:16 PNG. Inside an experiment, use **截图分享** to capture the result. |
+| Track | Count | Link | Focus |
+| --- | ---: | --- | --- |
+| **Tech** | **72** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | Information theory, backprop, LSTM, Seq2Seq, U-Net, ResNet, Transformer, PPO, LoRA, RoPE, FlashAttention, DPO, ReAct, ControlNet, Flow Matching, MLA, MCP, Muon, RLVR, full-duplex audio & 3D CAD generation. |
+| **Models** | **88** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet, AlexNet, BERT, GPT-1 to GPT-6.3 Astra, AlphaFold 2/3, PaLM, Stable Diffusion, LLaMA 1–4, SAM, LLaVA, Qwen 1–4, Gemma, Claude 2–5.6, Gemini 1–4, DeepSeek V2–V4, o1/o3, FLUX.1, Veo 3 & Genie 4. |
+| **Events** | **197** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | **60/60 months across `2022–2026`** plus breaking **`2027-01`**: alliances, chip rules, copyright suits, regulations, privacy & safety incidents, employee tweets, benchmark saturation & viral memes (**22** quotes). |
 
-> The [benchmark demo](https://zkywsg.github.io/Daily-LLM/#scores) uses fictional models M1–M6 to illustrate comparisons. It does not rank real models.
+- **By period**: `1948–2021` **41** · `2022–2025` **207** (events: 16 / 34 / 39 / 31) · `2026–2027` **109** (59 events in 2026 + Jan 2027 breaking stories)
+- **Evolution map**: [`#map`](https://zkywsg.github.io/Daily-LLM/#map) covers **93 nodes and 94 edges** with zoom, pan, track filtering, and instant card sync
+- **Deep links**: [`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn) (3×3 convolution demo) · [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
-## From pencil and paper to a trained model
-
-Start with any of the [21 Chinese lessons](learn/README.md). Here is one path through the collection.
+## From pencil and paper to a trained model (21 Chinese lessons)
 
 1. [Vectors and similarity](learn/0-math/la-01-vectors/) → [Calculate attention by hand](learn/3-llm/attn-02-hand-calc/)
 2. [Head ablation](learn/3-llm/attn-05-multihead-deep/) → [Implement attention](learn/3-llm/attn-07-from-scratch/)
 3. [Three Transformer architectures](learn/3-llm/tf-03-architectures/) → [Train a tiny GPT](learn/3-llm/tf-04-mini-gpt/)
 
-The [curriculum](learn/ROADMAP.md) tracks completed and planned work across 191 topics in 45 groups and six layers.
+See [all 21 lessons](learn/README.md) and the [full curriculum](learn/ROADMAP.md) (191 topics across 45 groups and six layers).
 
-## Run locally
+## Run Locally & Data Layout
 
-Use Node.js 20.19+, npm and Python 3. From the repository root, run
+- **Data**: [`learn/data/timeline.json`](learn/data/timeline.json) (357 entries) and [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **Source**: [`learn/site/`](learn/site/) (`events.ts`, `map.tsx`, `website.tsx`, `post.tsx`)
 
 ```bash
 npm --prefix learn ci
@@ -60,6 +93,6 @@ npm --prefix learn run build
 npm --prefix learn run preview
 ```
 
-Open [localhost:5173](http://127.0.0.1:5173/). Rebuild and refresh after editing the [site source](learn/site/). [GitHub Actions](https://github.com/zkywsg/Daily-LLM/actions/workflows/pages.yml) publishes site changes pushed to master.
+Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Changes pushed to `master` under `learn/**` deploy automatically via [GitHub Actions](https://github.com/zkywsg/Daily-LLM/actions/workflows/pages.yml).
 
 [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

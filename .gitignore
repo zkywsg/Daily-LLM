@@ -47,6 +47,8 @@ mlruns/
 data/
 !web/src/data/
 !web/src/data/**
+!learn/data/
+!learn/data/**
 
 # Environment variables
 .env

@@ -1360,10 +1360,10 @@
 <path fill="#223e40" d="M338 55h5v5H338Z"/>
 <path fill="#223e40" d="M358 55h5v5H358Z"/>
 <path fill="#223e40" d="M363 55h5v5H363Z"/>
-<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="9" letter-spacing="1.4" fill="#223e40" text-anchor="middle">AN INTERACTIVE ATLAS OF AI</text></g>
+<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="8.6" letter-spacing="1.4" fill="#223e40" text-anchor="middle">LIVE INTERACTIVE AI ATLAS</text></g>
 <rect y="159" width="480" height="81" fill="#bfdf94"/>
-<g fill="#223e40" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.3">
-<text x="240" y="34">1948  —  2026</text>
-<text x="240" y="193" font-size="10" font-weight="bold">TIMELINES  /  ATTENTION  /  MINI GPT</text>
-<text x="240" y="215">github.com/zkywsg/Daily-LLM</text>
+<g fill="#223e40" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.2">
+<text x="240" y="34">1948  —  2027</text>
+<text x="240" y="191" font-size="9.5" font-weight="bold">357 ENTRIES  /  EVOLUTION MAP  /  MINI GPT  /  X CARDS</text>
+<text x="240" y="214">zkywsg.github.io/Daily-LLM</text>
 </g></svg>

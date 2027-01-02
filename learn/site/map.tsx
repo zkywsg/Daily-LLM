@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, type PointerEvent } from "react";
 import { events, tracks, releases, type Milestone } from "./events";
 import { Sprite, Valley } from "./landscape";
+
 const lanes = [0, 1, 2, 5, 3, 4];
 const dates = Array.from(new Set(events.map((e) => e.date ?? String(e.year))));
 const end = dates.length - 1;
@@ -20,6 +21,11 @@ const edges: [string, string, string, boolean?][] = [
   ["GPT-4", "GPT-4o", "从图文输入扩展到语音交互"],
   ["JPEG", "JPEG AI", "传统编码与学习式编码", true],
   ["GPT-4o", "Gemini Live Duplex 1", "从多模态对话到边听边说", true],
+  ["Gemini Live Duplex 1", "GPT-Live-1.2", "48 小时内两大厂正面对决全双工音视频", true],
+  ["DeepSeek R1", "Gemini Helium", "从推理突破转向 Agent 低成本高吞吐", true],
+  ["CLIP", "Muse Glimmer 1.5", "从图文对齐到端侧 30B 开源多模态 Agent", true],
+  ["Claude Fable 5.2", "Claude Opus 5.6 & Sonnet 5.6", "从编程主力进阶到长时 Agent 与 3D 空间建模"],
+  ["GPT-6.3 Astra", "Claude Opus 5.6 & Sonnet 5.6", "12 月旗舰编程与复杂任务正面对照", true],
   ["o1", "GPT-6.3 Astra", "复杂推理任务的不同阶段", true],
   ["DeepSeek R1", "Claude Fable 5.2", "复杂任务的不同技术路线", true],
   ["Claude Fable 5.2", "GPT-6.3 Astra", "同期编程与分析能力对照", true],
@@ -30,6 +36,73 @@ const edges: [string, string, string, boolean?][] = [
   ["Transformer", "CLIP", "文本编码器利用 Transformer 表示文本"],
   ["GPT-2", "GPT-3", "扩大自回归语言模型规模"],
   ["GPT-3", "GPT-4", "语言模型向图文输入演进", true],
+  ["Transformer", "FlashAttention", "分块驻留 SRAM 消除注意力显存瓶颈"],
+  ["FlashAttention", "Gemini 2.5 Pro", "支撑百万级原生多模态长上下文"],
+  ["GPT-4", "Claude 3.5 Sonnet", "编程与 Artifacts 交互体验对照", true],
+  ["Claude 3.5 Sonnet", "Claude 4", "扩展思考结合终端自主编程"],
+  ["Claude 4", "Claude Opus 4.6", "1M 上下文与自适应 max 深度思考"],
+  ["Claude Opus 4.6", "Claude Fable 5.2", "高复杂度工程任务接力升级"],
+  ["o1", "GPT-5", "快响应与深推理统一为一个旗舰"],
+  ["GPT-5", "GPT-5.4", "融合 Codex 与原生 Computer Use"],
+  ["GPT-5.4", "GPT-6.3 Astra", "复杂工具链与高阶研究持续迭代"],
+  ["MoE", "DeepSeek-V3", "671B 稀疏专家 + MLA 极致性价比"],
+  ["DeepSeek-V3", "DeepSeek R1", "在强基座上用 GRPO 激发推理"],
+  ["Gemini 2.5 Pro", "Gemini 4 Argon", "稀疏 MoE 架构瞄准工程与防御"],
+  ["Gemini 4 Argon", "Gemini Helium", "从旗舰推理走向低 Token 成本 Agent"],
+  ["Llama 3", "Muse Glimmer 1.5", "开源权重走向单卡 30B 1M 端侧 Agent", true],
+  ["LLaMA", "Llama 3", "从 1.4T 研究权重飞跃至 15T 商用基座"],
+  ["Llama 3", "Llama 4", "从纯稠密路线转向早期融合多模态 MoE"],
+  ["Llama 4", "Muse Glimmer 1.5", "开源多模态进一步压进单卡 30B", true],
+  ["Mistral 7B", "Mixtral 8x7B", "将 7B 效率思路扩展至 8 专家稀疏 MoE"],
+  ["Mixtral 8x7B", "MoE", "推动稀疏专家路由进入开源主流"],
+  ["Gemini 1.5 Pro", "Gemini 2.5 Pro", "百万上下文叠加深度推理"],
+  ["Gemini 2.5 Pro", "Gemini 3", "原生音视频与多模态速度跃升"],
+  ["Gemini 3", "Gemini 4 Argon", "稀疏 MoE 瞄准工程与防御旗舰"],
+  ["DeepSeek-V2", "DeepSeek-V3", "MLA 叠加 FP8 训练推至 671B 规模"],
+  ["DeepSeek R1", "DeepSeek V4", "从开源推理冲击波演进至 1M 上下文"],
+  ["Claude 3", "Claude 3.5 Sonnet", "代码质量与 Artifacts 引发开发者迁移"],
+  ["Claude 3.5 Sonnet", "Claude 3.7", "首发混合思考与 Claude Code 预览"],
+  ["Claude 3.7", "Claude 4", "扩展思考正式耦合长程终端编程"],
+  ["Claude 4", "Claude 4.5", "强化持续数小时的编码与操机可靠性"],
+  ["Claude 4.5", "Claude Opus 4.6", "1M 上下文与 max 自适应思考"],
+  ["Claude Opus 4.6", "Claude Fable 5", "迈入 Claude 5 常驻思考世代"],
+  ["Claude Fable 5", "Claude Fable 5.2", "修复出口合规后加速双线迭代"],
+  ["o1", "o3", "引入标准 reasoning_effort 推理档位"],
+  ["o3", "GPT-5", "快慢思考统一为一个自动路由旗舰"],
+  ["GPT-5.4", "GPT-6.1 Sol", "升级 GPT-6 星座家族编程与操机"],
+  ["GPT-6.1 Sol", "GPT-6.3 Astra", "12 月旗舰热修替换"],
+  ["Grok 3", "Grok 4", "扩建 Colossus 集群强化科研推理"],
+  ["Grok 4", "Grok 4.7", "参战九月最拥挤发版月"],
+  ["Qwen 2.5", "Qwen 3", "全尺寸开源加入混合思考开关"],
+  ["Qwen 3", "Qwen4-35B", "演进为 1M 上下文混合线性 + 稀疏注意力"],
+  ["DeepSeek-V3", "Kimi K3", "2.8T 巨型 MoE 聚焦长程编程与深度研究", true],
+  ["Stable Diffusion", "FLUX.1", "DiT + Flow Matching 攻克手部与文字"],
+  ["Sora", "Veo 3", "补齐原生对白与音效的同步视频生成"],
+  ["Veo 3", "Genie 4", "从被动视频跃迁为实时交互 3D 世界"],
+  ["Adam", "Muon", "牛顿-舒尔茨正交化矩阵优化器"],
+  ["GPT-4o", "GPT-4.5", "高情商无监督预训练规模极限"],
+  ["GPT-4.5", "GPT-5", "从昂贵稠密转向统一路由快慢思考"],
+  ["DeepSeek-V3", "Doubao Seed 2", "豆包全模态生态破 500 亿 ARR", true],
+  ["AlphaGo", "AlphaGenome 2", "AI for Science 迈向单细胞基因组", true],
+  ["信息论", "反向传播", "交叉熵损失与梯度优化奠定基础", true],
+  ["感知机", "反向传播", "从单层线性分类迈向多层可训网络"],
+  ["LSTM", "Seq2Seq", "循环网络组合编码-解码与注意力"],
+  ["Seq2Seq", "Transformer", "抛弃循环结构、完全转向自注意力"],
+  ["ResNet", "U-Net", "跳跃连接保留多尺度空间细节", true],
+  ["U-Net", "DDPM", "作为早期扩散模型核心去噪骨干"],
+  ["DDPM", "Stable Diffusion", "从像素扩散迁移至低维潜空间扩散"],
+  ["PPO", "ChatGPT", "作为 RLHF 核心强化学习优化器"],
+  ["AlphaGo", "AlphaFold 2", "从博弈搜索跨越到科学发现", true],
+  ["AlphaFold 2", "AlphaGenome 2", "从蛋白质结构延伸至 DNA 调控预测"],
+  ["Scaling Laws", "Chinchilla", "修正参数与数据量最优配比"],
+  ["GPT-3", "PaLM", "规模与架构组件升级（SwiGLU+RoPE）", true],
+  ["ReAct", "MCP", "从思考-行动循环演进为标准化工具协议"],
+  ["Stable Diffusion", "ControlNet", "为扩散模型注入零卷积空间条件控制"],
+  ["ViT", "SAM", "从图像块分类走向提示式万物分割"],
+  ["CLIP", "LLaVA", "将视觉编码器接入开源语言模型"],
+  ["LLaVA", "GPT-4o", "从拼接式视觉语言助手走向原生多模态", true],
+  ["AlphaFold 2", "AlphaFold 3", "从蛋白质扩展至 DNA/RNA/小分子复合物"],
+  ["Gemini 1.5 Pro", "Gemma", "同源研究权重下沉为轻量开源模型"],
 ];
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(x, b));
@@ -51,7 +124,42 @@ const main = [
   "感知机",
   "LSTM",
   "o1",
+  "FlashAttention",
+  "Llama 3",
+  "Claude 3.5 Sonnet",
+  "MCP",
+  "DeepSeek-V3",
+  "Claude 4",
+  "Gemini 2.5 Pro",
+  "GPT-5",
+  "GPT-5.4",
+  "Gemini 4 Argon",
+  "Gemini 1.5 Pro",
+  "DeepSeek-V2",
+  "o3",
+  "Llama 4",
+  "Qwen 3",
+  "Gemini 3",
+  "DeepSeek V4",
+  "GPT-6.1 Sol",
+  "Qwen4-35B",
+  "Kimi K3",
+  "FLUX.1",
+  "Veo 3",
+  "Genie 4",
+  "AlphaGenome 2",
+  "Muon",
+  "Seq2Seq",
+  "U-Net",
+  "DDPM",
+  "AlphaFold 2",
+  "PaLM",
+  "ReAct",
+  "SAM",
+  "LLaVA",
+  "AlphaFold 3",
 ];
+
 type View = { center: number; span: number; y: number };
 const extra = (span: number) => Math.max(0, 4 - span) * 48;
 function bound(v: View) {
@@ -59,40 +167,50 @@ function bound(v: View) {
   return { span, center: clamp(v.center, span / 2, end - span / 2), y: clamp(v.y, 0, extra(span)) };
 }
 const start = (span: number) => bound({ center: end - span / 2, span, y: 0 });
+
+const STAGE_HEIGHT = 418;
+
 export function EvolutionMap({
-  open,
-  archive,
-  capture,
   item,
   pick,
+  capture,
+  onOpenInFeed,
+  hasFeedEntry,
+  focusTick = 0,
 }: {
-  open: (e: Milestone) => void;
-  archive: () => void;
-  capture: (item: Milestone) => void;
   item: Milestone;
   pick: (e: Milestone) => void;
+  capture: (item: Milestone) => void;
+  onOpenInFeed?: (item: Milestone) => void;
+  hasFeedEntry?: (item: Milestone) => boolean;
+  focusTick?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [width, resize] = useState(1040),
-    [view, set] = useState(() => start(16));
-  const [focus, highlight] = useState(false),
-    [lane, filter] = useState(-1),
-    [hover, preview] = useState<Milestone | null>(null);
-  const points = useRef(new Map<number, { x: number; y: number }>()),
-    moved = useRef(false);
+  const itemRef = useRef(item);
+  itemRef.current = item;
+
+  const [width, resize] = useState(720);
+  const [view, set] = useState(() => start(14));
+  const [focus, highlight] = useState(false);
+  const [lane, filter] = useState(-1);
+  const [hover, preview] = useState<Milestone | null>(null);
+  const points = useRef(new Map<number, { x: number; y: number }>());
+  const moved = useRef(false);
   const pointers = points.current;
+
   const mobile = width < 650;
-  const gutter = mobile ? 60 : 104,
-    pad = mobile ? 26 : 69;
+  const gutter = mobile ? 60 : 104;
+  const pad = mobile ? 26 : 69;
   const length = Math.max(100, width - gutter - pad * 2);
   const left = view.center - view.span / 2;
   const dx = length / view.span;
   const x = (e: Milestone) => gutter + pad + (slot(e) - left) * dx;
-  const y = (e: Milestone) => 83 + lanes.indexOf(e.track) * (60 + extra(view.span) / 5) - view.y;
+  const y = (e: Milestone) => 76 + lanes.indexOf(e.track) * (57 + extra(view.span) / 5) - view.y;
   const links = edges.filter(([a, b]) => a === item.name || b === item.name);
   const near = new Set(links.flatMap(([a, b]) => [a, b]));
   near.add(item.name);
   const visible = (e: Milestone) => (lane !== -1 ? lane === e.track : !focus || near.has(e.name));
+
   function locate(e: Milestone, zoom = false) {
     pick(e);
     filter(-1);
@@ -102,7 +220,9 @@ export function EvolutionMap({
       const span = zoom ? (mobile ? 4 : 8) : v.span;
       return bound({ span, center: slot(e), y: (lanes.indexOf(e.track) * extra(span)) / 5 });
     });
+    if (hasFeedEntry?.(e)) onOpenInFeed?.(e);
   }
+
   function preset(span: number) {
     filter(-1);
     highlight(false);
@@ -110,6 +230,7 @@ export function EvolutionMap({
     set(start(span));
     preview(null);
   }
+
   function move(scale: number, anchor: number, shift = 0, dy = 0) {
     set((v) => {
       const span = clamp(v.span / scale, 2, end);
@@ -121,6 +242,23 @@ export function EvolutionMap({
       });
     });
   }
+
+  useEffect(() => {
+    if (!focusTick) return;
+    const target = itemRef.current;
+    filter(-1);
+    highlight(edges.some(([a, b]) => a === target.name || b === target.name));
+    preview(null);
+    set((v) => {
+      const span = clamp(Math.min(v.span, 14), 2, end);
+      return bound({
+        span,
+        center: slot(target),
+        y: (lanes.indexOf(target.track) * extra(span)) / 5,
+      });
+    });
+  }, [focusTick]);
+
   useEffect(() => {
     const root = ref.current!;
     let initial = true;
@@ -135,6 +273,7 @@ export function EvolutionMap({
     observer.observe(root);
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     const root = ref.current!;
     function wheel(e: WheelEvent) {
@@ -151,6 +290,7 @@ export function EvolutionMap({
     root.addEventListener("wheel", wheel, { passive: false });
     return () => root.removeEventListener("wheel", wheel);
   }, [width]);
+
   function down(e: PointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return;
     if (!pointers.size) moved.current = false;
@@ -158,11 +298,12 @@ export function EvolutionMap({
     if (pointers.size > 1) moved.current = true;
     (e.target as Element).setPointerCapture(e.pointerId);
   }
+
   function drag(e: PointerEvent<HTMLDivElement>) {
     const old = pointers.get(e.pointerId);
     if (!old) return;
-    const sx = e.clientX - old.x,
-      sy = e.clientY - old.y;
+    const sx = e.clientX - old.x;
+    const sy = e.clientY - old.y;
     if (!moved.current && Math.hypot(sx, sy) < 4) return;
     moved.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -181,12 +322,14 @@ export function EvolutionMap({
     );
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   }
+
   const labels = new Set<Milestone>();
+  const labelWidth = (e: Milestone) => Math.max(56, e.name.length * 7.6 + 20);
   const labelPos = (e: Milestone) =>
     clamp(x(e), gutter + labelWidth(e) / 2 + 2, width - labelWidth(e) / 2 - 3);
-  const labelWidth = (e: Milestone) => Math.max(56, e.name.length * 7.6 + 20);
   const inFrame = (e: Milestone) =>
-    x(e) > gutter + 6 && x(e) < width - 6 && y(e) > 40 && y(e) < 422;
+    x(e) > gutter + 6 && x(e) < width - 6 && y(e) > 36 && y(e) < 408;
+
   for (const e of [
     hover,
     item,
@@ -195,7 +338,7 @@ export function EvolutionMap({
     ...main.map(byName),
     ...events,
   ]) {
-    if (!e || !inFrame(e) || !visible(e) || y(e) > 401) continue;
+    if (!e || !inFrame(e) || !visible(e) || y(e) > 394) continue;
     if (
       [...labels].some(
         (b) =>
@@ -206,6 +349,7 @@ export function EvolutionMap({
       continue;
     labels.add(e);
   }
+
   const ticks: Milestone[] = [];
   for (const e of [item, ...events.slice().reverse()])
     if (
@@ -214,40 +358,55 @@ export function EvolutionMap({
       ticks.every((b) => Math.abs(x(e) - x(b)) > (e.date || b.date ? 76 : 52))
     )
       ticks.push(e);
+
+  const canOpenInFeed = Boolean(hasFeedEntry?.(item));
+
   return (
     <section className="evo">
       <div className="mapTitle">
         <div>
-          <small>DAILY LLM　 /　 1948 — 2026</small>
-          <h1>人工智能演进图鉴</h1>
+          <small>1948 — 2026</small>
+          <h1>演进地图</h1>
         </div>
         <div className="mapTools">
-          <button onClick={() => preset(end)}>全景</button>
-          <button onClick={() => preset(mobile ? 5 : 16)}>重置</button>
-          <button aria-label="缩小" onClick={() => move(1 / 1.4, gutter + pad + length / 2)}>
+          <button type="button" onClick={() => preset(end)}>
+            全景
+          </button>
+          <button type="button" onClick={() => preset(mobile ? 5 : 14)}>
+            重置
+          </button>
+          <button
+            type="button"
+            aria-label="缩小"
+            onClick={() => move(1 / 1.4, gutter + pad + length / 2)}
+          >
             −
           </button>
           <output>{Math.round((end / view.span) * 100)}%</output>
-          <button aria-label="放大" onClick={() => move(1.4, gutter + pad + length / 2)}>
+          <button
+            type="button"
+            aria-label="放大"
+            onClick={() => move(1.4, gutter + pad + length / 2)}
+          >
             ＋
           </button>
-          <button className="ink" onClick={() => locate(latest, true)}>
-            近期发布 ↗
+          <button type="button" className="ink" onClick={() => locate(latest, true)}>
+            近期 ↗
           </button>
         </div>
       </div>
+
       <div className="mapLegend">
-        <span>实线　领域时间线</span>
-        <span>↗　技术联系</span>
-        <span>┄　能力对照</span>
-        <span>●　同点交汇</span>
+        <span>实线 领域</span>
+        <span>↗ 联系</span>
+        <span>┄ 对照</span>
         <select
           aria-label="定位近期模型"
           value=""
           onChange={(e) => locate(byName(e.target.value), true)}
         >
           <option value="" disabled>
-            定位近期模型
+            定位模型
           </option>
           {[...releases].reverse().map((e) => (
             <option key={e.name} value={e.name}>
@@ -256,6 +415,7 @@ export function EvolutionMap({
           ))}
         </select>
         <button
+          type="button"
           onClick={() => {
             filter(-1);
             if (!focus && !inFrame(item)) locate(item);
@@ -263,9 +423,10 @@ export function EvolutionMap({
           }}
           aria-pressed={focus}
         >
-          {focus ? "显示全部路线" : "只看选中脉络"}
+          {focus ? "显示全部" : "只看脉络"}
         </button>
       </div>
+
       <div
         ref={ref}
         className="stageMap"
@@ -299,7 +460,7 @@ export function EvolutionMap({
         }}
       >
         <Valley />
-        <svg className="rails" width={width} height="434">
+        <svg className="rails" width={width} height={STAGE_HEIGHT}>
           <defs>
             <marker id="forkArrow" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3">
               <path d="M0 0L6 3L0 6Z" fill="var(--ink)" />
@@ -308,7 +469,7 @@ export function EvolutionMap({
           {ticks.map((e) => (
             <path
               key={e.name}
-              d={"M" + x(e) + " 35V425"}
+              d={"M" + x(e) + " 34V410"}
               stroke="var(--ink)"
               strokeOpacity=".12"
               strokeDasharray="3 6"
@@ -316,8 +477,8 @@ export function EvolutionMap({
           ))}
           {lanes.map((t) => {
             const group = events.filter((e) => e.track === t);
-            const a = group[0],
-              b = group[group.length - 1];
+            const a = group[0];
+            const b = group[group.length - 1];
             return (
               <path
                 key={t}
@@ -331,15 +492,15 @@ export function EvolutionMap({
             );
           })}
           {edges.map(([a, b, desc, compare]) => {
-            const u = byName(a),
-              v = byName(b),
-              involved = item === u || item === v;
+            const u = byName(a);
+            const v = byName(b);
+            const involved = item === u || item === v;
             if ((compare && !involved) || (!involved && (focus || lane !== -1))) return null;
-            const xa = x(u),
-              xb = x(v),
-              ya = y(u),
-              yb = y(v),
-              mid = (xa + xb) / 2;
+            const xa = x(u);
+            const xb = x(v);
+            const ya = y(u);
+            const yb = y(v);
+            const mid = (xa + xb) / 2;
             const d =
               ya === yb
                 ? "M" +
@@ -349,7 +510,7 @@ export function EvolutionMap({
                   " Q" +
                   mid +
                   " " +
-                  (ya - 51) +
+                  (ya - 48) +
                   " " +
                   (xb - 11) +
                   " " +
@@ -386,6 +547,7 @@ export function EvolutionMap({
             );
           })}
         </svg>
+
         <div className="axisMap">
           {ticks.map((e) => (
             <span style={{ left: clamp(x(e), gutter + 31, width - 33) }} key={e.name}>
@@ -393,8 +555,10 @@ export function EvolutionMap({
             </span>
           ))}
         </div>
+
         {events.filter(inFrame).map((e) => (
           <button
+            type="button"
             key={e.name}
             className={
               "stopMap" +
@@ -410,12 +574,10 @@ export function EvolutionMap({
             }}
             onPointerLeave={() => preview(null)}
             onClick={() => {
-              if (e === item && lane === -1) open(e);
-              else {
-                pick(e);
-                filter(-1);
-                highlight(edges.some(([a, b]) => a === e.name || b === e.name));
-              }
+              pick(e);
+              filter(-1);
+              highlight(edges.some(([a, b]) => a === e.name || b === e.name));
+              if (hasFeedEntry?.(e)) onOpenInFeed?.(e);
             }}
           >
             <i />
@@ -427,8 +589,10 @@ export function EvolutionMap({
             )}
           </button>
         ))}
+
         <div className="laneKeys" style={{ width: gutter }}>
           <button
+            type="button"
             onClick={() => {
               filter(-1);
               highlight(false);
@@ -438,14 +602,15 @@ export function EvolutionMap({
           </button>
           {lanes.map((t) => (
             <button
+              type="button"
               key={t}
               style={{ top: y(events.find((e) => e.track === t)!), color: "var(--track" + t + ")" }}
               aria-pressed={lane === t}
               onClick={() => {
                 if (t !== lane) {
                   const nodes = events.filter((e) => e.track === t);
-                  const first = slot(nodes[0]),
-                    last = slot(nodes[nodes.length - 1]);
+                  const first = slot(nodes[0]);
+                  const last = slot(nodes[nodes.length - 1]);
                   set(bound({ center: (first + last) / 2, span: Math.max(last - first, 4), y: 0 }));
                   pick(nodes[nodes.length - 1]);
                 }
@@ -458,6 +623,7 @@ export function EvolutionMap({
           ))}
         </div>
       </div>
+
       <div className="mapBar">
         <span>1948</span>
         <input
@@ -470,14 +636,15 @@ export function EvolutionMap({
           onChange={(e) => set({ ...view, center: +e.target.value })}
         />
         <span>2026</span>
-        <span>{mobile ? "双指缩放 · 单指拖动" : "滚轮缩放 · 拖动平移"} · 年份非等距</span>
+        <span>滚轮缩放 · 拖动平移</span>
       </div>
+
       <div className="mapInfo">
         <Sprite name={item.name} />
         <div>
           <small>
-            {item.date || item.year}　/　{item.vendor || tracks[item.track]}{" "}
-            {item === latest ? " · 最新收录" : ""}
+            {item.date || item.year}　/　{item.vendor || tracks[item.track]}
+            {item === latest ? " · 最新" : ""}
           </small>
           <h2>{item.name}</h2>
           <p>
@@ -489,38 +656,37 @@ export function EvolutionMap({
             )}
           </p>
         </div>
-        <button onClick={() => capture(item)}>截图 ↗</button>
-        <button className="ink" onClick={() => open(item)}>
-          {item.date ? "查看发布" : "打开图解"} →
-        </button>
-      </div>
-      <div className="linkStrip">
-        {links.map(([a, b, desc, compare]) => {
-          const next = byName(a === item.name ? b : a);
-          return (
-            <button key={a + b} onClick={() => locate(next)}>
-              <b>
-                {a === item.name ? "→ " : "← "}
-                {next.name}
-              </b>
-              <span>
-                {compare ? "对照 · " : ""}
-                {desc}
-              </span>
-            </button>
-          );
-        })}
-        {!links.length && <button onClick={archive}>查看同期技术档案 →</button>}
-      </div>
-      <div className="newList">
-        <small>近期发布　/　官方公告选编，非实时</small>
-        {[...releases].reverse().map((e) => (
-          <button key={e.name} onClick={() => locate(e, true)}>
-            {e.date?.slice(5)}　{e.name}
+        <div className="mapInfoBtns">
+          <button type="button" onClick={() => capture(item)}>
+            出图 ↗
           </button>
-        ))}
-        <button onClick={archive}>全部 {events.length} 个节点 →</button>
+          {canOpenInFeed && (
+            <button type="button" className="ink" onClick={() => onOpenInFeed?.(item)}>
+              右侧展开 →
+            </button>
+          )}
+        </div>
       </div>
+
+      {links.length > 0 && (
+        <div className="linkStrip">
+          {links.map(([a, b, desc, compare]) => {
+            const next = byName(a === item.name ? b : a);
+            return (
+              <button type="button" key={a + b} onClick={() => locate(next)}>
+                <b>
+                  {a === item.name ? "→ " : "← "}
+                  {next.name}
+                </b>
+                <span>
+                  {compare ? "对照 · " : ""}
+                  {desc}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="324" viewBox="0 0 480 108" shape-rendering="crispEdges"><title>Daily LLM · An interactive atlas of AI</title><path fill="#e6f5f1" d="M0 0h480v108H0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="324" viewBox="0 0 480 108" shape-rendering="crispEdges"><title>Daily LLM · Live interactive AI web atlas</title><path fill="#e6f5f1" d="M0 0h480v108H0Z"/>
 <path fill="#ffda65" d="M399 14h6v1H399Z"/>
 <path fill="#ffda65" d="M396 15h12v1H396Z"/>
 <path fill="#ffda65" d="M395 16h14v1H395Z"/>
@@ -1358,4 +1358,4 @@
 <path fill="#223e40" d="M338 55h5v5H338Z"/>
 <path fill="#223e40" d="M358 55h5v5H358Z"/>
 <path fill="#223e40" d="M363 55h5v5H363Z"/>
-<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="9" letter-spacing="1.4" fill="#223e40" text-anchor="middle">AN INTERACTIVE ATLAS OF AI</text></svg>
+<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="8.6" letter-spacing="1.4" fill="#223e40" text-anchor="middle">LIVE INTERACTIVE AI ATLAS</text></svg>

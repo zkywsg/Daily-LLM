@@ -1,22 +1,55 @@
-[![Daily LLM · 交互式人工智能演进图鉴](.github/assets/atlas.svg)](https://zkywsg.github.io/Daily-LLM/)
-
 <div align="center">
+
+[![Daily LLM · 在线交互式 AI 演进图鉴](.github/assets/atlas.svg)](https://zkywsg.github.io/Daily-LLM/)
 
 **简体中文** · [English](README_EN.md)
 
-[**探索演进地图**](https://zkywsg.github.io/Daily-LLM/#map)　·　[**拆开迷你 GPT**](https://zkywsg.github.io/Daily-LLM/#model)　·　[**阅读科技大事记**](https://zkywsg.github.io/Daily-LLM/#digest)
+<br>
+
+[![在线网页 · 点击直接进入 zkywsg.github.io/Daily-LLM](.github/assets/open-webapp-zh.svg)](https://zkywsg.github.io/Daily-LLM/)
+
+**无需安装，浏览器点开即用** · 支持桌面与手机 · 内置 `中 / EN` 切换
+
+[🗺️ 演进地图](https://zkywsg.github.io/Daily-LLM/#map)　·　[🔥 行业大事件](https://zkywsg.github.io/Daily-LLM/#event)　·　[🧪 迷你 GPT 实验](https://zkywsg.github.io/Daily-LLM/#model)　·　[🖼️ X 图卡导出](https://zkywsg.github.io/Daily-LLM/#share)
+
+<br>
+
+[![点击立即打开在线网页：桌面端左演进地图 + 右竖版流双向联动](.github/assets/preview-desktop.png)](https://zkywsg.github.io/Daily-LLM/)
+
+<sub>👆 **点击任意预览图，直接进入在线网页**（桌面端左地图右竖流双向联动 · 1948–2027 共 **357** 条中英双语条目）</sub>
 
 </div>
 
-# Daily LLM · 人工智能演进图鉴
+---
 
-**Transformer 怎么从处理文字走到识别图像、控制机器人？** 在地图上点一下 2017 年的 Transformer，沿着分支找到 ViT 和 RT-1。再打开图解，看看一个注意力头怎样影响模型的下一个字。
+## 一眼看懂这个网页里有什么
 
-[![操作演示：从时间线选中 Transformer，放大技术分支，旋转迷你 GPT，再关闭一个注意力头](.github/assets/demo.gif)](https://zkywsg.github.io/Daily-LLM/#map)
+<table width="100%">
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027"><img src=".github/assets/preview-mobile.png" alt="手机竖屏直刷" width="100%"></a>
+<br><strong>📱 手机竖屏直刷</strong>
+<br><sub>极简竖版单列，原地展开指标、引言与关联脉络，零页面跳转。</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#event"><strong>直接打开事件流 ↗</strong></a>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#model"><img src=".github/assets/preview-minigpt.png" alt="浏览器本地运行迷你 GPT" width="100%"></a>
+<br><strong>🧪 浏览器拆开迷你 GPT</strong>
+<br><sub>27,520 参数本地推理、零 API Key，点开 Transformer 就能关掉注意力头。</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#model"><strong>直接做实验 ↗</strong></a>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://zkywsg.github.io/Daily-LLM/#share"><img src=".github/assets/preview-xcard.png" alt="一键生成双语 X 图卡" width="100%"></a>
+<br><strong>🖼️ 一键生成双语 X 图卡</strong>
+<br><sub>导出 4:5 / 16:9 / 9:16 PNG，自定义 <code>@handle</code> 与一键复制配文。</sub>
+<br><a href="https://zkywsg.github.io/Daily-LLM/#share"><strong>打开图卡编辑器 ↗</strong></a>
+</td>
+</tr>
+</table>
 
 ## 试一次，关掉 H3 会怎样？
 
-打开 [迷你 GPT 实验](https://zkywsg.github.io/Daily-LLM/#model)，保留「熊猫住在」这个开头，选中第 2 层的 **H3**，点击「关闭 H3 的输出」。
+点击打开 [**迷你 GPT 实验**](https://zkywsg.github.io/Daily-LLM/#model)（自动筛选并展开 `Transformer` 卡片），保留「熊猫住在」这个开头，选中第 2 层的 **H3**，点击「关闭 H3 的输出」。
 
 | 这次实验 | 最可能的下一个字 | 模型给出的概率 |
 | --- | --- | ---: |
@@ -25,32 +58,34 @@
 
 预测的字没变，概率却下降了 **7.2 个百分点**。换成「小猫」再试，变化还会这么大吗？
 
-这个两层模型用 NumPy 在规则生成的中文句子上训练，共 27,520 个参数。浏览器直接加载训练好的权重，不需要 API 密钥。数字只描述这次输入下的预测，不能用来衡量其他模型的能力。[查看训练代码](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [查看浏览器推理实现](learn/3-llm/_shared/minigpt.js)
+这个两层模型用 NumPy 在规则生成的中文句子上训练，共 27,520 个参数。浏览器直接加载权重，不需要 API 密钥。[查看训练代码](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [查看浏览器推理实现](learn/3-llm/_shared/minigpt.js)
 
-## 还有哪些入口？
+## 三条主线与 357 条内容覆盖（1948–2027）
 
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 看一项技术的来龙去脉 | [演进地图](https://zkywsg.github.io/Daily-LLM/#map)覆盖 1948–2026 年的 32 个精选节点。滚轮缩放，拖动平移，点选领域筛选六条路线。 |
-| 按时期和领域查资料 | [技术档案](https://zkywsg.github.io/Daily-LLM/#archive)里的数字代表已收录条目数。地图虚线用于能力对照，不表示架构继承。 |
-| 读近期发布和行业事件 | [科技大事记](https://zkywsg.github.io/Daily-LLM/#digest)按日期整理，附原文链接。内容人工选编，手机首页默认打开这里。 |
-| 分享一次实验 | 在实验里点「截图分享」，或打开[图卡编辑器](https://zkywsg.github.io/Daily-LLM/#share)，导出 4:5 或 9:16 的 PNG。 |
+| 主线 | 条目 | 直达 | 覆盖重点 |
+| --- | ---: | --- | --- |
+| **技术变更** | **72 条** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | 信息论、反向传播、LSTM、Seq2Seq、U-Net、ResNet、Transformer、PPO、LoRA、RoPE、FlashAttention、DPO、ReAct、ControlNet、Flow Matching、MLA、MCP、Muon、RLVR、全双工与空间 3D 生成等。 |
+| **模型迭代** | **88 条** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet、AlexNet、BERT、GPT-1~6.3 Astra、AlphaFold 2/3、PaLM、Stable Diffusion、LLaMA 1~4、SAM、LLaVA、Qwen 1~4、Gemma、Claude 2~5.6、Gemini 1~4、DeepSeek V2~V4、o1/o3、FLUX.1、Veo 3、Genie 4 等。 |
+| **行业大事件** | **197 条** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | **`2022–2026` 全部 60 个月零空月** + `2027-01` 最新动态：巨头结盟、芯片管制、版权诉讼、隐私与安全事故、员工推文、基准饱和与全网名梗（含 **22 条** 原话 `quote`）。 |
 
-> [测评页](https://zkywsg.github.io/Daily-LLM/#scores)使用虚构的 M1–M6 演示比较方法。真实模型排名尚未接入。
+- **时间段分布**：`1948–2021` **41 条** · `2022–2025` **207 条**（事件：2022: 16 / 2023: 34 / 2024: 39 / 2025: 31）· `2026–2027` **109 条**（59 条 2026 事件 + 2027 最新披露）
+- **演进地图**：[`#map`](https://zkywsg.github.io/Daily-LLM/#map) 共 **93 个节点、94 条演化/对照连线**，滚轮缩放、拖动平移、点击自动联动右侧卡片
+- **更多直达**：[`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn)（3×3 卷积演示）· [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
-## 从手算到训练
+## 从手算到训练（21 篇中文教程）
 
-已有 [21 篇中文教程](learn/README.md)，可以按兴趣直接进入。
+仓库同时收录 [21 篇中文教程](learn/README.md)，按兴趣直接进入：
 
 1. [向量、内积与相似度](learn/0-math/la-01-vectors/) → [手算一次注意力](learn/3-llm/attn-02-hand-calc/)
 2. [多头分工与消融](learn/3-llm/attn-05-multihead-deep/) → [从零实现注意力](learn/3-llm/attn-07-from-scratch/)
 3. [Transformer 的三种架构](learn/3-llm/tf-03-architectures/) → [从零训练迷你 GPT](learn/3-llm/tf-04-mini-gpt/)
 
-[完整学习大纲](learn/ROADMAP.md)涵盖 6 层、45 个知识块和 191 个规划知识点。已完成的内容和待写项目分别标注在大纲里。
+[完整学习大纲](learn/ROADMAP.md)涵盖 6 层、45 个知识块和 191 个规划知识点，已完成与待写项目分别标注。
 
-## 本地运行
+## 本地运行与数据位置
 
-需要 Node.js 20.19+、npm 和 Python 3。在仓库根目录运行以下命令。
+- **数据正本**：[`learn/data/timeline.json`](learn/data/timeline.json)（357 条）与 [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **网站源码**：[`learn/site/`](learn/site/)（`events.ts`、`map.tsx`、`website.tsx`、`post.tsx`）
 
 ```bash
 npm --prefix learn ci
@@ -58,6 +93,6 @@ npm --prefix learn run build
 npm --prefix learn run preview
 ```
 
-打开 [localhost:5173](http://127.0.0.1:5173/)。修改 [网站源码](learn/site/) 后重新构建并刷新。推送到 master 的网站改动由 [GitHub Actions](https://github.com/zkywsg/Daily-LLM/actions/workflows/pages.yml) 发布。
+打开 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)。推送到 `master` 的 `learn/**` 改动会由 [GitHub Actions](https://github.com/zkywsg/Daily-LLM/actions/workflows/pages.yml) 自动发布到 GitHub Pages。
 
 [贡献指南](CONTRIBUTING.md) · [项目计划](ROADMAP.md) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)

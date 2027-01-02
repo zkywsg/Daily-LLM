@@ -85,11 +85,11 @@ export function Sprite({ name }: { name: string }) {
         <path d="M2 9h1V7h2V5h2v2h2v2h2V8h2V7h1v3H2Z" fill="var(--pine)" />
       </svg>
     );
-  const i = /Alex|ResNet|GAN|CLIP/.test(name)
+  const i = /Alex|ResNet|GAN|CLIP|FLUX|Veo|Sora|Stable Diffusion|U-Net|DDPM|ControlNet|SAM/.test(name)
     ? 1
-    : /RT-|π/.test(name)
+    : /RT-|π|Genie/.test(name)
       ? 3
-      : /GPT|R1|o1|BERT|Word|LSTM|Gemini|Claude/.test(name)
+      : /GPT|R1|o1|o3|BERT|Word|LSTM|Gemini|Claude|Muse|Llama|LLaMA|Qwen|DeepSeek|Mistral|Mixtral|Grok|Kimi|Doubao|Seq2Seq|PaLM|Gemma|LLaVA/.test(name)
         ? 4
         : /信息|感知|反向/.test(name)
           ? 0
@@ -103,6 +103,58 @@ export function Sprite({ name }: { name: string }) {
               key={x + "-" + y}
               x={x}
               y={y + 13 - sprites[i].length}
+              width="1"
+              height="1"
+              fill={"var(--" + colors[c] + ")"}
+            />
+          ),
+        ),
+      )}
+    </svg>
+  );
+}
+export function StorySprite({ kind }: { kind?: string }) {
+  const idx =
+    kind === "lawsuit"
+      ? 2
+      : kind === "security"
+        ? 3
+        : kind === "market"
+          ? 1
+          : kind === "release"
+            ? 4
+            : 0;
+  return (
+    <svg viewBox="0 0 16 13" shapeRendering="crispEdges" aria-hidden="true">
+      {sprites[idx].flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "." ? null : (
+            <rect
+              key={x + "-" + y}
+              x={x}
+              y={y + 13 - sprites[idx].length}
+              width="1"
+              height="1"
+              fill={"var(--" + colors[c] + ")"}
+            />
+          ),
+        ),
+      )}
+    </svg>
+  );
+}
+export function LineSprite({ line, id }: { line: "tech" | "model" | "event"; id?: string }) {
+  if (id === "transformer-2017") return <Pixel index={0} />;
+  const idx = line === "tech" ? 2 : line === "model" ? 4 : 1;
+  return (
+    <svg viewBox="0 0 16 13" shapeRendering="crispEdges" aria-hidden="true">
+      {sprites[idx].flatMap((r, y) =>
+        [...r].map((c, x) =>
+          c === "." ? null : (
+            <rect
+              key={x + "-" + y}
+              x={x}
+              y={y + 13 - sprites[idx].length}
               width="1"
               height="1"
               fill={"var(--" + colors[c] + ")"}

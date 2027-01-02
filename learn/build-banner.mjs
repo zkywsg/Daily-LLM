@@ -68,17 +68,35 @@ for(const c of 'DAILY LLM'){
  stamp(x+1,28,5,glyph,{1:mint});stamp(x,25,5,glyph,{1:ink})
  x+=(glyph[0].length+1)*5
 }
-parts.push('<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="9" letter-spacing="1.4" fill="#223e40" text-anchor="middle">AN INTERACTIVE ATLAS OF AI</text>')
-writeFileSync(new URL('../.github/assets/atlas.svg',import.meta.url),`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="324" viewBox="0 0 480 108" shape-rendering="crispEdges"><title>Daily LLM · An interactive atlas of AI</title>${parts.join('\n')}</svg>\n`)
+parts.push('<text x="240" y="78" font-family="monospace" font-weight="bold" font-size="8.6" letter-spacing="1.4" fill="#223e40" text-anchor="middle">LIVE INTERACTIVE AI ATLAS</text>')
+writeFileSync(new URL('../.github/assets/atlas.svg',import.meta.url),`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="324" viewBox="0 0 480 108" shape-rendering="crispEdges"><title>Daily LLM · Live interactive AI web atlas</title>${parts.join('\n')}</svg>\n`)
 
 // Social preview uses a taller canvas with the same artwork.
 const preview=`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 480 240">
 <rect width="480" height="240" fill="#e6f5f1"/>
 <g transform="translate(0 51)" shape-rendering="crispEdges">${parts.join('\n')}</g>
 <rect y="159" width="480" height="81" fill="#bfdf94"/>
-<g fill="${ink}" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.3">
-<text x="240" y="34">1948  —  2026</text>
-<text x="240" y="193" font-size="10" font-weight="bold">TIMELINES  /  ATTENTION  /  MINI GPT</text>
-<text x="240" y="215">github.com/zkywsg/Daily-LLM</text>
+<g fill="${ink}" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.2">
+<text x="240" y="34">1948  —  2027</text>
+<text x="240" y="191" font-size="9.5" font-weight="bold">357 ENTRIES  /  EVOLUTION MAP  /  MINI GPT  /  X CARDS</text>
+<text x="240" y="214">zkywsg.github.io/Daily-LLM</text>
 </g></svg>\n`
 writeFileSync(new URL('../.github/assets/social-preview.svg',import.meta.url),preview)
+
+// High-contrast clickable web-app CTA pills for GitHub README hero.
+function makeCta(label, urlText, arrow, filename) {
+  return writeFileSync(
+    new URL(`../.github/assets/${filename}`, import.meta.url),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="64" viewBox="0 0 560 64" role="img" aria-label="${label}">
+  <rect x="2" y="2" width="556" height="60" rx="30" fill="${ink}" stroke="#0f1f20" stroke-width="2"/>
+  <rect x="14" y="14" width="36" height="36" rx="18" fill="${mint}" fill-opacity="0.18"/>
+  <circle cx="32" cy="32" r="7" fill="${mint}"/>
+  <circle cx="32" cy="32" r="12" fill="none" stroke="${mint}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="64" y="38" fill="${cream}" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="700" letter-spacing="0.4">${label}</text>
+  <text x="506" y="37" fill="${mint}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="600" text-anchor="end">${urlText}</text>
+  <text x="530" y="39" fill="${cream}" font-family="system-ui,sans-serif" font-size="19" font-weight="700" text-anchor="middle">${arrow}</text>
+</svg>\n`
+  );
+}
+makeCta('在线网页 · 点击直接进入', 'zkywsg.github.io/Daily-LLM', '↗', 'open-webapp-zh.svg');
+makeCta('LIVE WEB APP · CLICK TO OPEN', 'zkywsg.github.io/Daily-LLM', '↗', 'open-webapp-en.svg');

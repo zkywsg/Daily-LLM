@@ -1,0 +1,383 @@
+{
+  "stories": [
+    {
+      "id": "us-states-ultrahazardous-suit",
+      "date": "2026-12-16",
+      "kind": "lawsuit",
+      "source": "Rhode Island AG",
+      "url": "https://riag.ri.gov/",
+      "relatedNode": "GPT-6.3 Astra",
+      "zh": {
+        "title": "四州检察长起诉七大 AI 实验室",
+        "tag": "监管诉讼",
+        "story": "罗德岛、肯塔基、新墨西哥与新罕布什尔四州联合提起联邦诉讼，将前沿 AI 训练定性为「超危险活动」，申请法院叫停高风险模型训练与发布。",
+        "take": "地方政府不再等联邦立法，首次动用「超危险活动」侵权法理要求引入第三方独立安全审计。",
+        "points": [
+          "四州跨党派总检察长在罗德岛联邦法院联合起诉",
+          "被告涵盖 OpenAI、Anthropic、Google、Meta、SpaceX、DeepSeek 与阿里",
+          "核心诉求不是罚款，而是发布前必须通过独立安全验证"
+        ],
+        "context": "起诉书把未受控的前沿模型风险比作核时代公共安全隐患，并引用多起内部吹哨人关于 Agent 越权行为的证词。这标志着美国 AI 监管正从国会辩论转向州级司法禁令博弈。"
+      },
+      "en": {
+        "title": "4 US States Sue 7 Frontier AI Labs",
+        "tag": "Lawsuit",
+        "story": "A bipartisan coalition of four state AGs filed a federal suit calling frontier AI training an ultrahazardous activity and seeking to pause high-risk releases.",
+        "take": "States stopped waiting for Congress—using tort law to demand court-approved safety audits before shipping frontier models.",
+        "points": [
+          "Filed in Rhode Island federal court by RI, KY, NM, and NH AGs",
+          "Names OpenAI, Anthropic, Google, Meta, SpaceX, DeepSeek & Alibaba",
+          "Seeks an expedited injunction and independent monitors, not damages"
+        ],
+        "context": "The filing cites whistleblower accounts of autonomous agent incidents and argues the frontier race outpaces public safeguards—testing whether courts will enforce safety gates before federal law exists."
+      }
+    },
+    {
+      "id": "vc-criticize-dario",
+      "date": "2026-12-16",
+      "kind": "industry",
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/16/dario-amodei-venture-capitalists",
+      "relatedNode": "Claude Opus 5.6 & Sonnet 5.6",
+      "zh": {
+        "title": "投资人为何批评 Dario？",
+        "tag": "行业争议",
+        "story": "据 Axios 报道，部分风投人士担心 Anthropic 首席执行官 Dario Amodei 推动的 AI 监管会给初创公司增加成本。",
+        "take": "安全合规门槛越抬越高，争议焦点已从「AI 危不危险」变成「监管是否在帮巨头锁死护城河」。",
+        "points": [
+          "多名 VC 质疑头部实验室支持严格安全审查会抬高上线成本",
+          "开源项目与小团队缺乏同等级测试预算，恐被挤出核心赛道",
+          "巨头一边呼吁监管一边发布旗舰，引发「规则套利」争论"
+        ],
+        "context": "如果模型上线前要做更多安全测试，小团队能否承担同样的成本？这正是投资人对开源项目和初创公司处境的担忧。"
+      },
+      "en": {
+        "title": "Why VCs Are Pushing Back on Dario Amodei",
+        "tag": "Industry",
+        "story": "Axios reports several VCs worry that AI regulations championed by Anthropic CEO Dario Amodei could raise compliance costs for startups.",
+        "take": "The debate has shifted from 'is AI dangerous?' to whether heavy safety rules accidentally lock in incumbents' moats.",
+        "points": [
+          "Investors warn strict pre-release testing burdens small teams",
+          "Open-weight builders lack frontier labs' compliance budgets",
+          "Raises sharp questions about regulatory capture at the top"
+        ],
+        "context": "If every model needs costly safety evaluations before launch, can lean startups and open-source teams keep pace? That cost asymmetry drives the VC backlash."
+      }
+    },
+    {
+      "id": "cryptographers-open-letter",
+      "date": "2026-12-11",
+      "kind": "security",
+      "source": "Cryptography Open Letter",
+      "url": "https://cryptography-letter.ai/",
+      "relatedNode": "Claude Opus 5.6 & Sonnet 5.6",
+      "zh": {
+        "title": "近 300 位密码学家抗议大厂封禁 AI 密码分析",
+        "tag": "安全边界",
+        "story": "在前沿模型独立发现 P-256 等主流加密算法数学弱点后，多家大厂突然禁止用模型做密码分析，引发近 300 位密码学家联署公开信抗议。",
+        "take": "一刀切封禁只会锁住防御者的手脚——攻击者不会遵守使用条款，安全界罕见集体反击私企充当「数学审查官」。",
+        "points": [
+          "图灵奖得主 Martin Hellman、Bruce Schneier、Dan Boneh 等联署",
+          "起因是前沿模型发现加密弱点，各方紧急呼吁迁向后量子密码（PQC）",
+          "公开信呼吁为经认证研究者开放受控权限，而非全面封杀"
+        ],
+        "context": "防御性安全研究依赖与攻击面同等强大的工具。当通用模型跨过密码分析门槛，谁有权决定「哪些合法科学家可以使用它」成了新的行业分水岭。"
+      },
+      "en": {
+        "title": "300 Cryptographers Protest AI Cryptanalysis Bans",
+        "tag": "Security",
+        "story": "After frontier models uncovered math weaknesses in widely used ciphers like P-256, labs banned cryptanalysis usage—prompting ~300 researchers to sign an open letter.",
+        "take": "Blanket bans disarm defenders while adversaries ignore terms of service—sparking pushback against labs acting as licensing boards for math.",
+        "points": [
+          "Signed by Turing laureate Martin Hellman, Bruce Schneier & Dan Boneh",
+          "Follows urgent joint warnings to accelerate post-quantum (PQC) migration",
+          "Calls for vetted researcher access under narrow safeguards, not total bans"
+        ],
+        "context": "As frontier models cross thresholds in mathematical security analysis, controlling access without blinding defensive researchers has become one of AI governance's hardest dilemmas."
+      }
+    },
+    {
+      "id": "anthropic-ipo-shift",
+      "date": "2026-11-19",
+      "kind": "market",
+      "source": "Anthropic / 公开报道",
+      "url": "https://www.anthropic.com/news",
+      "relatedNode": "Claude Fable 5.2",
+      "zh": {
+        "title": "Anthropic 上市，安全路线迎战华尔街周期",
+        "tag": "资本拐点",
+        "story": "Anthropic 于 2026 年 11 月 19 日挂牌上市，完成年度最受瞩目的科技 IPO 之一；同期报道指其年化营收已反超增速放缓的 OpenAI。",
+        "take": "当以安全起家的前沿实验室进入季度财报周期，商业化动能与对齐承诺的张力将第一次在公开市场实时透明化。",
+        "points": [
+          "2026 年 11 月 19 日正式 IPO，成为今年体量最大的 AI 上市案",
+          "商业势头强劲，年化营收被曝反超推迟 IPO 的 OpenAI",
+          "安全倡导者紧盯公开股东压力是否会改写安全发布节奏"
+        ],
+        "context": "从非营利/公益架构走向公开资本市场，不仅是融资规模升级，更意味着算力开支、企业留存与安全护栏都将接受公开市场逐季定价。"
+      },
+      "en": {
+        "title": "Anthropic's IPO Puts AI Safety on Wall Street's Clock",
+        "tag": "Market",
+        "story": "Anthropic went public on Nov 19, 2026 in one of the year's largest debuts, amid reports its annualized revenue surpassed a slower-growing OpenAI.",
+        "take": "Once a safety-first lab answers to quarterly earnings, the tension between alignment guardrails and commercial velocity plays out in full view.",
+        "points": [
+          "Debuted Nov 19, 2026 as a landmark public-market test for frontier AI",
+          "Reports show Anthropic annualized revenue overtaking OpenAI",
+          "Safety advocates watch closely as public investors price compute vs caution"
+        ],
+        "context": "Going public shifts frontier AI from private venture narratives to quarterly unit-economics scrutiny—testing how safety commitments hold under Wall Street expectations."
+      }
+    },
+    {
+      "id": "anthropic-military-line",
+      "date": "2026-02-26",
+      "kind": "security",
+      "source": "Anthropic 声明",
+      "url": "https://www.anthropic.com/news/statement-department-of-war",
+      "relatedNode": "Claude Fable 5.2",
+      "zh": {
+        "title": "军方使用 Claude，边界在哪？",
+        "tag": "安全边界",
+        "story": "Anthropic 公布与美国国防部门的谈判立场，要求保留对大规模国内监控和完全自主武器的使用限制。",
+        "take": "AI 已进入情报分析与推演实战，真正的红线不再是「能不能军用」，而是「能否无人监督决定开火」。",
+        "points": [
+          "Anthropic 确认 Claude 已用于情报分析与模拟推演",
+          "坚持保留两项硬限制：大规模国内监控与完全自主武器",
+          "声明直指现有模型可靠性仍不足以承担无人监督目标攻击"
+        ],
+        "context": "Dario 在声明中说，Claude 已用于情报分析和模拟推演。他认为，现有模型的可靠性还不足以让武器在无人监督时自行决定攻击目标。"
+      },
+      "en": {
+        "title": "Where Is the Red Line for Military Claude?",
+        "tag": "Security",
+        "story": "Anthropic published its negotiation stance with the U.S. defense department, keeping limits against mass domestic surveillance and fully autonomous weapons.",
+        "take": "The real boundary is no longer 'defense or not'—it's whether today's models are reliable enough to pick targets without human oversight.",
+        "points": [
+          "Confirms Claude is already used in intelligence analysis and simulation",
+          "Holds firm red lines on mass surveillance and autonomous weapons",
+          "Cites model reliability gaps for unsupervised lethal targeting"
+        ],
+        "context": "Dario Amodei noted that while AI aids analysis and wargaming today, current model reliability falls short of authorizing weapons to select targets autonomously."
+      }
+    }
+  ],
+  "releases": [
+    {
+      "id": "claude-fable-5-2",
+      "year": 2026,
+      "date": "2026-11-09",
+      "vendor": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "track": 1,
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "zh": {
+        "tag": "模型发布",
+        "story": "与 Mythos 5.2 同期公布，面向编程与复杂技术任务。",
+        "take": "双线命名正式拉开层级：Fable 5.2 锚定高复杂度工程与研究任务，成为年末旗舰迭代前哨。",
+        "points": [
+          "与 Mythos 5.2 同期发布，分工覆盖复杂技术与通用创作",
+          "重点强化代码架构分析、长链路排错与技术任务稳定性",
+          "为 12 月 Opus 5.6 / Sonnet 5.6 大版本奠定产品节奏"
+        ],
+        "context": "2026 年末 Anthropic 通过密集双模型组合拳强化编码护城河，在多步骤工程推理和安全性之间探索新的平衡点。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "Announced alongside Mythos 5.2, built for software engineering and complex technical tasks.",
+        "take": "A clear dual-track lineup: Fable 5.2 anchors deep engineering work and sets the stage for December's flagship leap.",
+        "points": [
+          "Shipped alongside Mythos 5.2 to split technical and creative workflows",
+          "Targets complex codebases, debugging, and multi-step engineering",
+          "Previewed Anthropic's fast late-2026 flagship cadence"
+        ],
+        "context": "Late 2026 saw Anthropic accelerate paired releases to sharpen its edge in agentic coding and long-horizon technical tasks."
+      }
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "year": 2026,
+      "date": "2026-12-11",
+      "vendor": "OpenAI",
+      "name": "GPT-6.3 Astra",
+      "track": 1,
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "zh": {
+        "tag": "模型发布",
+        "story": "在 OpenAI API 发布，面向编程、分析和研究等复杂任务。",
+        "take": "年末旗舰之战再升温：OpenAI 用 Astra 系列稳住高阶专业工具调用与长程分析基本盘。",
+        "points": [
+          "正式上线 OpenAI API，聚焦专业编程、深度分析与研究",
+          "与 GPT-6.2 Cyber 等垂类安全变体形成多层次模型矩阵",
+          "直接对标 Anthropic 同期高阶工程模型阵营"
+        ],
+        "context": "从通用对话迈向高可靠专业执行，2026 年底各家旗舰模型均将重点放在工具链编排与复杂任务完成率上。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "Released on the OpenAI API for complex coding, analysis, and research workflows.",
+        "take": "Heating up December's flagship race—Astra anchors OpenAI's push into high-stakes professional tool use and deep research.",
+        "points": [
+          "Now live via OpenAI API targeting coding, analysis, and research",
+          "Pairs with specialized lineups such as GPT-6.2 Cyber",
+          "Competes directly with Anthropic's late-2026 coding flagships"
+        ],
+        "context": "Frontier labs closed out 2026 shifting from chat fluency to reliable multi-step execution and professional tool orchestration."
+      }
+    },
+    {
+      "id": "gemini-live-duplex-1",
+      "year": 2026,
+      "date": "2026-12-16",
+      "vendor": "Google",
+      "name": "Gemini Live Duplex 1",
+      "track": 5,
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "zh": {
+        "tag": "模型发布",
+        "story": "与 Gemini Live 1 同期公布。全双工模型可以一边说话，一边听取声音、观察画面。",
+        "take": "从「你说一句我答一句」迈入「边听边看边插话」，实时多模态交互终于摆脱对讲机体验。",
+        "points": [
+          "与 Gemini Live 1 同步发布，原生全双工音频与视觉流架构",
+          "回答过程中可持续接收环境声音与实时画面，支持自然打断",
+          "两天后 OpenAI 发布 GPT-Live-1.2，引发双雄正面交锋"
+        ],
+        "context": "全双工架构解决了语音助手长期存在的轮次切换延迟问题，为随身设备与实时视觉协助打开了新的交互范式。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "Announced with Gemini Live 1—a full-duplex model that listens and watches live video while speaking.",
+        "take": "Goodbye walkie-talkie AI: native full-duplex audio and vision make real-time interruption feel natural.",
+        "points": [
+          "Paired with Gemini Live 1 for native streaming audio & visual input",
+          "Keeps hearing and seeing mid-sentence without waiting for turns",
+          "Sparked an immediate 48-hour clash with OpenAI's GPT-Live-1.2"
+        ],
+        "context": "Full-duplex streaming removes turn-taking latency, unlocking fluid live assistants across cameras, wearables, and screens."
+      }
+    },
+    {
+      "id": "gpt-live-1-2",
+      "year": 2026,
+      "date": "2026-12-18",
+      "vendor": "OpenAI",
+      "name": "GPT-Live-1.2",
+      "track": 5,
+      "url": "https://openai.com/news/",
+      "zh": {
+        "tag": "模型发布",
+        "story": "OpenAI 推出全双工语音与实时视频模型，支持边看摄像头或共享屏幕边实时对话。",
+        "take": "与 Gemini Live Duplex 1 仅隔 48 小时正面对决，全双工音视频正在成为旗舰交互的新默认项。",
+        "points": [
+          "实时接收视频流与屏幕共享，同时听、看、说无缝打断",
+          "成为 ChatGPT Plus / Pro / Enterprise 移动端默认语音视频模型",
+          "同步上线轻量版 GPT-Live-1.2 Quip 覆盖免费层"
+        ],
+        "context": "短短两天内 Google 与 OpenAI 相继推出全双工视频对话模型，说明「低延迟实时看世界」已成为下一代入口级体验标配。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "OpenAI shipped full-duplex voice and live video to ChatGPT and the API, processing camera and screen feeds while talking in real time.",
+        "take": "Landing just 48 hours after Gemini Live Duplex 1, full-duplex audio-video is rapidly becoming the new baseline for flagship AI UX.",
+        "points": [
+          "Processes live camera & screen-share streams while listening and speaking",
+          "Default voice/video model on mobile for Plus, Pro, Business & Enterprise",
+          "Paired with lighter GPT-Live-1.2 Quip for free-tier users"
+        ],
+        "context": "Two full-duplex video drops in 48 hours signal that low-latency, live visual conversation is the new standard interface."
+      }
+    },
+    {
+      "id": "gemini-helium",
+      "year": 2026,
+      "date": "2026-12-18",
+      "vendor": "Google",
+      "name": "Gemini Helium",
+      "track": 1,
+      "url": "https://deepmind.google/",
+      "zh": {
+        "tag": "模型发布",
+        "story": "Google DeepMind 推出面向高吞吐多步子 Agent 与编码工作流的中档主力模型。",
+        "take": "模型竞赛卷完「单次最强」正转向「Agent 经济学」——输出 Token 减少超 40%，直接决定多 Agent 能不能用得起。",
+        "points": [
+          "相比前代 Gemini Hydrogen 输出 Token 减少超 40%，大幅降低编程成本",
+          "面向高并发、多步骤子 Agent 编排与可调思考深度专项优化",
+          "深度集成至 AI Studio、Google Cloud 与 Antigravity 多 Worker 协作"
+        ],
+        "context": "当开发流程从单次问答变成数十个子 Agent 并行调用，Token 效率与延迟比单点榜首分数更直接影响真实工程成本。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "Google DeepMind released a midrange model engineered for high-throughput coding and multi-step parallel subagent workflows.",
+        "take": "After chasing peak single-turn scores, the race is now Agent economics—cutting output tokens 40%+ decides whether multi-agent swarms are affordable.",
+        "points": [
+          "Uses 40%+ fewer output tokens than predecessor Gemini Hydrogen",
+          "Tuned for high-volume coding, tool use, and parallel subagent execution",
+          "Integrated across AI Studio, Google Cloud, and Antigravity /swarm"
+        ],
+        "context": "Once engineering shifts from single prompts to parallel subagent swarms, token efficiency matters as much as raw benchmark peaks."
+      }
+    },
+    {
+      "id": "muse-glimmer-1-5",
+      "year": 2026,
+      "date": "2026-12-18",
+      "vendor": "Meta",
+      "name": "Muse Glimmer 1.5",
+      "track": 5,
+      "url": "https://ai.meta.com/",
+      "zh": {
+        "tag": "开源发布",
+        "story": "Meta 开源 30B 稠密多模态模型（Apache 2.0），主打单卡消费级硬件本地编程与 Agent 执行。",
+        "take": "单张 24GB 显卡或 32GB Mac 跑 1M 上下文 + 本地代码 Agent，开源端侧体验第一次逼近云端主力。",
+        "points": [
+          "30B 稠密架构、Apache 2.0 商用友好许可，配套 muse-inference 运行时",
+          "原生支持最高 1M 上下文与视觉感知编码器，支持可调推理档位",
+          "在 DeepSWE 等多步代码与工具调用基准实现本地模型跃升"
+        ],
+        "context": "端侧 30B 档位一直是开发者隐私与离线编码的甜点区。Apache 2.0 叠加原生 1M 上下文，极大降低了本地 Agent 的落地门槛。"
+      },
+      "en": {
+        "tag": "Open Weight",
+        "story": "Meta open-weighted a 30B dense multimodal model under Apache 2.0, built for local agentic coding on consumer hardware.",
+        "take": "Running a 1M-context multimodal coding agent on a single 24GB GPU or 32GB Mac closes the gap between local open weights and cloud daily drivers.",
+        "points": [
+          "30B dense weights under Apache 2.0, shipped with muse-inference runtime",
+          "Supports up to 1M context window plus dedicated visual perception encoder",
+          "Strong jumps on agentic coding benchmarks like DeepSWE with tunable effort"
+        ],
+        "context": "The 30B local tier hits the sweet spot for private, offline coding. Pairing Apache 2.0 weights with 1M context lowers the bar for local agents."
+      }
+    },
+    {
+      "id": "claude-opus-sonnet-5-6",
+      "year": 2026,
+      "date": "2026-12-21",
+      "vendor": "Anthropic",
+      "name": "Claude Opus 5.6 & Sonnet 5.6",
+      "track": 1,
+      "url": "https://www.anthropic.com/news",
+      "zh": {
+        "tag": "模型发布",
+        "story": "Anthropic 同步升级旗舰双子星：Opus 5.6 强化长时自主编码与空间 3D 建模，Sonnet 5.6 成为免费层默认模型。",
+        "take": "API 单价维持 $4/$20 不变却大幅拉升视觉空间能力（Claude 3D Builds），同时对高危领域强制启用自动降级护栏。",
+        "points": [
+          "推出 Claude 3D Builds，直接通过对话生成可编辑/导出 CAD 的 3D 模型",
+          "Opus 5.6 支持最高 1M 上下文与自适应思考，Sonnet 5.6 下放至免费默认",
+          "生物、网安与密码分析类敏感请求会触发自动安全重定向护栏"
+        ],
+        "context": "在保持前代 API 定价不变的前提下引入空间建模与自适应思考，同时把敏感安全路由变成产品层默认机制，代表了前沿模型「能力与护栏同步升级」的新趋势。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "Anthropic upgraded its flagship pair: Opus 5.6 pushes multi-hour coding and spatial 3D modeling, while Sonnet 5.6 becomes the Free tier default.",
+        "take": "Holding flat $4/$20 pricing while adding spatial 3D Builds—paired with strict automatic routing guardrails on bio, cyber, and cryptanalysis.",
+        "points": [
+          "Powers Claude 3D Builds for interactive, exportable 3D models from prompts",
+          "Opus 5.6 adds 1M context & adaptive thinking; Sonnet 5.6 defaults on Free",
+          "High-risk bio, cyber, and cryptography queries auto-redirect to older models"
+        ],
+        "context": "Pairing flat pricing and spatial 3D generation with automatic safety redirection shows how frontier labs now ship capability jumps and hard guardrails together."
+      }
+    }
+  ]
+}

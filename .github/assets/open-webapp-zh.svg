@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="64" viewBox="0 0 560 64" role="img" aria-label="在线网页 · 点击直接进入">
+  <rect x="2" y="2" width="556" height="60" rx="30" fill="#223e40" stroke="#0f1f20" stroke-width="2"/>
+  <rect x="14" y="14" width="36" height="36" rx="18" fill="#8ed9bf" fill-opacity="0.18"/>
+  <circle cx="32" cy="32" r="7" fill="#8ed9bf"/>
+  <circle cx="32" cy="32" r="12" fill="none" stroke="#8ed9bf" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="64" y="38" fill="#fffdf1" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif" font-size="18" font-weight="700" letter-spacing="0.4">在线网页 · 点击直接进入</text>
+  <text x="506" y="37" fill="#8ed9bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="600" text-anchor="end">zkywsg.github.io/Daily-LLM</text>
+  <text x="530" y="39" fill="#fffdf1" font-family="system-ui,sans-serif" font-size="19" font-weight="700" text-anchor="middle">↗</text>
+</svg>
