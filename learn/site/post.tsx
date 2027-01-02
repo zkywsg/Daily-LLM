@@ -1020,9 +1020,11 @@ export function Post({
                   : "16:9 原创无水印 · 适配公众号正文与 X 配图"}
               </span>
             </div>
-            <button type="button" className="companionAllBtn" onClick={downloadAllCompanions}>
-              {lang === "en" ? "Download All ↓" : "一键下载全部 ↓"}
-            </button>
+            {companions.length > 1 && (
+              <button type="button" className="companionAllBtn" onClick={downloadAllCompanions}>
+                {lang === "en" ? "Download All ↓" : "一键下载全部 ↓"}
+              </button>
+            )}
           </div>
 
           {previewImg && (
@@ -1053,7 +1055,12 @@ export function Post({
             </div>
           )}
 
-          <div className={"companionGrid" + (companions.length >= 3 ? " tri" : "")}>
+          <div
+            className={
+              "companionGrid" +
+              (companions.length === 1 ? " single" : companions.length >= 3 ? " tri" : "")
+            }
+          >
             {companions.map((item) => {
               const isOpen = previewImg?.id === item.id;
               return (

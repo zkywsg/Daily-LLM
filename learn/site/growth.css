@@ -1827,6 +1827,12 @@ body {
 .companionGrid.tri {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.companionGrid.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
 .post:not(.wide) .companionGrid,
 .post:not(.wide) .companionGrid.tri {
   grid-template-columns: minmax(0, 1fr);
