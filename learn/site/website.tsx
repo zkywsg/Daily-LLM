@@ -85,6 +85,7 @@ const LINE_DESC: Record<LineId, { zh: string; en: string }> = {
 };
 
 const MAP_NODE_TO_ENTRY: Record<string, string> = {
+  "Grok 5 Beta": "grok-5-beta-looped-transformer-2027",
   "Claude Opus 5.6 & Sonnet 5.6": "claude-opus-sonnet-5-6",
   "Muse Glimmer 1.5": "muse-glimmer-1-5",
   "Gemini Helium": "gemini-helium",
@@ -190,6 +191,13 @@ const MAP_NODE_TO_ENTRY: Record<string, string> = {
 
 const ENTRY_TO_MAP_NODE: Record<string, string> = {
   ...Object.fromEntries(Object.entries(MAP_NODE_TO_ENTRY).map(([node, id]) => [id, node])),
+  // Jan 1-2, 2027 entries
+  "looped-transformer-gated-deltanet-2027": "Grok 5 Beta",
+  "usc-rii-deepmind-agent-guard-2027": "Gemini Helium",
+  "meta-tokenmaxxing-budgets-muse-enterprise-2027": "Muse Glimmer 1.5",
+  "jan-2027-legacy-api-purge-pricing-shift-2027": "GPT-6.3 Astra",
+  "ny-raise-act-effective-2027": "Claude Opus 5.6 & Sonnet 5.6",
+  "openai-arithmetic-tensor-geometry-2027": "GPT-6.3 Astra",
   // Deep learning origins (1943-2021) anchors
   "turing-test-paper-1950": "McCulloch-Pitts",
   "dartmouth-conference-1956": "感知机",

@@ -16,7 +16,7 @@
 
 [![点击立即打开在线网页：桌面端左演进地图 + 右竖版流双向联动](.github/assets/preview-desktop.png)](https://zkywsg.github.io/Daily-LLM/)
 
-<sub>👆 **点击任意预览图，直接进入在线网页**（桌面端全幅演进地图 · 点击节点流动展开右侧小窗 · 1943–2027 共 **428** 条中英双语条目）</sub>
+<sub>👆 **点击任意预览图，直接进入在线网页**（桌面端全幅演进地图 · 点击节点流动展开右侧小窗 · 1943–2027 共 **435** 条中英双语条目）</sub>
 
 </div>
 
@@ -60,16 +60,16 @@
 
 这个两层模型用 NumPy 在规则生成的中文句子上训练，共 27,520 个参数。浏览器直接加载权重，不需要 API 密钥。[查看训练代码](learn/3-llm/tf-04-mini-gpt/code/minigpt.py) · [查看浏览器推理实现](learn/3-llm/_shared/minigpt.js)
 
-## 三条主线与 428 条内容覆盖（1943–2027）
+## 三条主线与 435 条内容覆盖（1943–2027）
 
 | 主线 | 条目 | 直达 | 覆盖重点 |
 | --- | ---: | --- | --- |
-| **技术变更** | **98 条** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | McCulloch-Pitts 神经元、信息论、Hopfield、反向传播、Neocognitron、LSTM、神经 LM、DBN、CUDA、ReLU、Dropout、Transformer、PPO、AdamW、稀疏 MoE、FLAN、LoRA、RoPE、FlashAttention、DPO、MLA、MCP、Muon、RLVR、全双工与空间 3D 生成等。 |
-| **模型迭代** | **106 条** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet-1/5、DanNet、AlexNet、VGGNet/GoogLeNet、Faster R-CNN/YOLO、WaveNet、GNMT、ELMo、StyleGAN、BERT、MuZero、Switch Transformer、Swin、DALL-E 1、GPT-1~6.3 Astra、AlphaFold 2/3、LLaMA 1~4、Qwen 1~4、Claude 2~5.6、Gemini 1~4、DeepSeek V2~V4、o1/o3、FLUX.1、Veo 3、Genie 4 等。 |
-| **行业大事件** | **224 条** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | 涵盖图灵测试、达特茅斯会议、两次 AI 寒冬、深蓝、ImageNet、塔霍湖拍卖、FAIR/Google Brain/DeepMind/OpenAI/Anthropic 创立、AlphaGo 第 37 手、图灵奖、PyTorch vs TensorFlow，以及 **`2022–2026` 全部 60 个月零空月** + `2027-01` 最新动态（含 **24 条** 原话 `quote`）。 |
+| **技术变更** | **101 条** | [`#tech`](https://zkywsg.github.io/Daily-LLM/#tech) | McCulloch-Pitts 神经元、信息论、Hopfield、反向传播、Neocognitron、LSTM、神经 LM、DBN、CUDA、ReLU、Dropout、Transformer、PPO、AdamW、稀疏 MoE、FLAN、LoRA、RoPE、FlashAttention、DPO、MLA、MCP、Muon、RLVR、全双工与 3D CAD、Looped Transformer、Gated DeltaNet、RII 与算术张量几何等。 |
+| **模型迭代** | **107 条** | [`#models`](https://zkywsg.github.io/Daily-LLM/#models) | LeNet-1/5、DanNet、AlexNet、VGGNet/GoogLeNet、Faster R-CNN/YOLO、WaveNet、GNMT、ELMo、StyleGAN、BERT、MuZero、Switch Transformer、Swin、DALL-E 1、GPT-1~6.3 Astra、AlphaFold 2/3、LLaMA 1~4、Qwen 1~4、Claude 2~5.6、Gemini 1~4、DeepSeek V2~V4、o1/o3、FLUX.1、Veo 3、Genie 4、Grok 5 Beta 等。 |
+| **行业大事件** | **227 条** | [`#event`](https://zkywsg.github.io/Daily-LLM/#event) | 涵盖图灵测试、达特茅斯会议、两次 AI 寒冬、深蓝、ImageNet、塔霍湖拍卖、FAIR/Google Brain/DeepMind/OpenAI/Anthropic 创立、AlphaGo 第 37 手、图灵奖、PyTorch vs TensorFlow，以及 **`2022–2026` 全部 60 个月零空月** + `2027-01` 最新动态（RAISE 法案生效、Meta Token 配额、API 大迁徙等，含 **24 条** 原话 `quote`）。 |
 
-- **时间段分布**：`1943–2011` **29 条** · `2012–2016` **35 条** · `2017–2021` **48 条** · `2022–2027` **316 条**（事件覆盖 2022–2026 全部 60 个月 + 2027 最新披露）
-- **演进地图**：[`#map`](https://zkywsg.github.io/Daily-LLM/#map) 共 **107 个节点、110 条演化/对照连线**，默认全幅居中展示，滚轮缩放、拖动平移，点击节点后右侧阅读小窗流动展开
+- **时间段分布**：`1943–2011` **29 条** · `2012–2016` **35 条** · `2017–2021` **48 条** · `2022–2027` **323 条**（事件覆盖 2022–2026 全部 60 个月 + 2027-01 最新披露）
+- **演进地图**：[`#map`](https://zkywsg.github.io/Daily-LLM/#map) 共 **108 个节点、112 条演化/对照连线**，默认全幅居中展示，滚轮缩放、拖动平移，点击节点后右侧阅读小窗流动展开
 - **更多直达**：[`#cnn`](https://zkywsg.github.io/Daily-LLM/#cnn)（3×3 卷积演示）· [`#openai-codex-desktop-env-privacy-bug-2027`](https://zkywsg.github.io/Daily-LLM/#openai-codex-desktop-env-privacy-bug-2027) · [`#gpqa-saturated-arc-agi-2-solved-2026`](https://zkywsg.github.io/Daily-LLM/#gpqa-saturated-arc-agi-2-solved-2026)
 
 ## 从手算到训练（21 篇中文教程）
@@ -84,7 +84,7 @@
 
 ## 本地运行与数据位置
 
-- **数据正本**：[`learn/data/timeline.json`](learn/data/timeline.json)（428 条）与 [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
+- **数据正本**：[`learn/data/timeline.json`](learn/data/timeline.json)（435 条）与 [`learn/data/hot-topics.json`](learn/data/hot-topics.json)
 - **网站源码**：[`learn/site/`](learn/site/)（`events.ts`、`map.tsx`、`website.tsx`、`post.tsx`）
 
 ```bash

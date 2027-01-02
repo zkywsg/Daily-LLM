@@ -378,6 +378,37 @@
         ],
         "context": "Pairing flat pricing and spatial 3D generation with automatic safety redirection shows how frontier labs now ship capability jumps and hard guardrails together."
       }
+    },
+    {
+      "id": "grok-5-beta-looped-transformer-2027",
+      "year": 2027,
+      "date": "2027-01-02",
+      "vendor": "SpaceXAI",
+      "name": "Grok 5 Beta",
+      "track": 1,
+      "url": "https://x.ai/",
+      "zh": {
+        "tag": "旗舰发布",
+        "story": "SpaceXAI（原 xAI）开放 Grok 5 Beta：1.8T 循环 Transformer，22 万张 GB300 仅 11 天训完 100T Token。",
+        "take": "API 定价 $2/$6 且 Beta 期半价，在 CodeBench 编程与火箭制导等真实工程基准强势杀回第一梯队。",
+        "points": [
+          "1.8T 参数 Looped Transformer 架构与自研 C++/CUDA 推理栈",
+          "100T Token 语料，依托 220,000 张 GB300 NVL72 集群完成训练",
+          "1 月 2 日向 Ultra 订阅与 API 开放，正面叫板 Opus 5.6 与 GPT-6.3 Astra"
+        ],
+        "context": "借 SpaceX 物理工程基准与超级算力集群，马斯克阵营在 2027 开年以高性价比路线重回前沿牌桌。"
+      },
+      "en": {
+        "tag": "Release",
+        "story": "SpaceXAI (formerly xAI) opened Grok 5 Beta: a 1.8T looped transformer trained on 100T tokens across 220K GB300 GPUs in 11 days.",
+        "take": "Listed at $2/$6 per 1M tokens (50% beta discount), bringing strong coding and SpaceX engineering scores back to the frontier tier.",
+        "points": [
+          "1.8T-parameter looped transformer on a custom C++/CUDA inference stack",
+          "Trained on 100T tokens using 220,000 NVIDIA GB300 NVL72 GPUs",
+          "Opened Jan 2 to Ultra subscribers and API developers against Opus 5.6 & GPT-6.3 Astra"
+        ],
+        "context": "Fusing SpaceX engineering tasks with massive GB300 clusters puts SpaceXAI squarely back in the top frontier race."
+      }
     }
   ]
 }

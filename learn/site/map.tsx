@@ -119,6 +119,8 @@ const edges: [string, string, string, boolean?][] = [
   ["GAN", "StyleGAN", "经风格注入实现 1024×1024 逼真人脸巅峰"],
   ["CLIP", "DALL-E", "同日发布并协同完成文生图与语义重排", true],
   ["WaveNet", "GPT-4o", "从原始声波合成演进为原生全双工语音对话", true],
+  ["Grok 4.7", "Grok 5 Beta", "演进为 1.8T Looped Transformer 与 100T Token 训成"],
+  ["Claude Opus 5.6 & Sonnet 5.6", "Grok 5 Beta", "跨年旗舰编程与工程推理正面对照", true],
 ];
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(x, b));
@@ -183,6 +185,7 @@ const main = [
   "VAE",
   "StyleGAN",
   "DALL-E",
+  "Grok 5 Beta",
 ];
 
 type View = { center: number; span: number; y: number };
